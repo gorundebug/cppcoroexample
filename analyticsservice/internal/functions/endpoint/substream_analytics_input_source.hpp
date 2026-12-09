@@ -61,9 +61,13 @@ struct SubstreamAnalyticsInputSource final
       State&) const { co_return; }
 };
 
+struct SubstreamAnalyticsInputSourceDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<SubstreamAnalyticsInputSource>> MakeSubstreamAnalyticsInputSource(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const SubstreamAnalyticsInputSourceDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

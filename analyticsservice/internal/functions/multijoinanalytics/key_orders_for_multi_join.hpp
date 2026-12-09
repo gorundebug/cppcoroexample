@@ -36,8 +36,12 @@ struct KeyOrdersForMultiJoin final {
   }
 };
 
+struct KeyOrdersForMultiJoinDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<KeyOrdersForMultiJoin>> MakeKeyOrdersForMultiJoin(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const KeyOrdersForMultiJoinDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

@@ -15,13 +15,13 @@ void ServiceMakers::initMakers(boost::asio::any_io_executor executor, [[maybe_un
   auto& makers_ = *this;
 
   makers_.get_inventory_item_data = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
-    return functions::MakeGetInventoryItemData(std::move(context), environment);
+    return functions::MakeGetInventoryItemData(std::move(context), environment, nullptr);
   };
   makers_.get_inventory_item_error = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
-    return functions::MakeGetInventoryItemError(std::move(context), environment);
+    return functions::MakeGetInventoryItemError(std::move(context), environment, nullptr);
   };
   makers_.process_order_item_source = [](servicelib::Context context, servicelib::IServiceEnvironment& environment, const servicelib::config::GrpcEndpointConfig& config) {
-    return functions::MakeProcessOrderItemSource(std::move(context), environment, config);
+    return functions::MakeProcessOrderItemSource(std::move(context), environment, config, nullptr);
   };
   makers_.http_router = [](
       servicelib::Context context, servicelib::IServiceEnvironment& environment,

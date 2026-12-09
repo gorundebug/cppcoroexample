@@ -39,8 +39,12 @@ struct GetInventoryItemError final {
   }
 };
 
+struct GetInventoryItemErrorDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<GetInventoryItemError>> MakeGetInventoryItemError(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const GetInventoryItemErrorDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

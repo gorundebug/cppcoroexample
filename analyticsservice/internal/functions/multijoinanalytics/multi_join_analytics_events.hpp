@@ -46,8 +46,12 @@ struct MultiJoinAnalyticsEvents final {
   }
 };
 
+struct MultiJoinAnalyticsEventsDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<MultiJoinAnalyticsEvents>> MakeMultiJoinAnalyticsEvents(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const MultiJoinAnalyticsEventsDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

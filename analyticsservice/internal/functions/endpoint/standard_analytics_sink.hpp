@@ -48,9 +48,13 @@ struct StandardAnalyticsSink final
       State&) const { co_return; }
 };
 
+struct StandardAnalyticsSinkDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<StandardAnalyticsSink>> MakeStandardAnalyticsSink(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const StandardAnalyticsSinkDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

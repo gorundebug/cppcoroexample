@@ -47,8 +47,12 @@ struct MapToOrderProcessed final {
   }
 };
 
+struct MapToOrderProcessedDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<MapToOrderProcessed>> MakeMapToOrderProcessed(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const MapToOrderProcessedDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

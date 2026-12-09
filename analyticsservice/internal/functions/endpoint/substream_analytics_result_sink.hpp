@@ -48,9 +48,13 @@ struct SubstreamAnalyticsResultSink final
       State&) const { co_return; }
 };
 
+struct SubstreamAnalyticsResultSinkDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<SubstreamAnalyticsResultSink>> MakeSubstreamAnalyticsResultSink(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const SubstreamAnalyticsResultSinkDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

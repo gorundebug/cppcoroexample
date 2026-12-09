@@ -71,9 +71,13 @@ struct OrderProcessedEndpointSource final {
       State&) const { co_return; }
 };
 
+struct OrderProcessedEndpointSourceDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<OrderProcessedEndpointSource>> MakeOrderProcessedEndpointSource(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const OrderProcessedEndpointSourceDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context; (void)environment;
   co_return std::make_unique<OrderProcessedEndpointSource>();

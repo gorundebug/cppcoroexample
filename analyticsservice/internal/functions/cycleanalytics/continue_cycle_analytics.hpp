@@ -32,8 +32,12 @@ struct ContinueCycleAnalytics final {
   }
 };
 
+struct ContinueCycleAnalyticsDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<ContinueCycleAnalytics>> MakeContinueCycleAnalytics(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const ContinueCycleAnalyticsDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

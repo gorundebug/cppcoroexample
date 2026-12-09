@@ -84,8 +84,12 @@ struct GetInventoryItemData final {
   std::shared_ptr<State> state_;
 };
 
+struct GetInventoryItemDataDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<GetInventoryItemData>> MakeGetInventoryItemData(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const GetInventoryItemDataDependencies* dependencies) {
+  (void)dependencies;
   (void)context; (void)environment;
   co_return std::make_unique<GetInventoryItemData>();
 }

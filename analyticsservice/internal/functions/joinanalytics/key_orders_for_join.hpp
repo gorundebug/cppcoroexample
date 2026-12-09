@@ -36,8 +36,12 @@ struct KeyOrdersForJoin final {
   }
 };
 
+struct KeyOrdersForJoinDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<KeyOrdersForJoin>> MakeKeyOrdersForJoin(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const KeyOrdersForJoinDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

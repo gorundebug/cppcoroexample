@@ -26,9 +26,13 @@ struct AnalyticsScheduleSource final {
   }
 };
 
+struct AnalyticsScheduleSourceDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<AnalyticsScheduleSource>> MakeAnalyticsScheduleSource(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const AnalyticsScheduleSourceDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

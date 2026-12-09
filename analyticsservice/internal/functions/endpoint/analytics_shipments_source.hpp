@@ -63,9 +63,13 @@ struct AnalyticsShipmentsSource final
       State&) const { co_return; }
 };
 
+struct AnalyticsShipmentsSourceDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<AnalyticsShipmentsSource>> MakeAnalyticsShipmentsSource(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const AnalyticsShipmentsSourceDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

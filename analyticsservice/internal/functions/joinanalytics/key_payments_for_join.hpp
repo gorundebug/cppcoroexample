@@ -36,8 +36,12 @@ struct KeyPaymentsForJoin final {
   }
 };
 
+struct KeyPaymentsForJoinDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<KeyPaymentsForJoin>> MakeKeyPaymentsForJoin(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const KeyPaymentsForJoinDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

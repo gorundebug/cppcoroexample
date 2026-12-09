@@ -47,9 +47,13 @@ struct CycleAnalyticsResultSink final
       State&) const { co_return; }
 };
 
+struct CycleAnalyticsResultSinkDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<CycleAnalyticsResultSink>> MakeCycleAnalyticsResultSink(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const CycleAnalyticsResultSinkDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

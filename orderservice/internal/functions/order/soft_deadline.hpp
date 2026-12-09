@@ -68,8 +68,12 @@ struct SoftDeadline final {
   std::optional<std::chrono::steady_clock::duration> margin_;
 };
 
+struct SoftDeadlineDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<SoftDeadline>> MakeSoftDeadline(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const SoftDeadlineDependencies* dependencies) {
+  (void)dependencies;
   (void)context; (void)environment;
   co_return std::make_unique<SoftDeadline>();
 }

@@ -61,9 +61,13 @@ struct CycleAnalyticsInputSource final
       State&) const { co_return; }
 };
 
+struct CycleAnalyticsInputSourceDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<CycleAnalyticsInputSource>> MakeCycleAnalyticsInputSource(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const CycleAnalyticsInputSourceDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

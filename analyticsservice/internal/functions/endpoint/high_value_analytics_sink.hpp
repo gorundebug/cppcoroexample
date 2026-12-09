@@ -48,9 +48,13 @@ struct HighValueAnalyticsSink final
       State&) const { co_return; }
 };
 
+struct HighValueAnalyticsSinkDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<HighValueAnalyticsSink>> MakeHighValueAnalyticsSink(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const HighValueAnalyticsSinkDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

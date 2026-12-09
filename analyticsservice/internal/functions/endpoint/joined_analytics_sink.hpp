@@ -49,9 +49,13 @@ struct JoinedAnalyticsSink final
       State&) const { co_return; }
 };
 
+struct JoinedAnalyticsSinkDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<JoinedAnalyticsSink>> MakeJoinedAnalyticsSink(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const JoinedAnalyticsSinkDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context;
 

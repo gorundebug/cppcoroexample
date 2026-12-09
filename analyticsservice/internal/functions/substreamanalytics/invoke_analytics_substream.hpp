@@ -52,8 +52,12 @@ struct InvokeAnalyticsSubstream final {
   std::shared_ptr<servicelib::ISubStream<Event, Result>> substream_;
 };
 
+struct InvokeAnalyticsSubstreamDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<InvokeAnalyticsSubstream>> MakeInvokeAnalyticsSubstream(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const InvokeAnalyticsSubstreamDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 

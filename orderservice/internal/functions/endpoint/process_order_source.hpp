@@ -273,9 +273,13 @@ struct ProcessOrderSource final {
   std::chrono::steady_clock::duration timeout_;
 };
 
+struct ProcessOrderSourceDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<ProcessOrderSource>> MakeProcessOrderSource(
     servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config) {
+    const auto& config,
+    const ProcessOrderSourceDependencies* dependencies) {
+  (void)dependencies;
   (void)config;
   (void)context; (void)environment;
   co_return std::make_unique<ProcessOrderSource>();

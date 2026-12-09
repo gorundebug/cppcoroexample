@@ -36,8 +36,12 @@ struct KeyShipmentsForMultiJoin final {
   }
 };
 
+struct KeyShipmentsForMultiJoinDependencies {};
+
 inline boost::asio::awaitable<std::unique_ptr<KeyShipmentsForMultiJoin>> MakeKeyShipmentsForMultiJoin(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    const KeyShipmentsForMultiJoinDependencies* dependencies) {
+  (void)dependencies;
   (void)context;
   (void)environment;
 
