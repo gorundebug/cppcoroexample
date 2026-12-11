@@ -2,7 +2,9 @@
 #include <algorithm>
 #include <chrono>
 #include <mutex>
+#include <stdexcept>
 #include <stop_token>
+#include <type_traits>
 
 #include <boost/asio/co_spawn.hpp>
 #include <boost/asio/use_future.hpp>
@@ -15,27 +17,75 @@ void ServiceMakers::initMakers(boost::asio::any_io_executor executor, [[maybe_un
   auto& makers_ = *this;
 
   makers_.map_order_item_result_to_order_state = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::MapOrderItemResultToOrderStateDependencies>) {
+      throw std::runtime_error(
+          "map_order_item_result_to_order_state uses the generated default, but MapOrderItemResultToOrderStateDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeMapOrderItemResultToOrderState(std::move(context), environment, nullptr);
   };
   makers_.map_to_order_processed = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::MapToOrderProcessedDependencies>) {
+      throw std::runtime_error(
+          "map_to_order_processed uses the generated default, but MapToOrderProcessedDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeMapToOrderProcessed(std::move(context), environment, nullptr);
   };
   makers_.map_to_order_state = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::MapToOrderStateDependencies>) {
+      throw std::runtime_error(
+          "map_to_order_state uses the generated default, but MapToOrderStateDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeMapToOrderState(std::move(context), environment, nullptr);
   };
   makers_.order_processed_endpoint_sink = [](servicelib::Context context, servicelib::IServiceEnvironment& environment, const servicelib::config::KafkaEndpointConfig& config) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::OrderProcessedEndpointSinkDependencies>) {
+      throw std::runtime_error(
+          "order_processed_endpoint_sink uses the generated default, but OrderProcessedEndpointSinkDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeOrderProcessedEndpointSink(std::move(context), environment, config, nullptr);
   };
   makers_.process_order_item_sink = [](servicelib::Context context, servicelib::IServiceEnvironment& environment, const servicelib::config::GrpcEndpointConfig& config) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::ProcessOrderItemSinkDependencies>) {
+      throw std::runtime_error(
+          "process_order_item_sink uses the generated default, but ProcessOrderItemSinkDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeProcessOrderItemSink(std::move(context), environment, config, nullptr);
   };
   makers_.process_order_items = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::ProcessOrderItemsDependencies>) {
+      throw std::runtime_error(
+          "process_order_items uses the generated default, but ProcessOrderItemsDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeProcessOrderItems(std::move(context), environment, nullptr);
   };
   makers_.process_order_source = [](servicelib::Context context, servicelib::IServiceEnvironment& environment, const servicelib::config::HttpEndpointConfig& config) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::ProcessOrderSourceDependencies>) {
+      throw std::runtime_error(
+          "process_order_source uses the generated default, but ProcessOrderSourceDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeProcessOrderSource(std::move(context), environment, config, nullptr);
   };
   makers_.soft_deadline = [](servicelib::Context context, servicelib::IServiceEnvironment& environment) {
+    // A generated default injects no dependencies. The condition is a compile-time
+    // constant, so an empty declaration costs nothing here.
+    if (!std::is_empty_v<functions::SoftDeadlineDependencies>) {
+      throw std::runtime_error(
+          "soft_deadline uses the generated default, but SoftDeadlineDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
+    }
     return functions::MakeSoftDeadline(std::move(context), environment, nullptr);
   };
   makers_.http_router = [](
