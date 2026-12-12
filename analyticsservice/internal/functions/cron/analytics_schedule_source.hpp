@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <utility>
+#include <variant>
 
 #include <boost/asio/awaitable.hpp>
 
@@ -16,14 +17,22 @@
 namespace example::analytics_service::functions {
 
 struct AnalyticsScheduleSource final {
-  template <typename Output>
-  boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  const servicelib::ScheduleTrigger& trigger,
-                  Output&& out) const {
-    co_await std::forward<Output>(out).out(
+  using State = std::monostate;
+
+  boost::asio::awaitable<servicelib::BeginResult<State>> beginRequest(
+      servicelib::MessageContext context, auto&) const {
+    co_return servicelib::BeginResult<State>{std::move(context), {}};
+  }
+
+  boost::asio::awaitable<void> consumeMessage(servicelib::MessageContext context,
+                  auto& sc, State&, const servicelib::ScheduleTrigger& trigger) const {
+    co_await sc.collect(
         std::move(context),
         "analytics:" + trigger.scheduleId + ":" + trigger.triggerId);
   }
+
+  boost::asio::awaitable<void> endRequest(
+      servicelib::MessageContext, auto&, std::exception_ptr, State&) const { co_return; }
 };
 
 struct AnalyticsScheduleSourceDependencies {};
