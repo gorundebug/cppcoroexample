@@ -31,7 +31,7 @@ void ServiceEndpoints::initDataSinks(ServiceGenerated& service, const config::Co
           streams_.process_order_item.get());
   endpoints_.process_order_item = std::make_shared<ProcessOrderItemGrpcSinkEndpoint>(
       streams_.process_order_item.get(),
-      *functions_.process_order_item_sink,
+      *functions_.process_order_item,
       ProcessOrderItemGrpcClientFunction{&*clients_.inventory_service_api_client});
   bindings_.process_order_item.endpoint = endpoints_.process_order_item.get();
   connectors_.inventory_service_api_sink->addEndpoint(endpoints_.process_order_item);
@@ -43,7 +43,7 @@ void ServiceEndpoints::initDataSinks(ServiceGenerated& service, const config::Co
           service.getMetrics());
   endpoints_.publish_order_processed = std::make_shared<PublishOrderProcessedKafkaSinkEndpoint>(
       streams_.publish_order_processed.get(), *clients_.publish_order_processed_producer,
-      *functions_.order_processed_endpoint_sink);
+      *functions_.publish_order_processed);
   bindings_.publish_order_processed.endpoint = endpoints_.publish_order_processed.get();
   service.registerDataSink(endpoints_.publish_order_processed);
 
@@ -69,7 +69,7 @@ void ServiceEndpoints::initDataSources(ServiceGenerated& service, const config::
           service, *streams_.process_order);
   endpoints_.process_order = ProcessOrderHTTPSourceConsumer::make(
       service, *streams_.process_order,
-      *functions_.process_order_source);
+      *functions_.process_order);
   connectors_.order_service_api_source->addEndpoint(endpoints_.process_order->endpoint());
   connectors_.order_service_api_source->registerRoutes(*servers_.http_router_);
   service.registerDataSource(connectors_.order_service_api_source);

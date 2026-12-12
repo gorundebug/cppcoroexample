@@ -35,8 +35,9 @@ struct RouteAnalyticsResult final {
 struct RouteAnalyticsResultDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<RouteAnalyticsResult>> MakeRouteAnalyticsResult(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::CaseStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const RouteAnalyticsResultDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context;
   (void)environment;

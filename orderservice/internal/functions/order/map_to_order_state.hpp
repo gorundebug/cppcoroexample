@@ -44,8 +44,9 @@ struct MapToOrderState final {
 struct MapToOrderStateDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<MapToOrderState>> MakeMapToOrderState(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const MapToOrderStateDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context; (void)environment;
   co_return std::make_unique<MapToOrderState>();

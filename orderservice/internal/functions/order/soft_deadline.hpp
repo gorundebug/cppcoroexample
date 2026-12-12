@@ -71,8 +71,9 @@ struct SoftDeadline final {
 struct SoftDeadlineDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<SoftDeadline>> MakeSoftDeadline(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::DelayStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const SoftDeadlineDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context; (void)environment;
   co_return std::make_unique<SoftDeadline>();

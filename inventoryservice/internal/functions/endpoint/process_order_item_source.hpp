@@ -80,8 +80,7 @@ struct ProcessOrderItemSource final {
 struct ProcessOrderItemSourceDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<ProcessOrderItemSource>> MakeProcessOrderItemSource(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config,
+    servicelib::Context context, const servicelib::config::GrpcEndpointConfig& config, servicelib::IServiceEnvironment& environment,
     const ProcessOrderItemSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;

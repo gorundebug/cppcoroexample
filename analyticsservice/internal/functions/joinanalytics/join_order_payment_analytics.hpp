@@ -46,8 +46,9 @@ struct JoinOrderPaymentAnalytics final {
 struct JoinOrderPaymentAnalyticsDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<JoinOrderPaymentAnalytics>> MakeJoinOrderPaymentAnalytics(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::JoinStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const JoinOrderPaymentAnalyticsDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context;
   (void)environment;

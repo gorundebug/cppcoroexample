@@ -29,7 +29,7 @@ void ServiceEndpoints::initDataSources(ServiceGenerated& service, const config::
           service, *streams_.process_inventory_item);
   endpoints_.process_inventory_item = ProcessInventoryItemGrpcSourceConsumer::make(
       service, *streams_.process_inventory_item,
-      *functions_.process_order_item_source);
+      *functions_.process_inventory_item);
   connectors_.inventory_service_api_source->addEndpoint(endpoints_.process_inventory_item->endpoint());
   service.registerDataSource(connectors_.inventory_service_api_source);
 

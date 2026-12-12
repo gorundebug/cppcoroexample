@@ -6,7 +6,7 @@ boost::asio::awaitable<void> Service::customMakersInit(servicelib::Context conte
   (void)context;
   makers_.invoke_analytics_substream = [substream =
       getAnalyzeAnalyticsSubstreamSubStream()](
-      servicelib::Context, servicelib::IServiceEnvironment&)
+      servicelib::Context, const servicelib::config::MapStreamConfig&, servicelib::IServiceEnvironment&)
       -> boost::asio::awaitable<
           std::unique_ptr<functions::InvokeAnalyticsSubstream>> {
     co_return std::make_unique<functions::InvokeAnalyticsSubstream>(substream);

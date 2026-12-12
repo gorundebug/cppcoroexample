@@ -46,11 +46,11 @@ class ServiceGenerated;
 struct ServiceMakers final {
 
   std::function<boost::asio::awaitable<std::unique_ptr<functions::GetInventoryItemData>>(
-      servicelib::Context, servicelib::IServiceEnvironment&)> get_inventory_item_data;
+      servicelib::Context, const servicelib::config::ProcessStreamConfig&, servicelib::IServiceEnvironment&)> get_inventory_item_data;
   std::function<boost::asio::awaitable<std::unique_ptr<functions::GetInventoryItemError>>(
-      servicelib::Context, servicelib::IServiceEnvironment&)> get_inventory_item_error;
+      servicelib::Context, const servicelib::config::MapStreamConfig&, servicelib::IServiceEnvironment&)> map_inventory_item_error;
   std::function<boost::asio::awaitable<std::unique_ptr<functions::ProcessOrderItemSource>>(
-      servicelib::Context, servicelib::IServiceEnvironment&, const servicelib::config::GrpcEndpointConfig&)> process_order_item_source;
+      servicelib::Context, const servicelib::config::GrpcEndpointConfig&, servicelib::IServiceEnvironment&)> process_inventory_item;
     std::function<boost::asio::awaitable<
         std::shared_ptr<servicelib::http::Router>>(
         servicelib::Context, servicelib::IServiceEnvironment&,

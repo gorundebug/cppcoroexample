@@ -66,8 +66,7 @@ struct AnalyticsOrdersSource final
 struct AnalyticsOrdersSourceDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<AnalyticsOrdersSource>> MakeAnalyticsOrdersSource(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config,
+    servicelib::Context context, const servicelib::config::CustomEndpointConfig& config, servicelib::IServiceEnvironment& environment,
     const AnalyticsOrdersSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;

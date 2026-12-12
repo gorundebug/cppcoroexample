@@ -74,8 +74,7 @@ struct OrderProcessedEndpointSource final {
 struct OrderProcessedEndpointSourceDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<OrderProcessedEndpointSource>> MakeOrderProcessedEndpointSource(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config,
+    servicelib::Context context, const servicelib::config::KafkaEndpointConfig& config, servicelib::IServiceEnvironment& environment,
     const OrderProcessedEndpointSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;

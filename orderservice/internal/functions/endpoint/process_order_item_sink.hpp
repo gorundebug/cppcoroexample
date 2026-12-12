@@ -108,8 +108,7 @@ struct ProcessOrderItemSink final {
 struct ProcessOrderItemSinkDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<ProcessOrderItemSink>> MakeProcessOrderItemSink(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config,
+    servicelib::Context context, const servicelib::config::GrpcEndpointConfig& config, servicelib::IServiceEnvironment& environment,
     const ProcessOrderItemSinkDependencies* dependencies) {
   (void)dependencies;
   (void)config;

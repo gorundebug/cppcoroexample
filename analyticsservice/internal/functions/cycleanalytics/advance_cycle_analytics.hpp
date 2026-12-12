@@ -38,8 +38,9 @@ struct AdvanceCycleAnalytics final {
 struct AdvanceCycleAnalyticsDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<AdvanceCycleAnalytics>> MakeAdvanceCycleAnalytics(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const AdvanceCycleAnalyticsDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context;
   (void)environment;

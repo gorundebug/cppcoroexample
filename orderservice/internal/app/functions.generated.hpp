@@ -55,10 +55,10 @@ struct ServiceFunctions final {
   std::unique_ptr<functions::MapOrderItemResultToOrderState> map_order_item_result_to_order_state;
   std::unique_ptr<functions::MapToOrderProcessed> map_to_order_processed;
   std::unique_ptr<functions::MapToOrderState> map_to_order_state;
-  std::unique_ptr<functions::OrderProcessedEndpointSink> order_processed_endpoint_sink;
-  std::unique_ptr<functions::ProcessOrderItemSink> process_order_item_sink;
+  std::unique_ptr<functions::ProcessOrderSource> process_order;
+  std::unique_ptr<functions::ProcessOrderItemSink> process_order_item;
   std::unique_ptr<functions::ProcessOrderItems> process_order_items;
-  std::unique_ptr<functions::ProcessOrderSource> process_order_source;
+  std::unique_ptr<functions::OrderProcessedEndpointSink> publish_order_processed;
   std::unique_ptr<functions::SoftDeadline> soft_deadline;
   boost::asio::awaitable<void> initFunctions(servicelib::Context context, const config::Config& cfg, servicelib::IServiceEnvironment& environment,
                      ServiceMakers& makers_, boost::asio::any_io_executor executor);

@@ -39,8 +39,9 @@ struct ProcessOrderItems final {
 struct ProcessOrderItemsDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<ProcessOrderItems>> MakeProcessOrderItems(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::FlatMapStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const ProcessOrderItemsDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context; (void)environment;
   co_return std::make_unique<ProcessOrderItems>();

@@ -39,8 +39,9 @@ struct KeyPaymentsForMultiJoin final {
 struct KeyPaymentsForMultiJoinDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<KeyPaymentsForMultiJoin>> MakeKeyPaymentsForMultiJoin(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::KeyByStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const KeyPaymentsForMultiJoinDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context;
   (void)environment;

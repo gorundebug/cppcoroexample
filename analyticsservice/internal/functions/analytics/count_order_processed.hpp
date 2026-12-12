@@ -51,8 +51,9 @@ struct CountOrderProcessed final {
 struct CountOrderProcessedDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<CountOrderProcessed>> MakeCountOrderProcessed(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::ProcessStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const CountOrderProcessedDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context; (void)environment;
   co_return std::make_unique<CountOrderProcessed>();

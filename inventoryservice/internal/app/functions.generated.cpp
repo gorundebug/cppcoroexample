@@ -24,10 +24,10 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
     if (!makers_.get_inventory_item_data) {
       throw std::logic_error("function maker GetInventoryItemData is not configured");
     }
-    if (!makers_.get_inventory_item_error) {
+    if (!makers_.map_inventory_item_error) {
       throw std::logic_error("function maker GetInventoryItemError is not configured");
     }
-    if (!makers_.process_order_item_source) {
+    if (!makers_.process_inventory_item) {
       throw std::logic_error("function maker ProcessOrderItemSource is not configured");
     }
     std::stop_source maker_cancellation;
@@ -39,11 +39,12 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
     maker_tasks.push_back(
         [](ServiceMakers* makers, ServiceFunctions* functions,
            servicelib::IServiceEnvironment* environment, servicelib::Context maker_context,
+           const config::Config* cfg,
 
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->get_inventory_item_data = co_await makers->get_inventory_item_data(maker_context, *environment);
+            functions->get_inventory_item_data = co_await makers->get_inventory_item_data(maker_context, cfg->streams.getInventoryItemData, *environment);
             if (!functions->get_inventory_item_data) {
               throw std::logic_error("function maker GetInventoryItemData returned null");
             }
@@ -54,27 +55,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
             throw;
           }
           co_return;
-        }(&makers_, this, &environment, maker_context, &maker_cancellation,
-          &maker_error_mutex, &first_maker_error));
-    maker_tasks.push_back(
-        [](ServiceMakers* makers, ServiceFunctions* functions,
-           servicelib::IServiceEnvironment* environment, servicelib::Context maker_context,
-
-           std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
-           std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
-          try {
-            functions->get_inventory_item_error = co_await makers->get_inventory_item_error(maker_context, *environment);
-            if (!functions->get_inventory_item_error) {
-              throw std::logic_error("function maker GetInventoryItemError returned null");
-            }
-          } catch (...) {
-            maker_cancellation->request_stop();
-            const std::lock_guard lock(*maker_error_mutex);
-            if (!*first_maker_error) *first_maker_error = std::current_exception();
-            throw;
-          }
-          co_return;
-        }(&makers_, this, &environment, maker_context, &maker_cancellation,
+        }(&makers_, this, &environment, maker_context, &cfg, &maker_cancellation,
           &maker_error_mutex, &first_maker_error));
     maker_tasks.push_back(
         [](ServiceMakers* makers, ServiceFunctions* functions,
@@ -84,8 +65,29 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_order_item_source = co_await makers->process_order_item_source(maker_context, *environment, cfg->endpoints.processOrderItem);
-            if (!functions->process_order_item_source) {
+            functions->map_inventory_item_error = co_await makers->map_inventory_item_error(maker_context, cfg->streams.mapInventoryItemError, *environment);
+            if (!functions->map_inventory_item_error) {
+              throw std::logic_error("function maker GetInventoryItemError returned null");
+            }
+          } catch (...) {
+            maker_cancellation->request_stop();
+            const std::lock_guard lock(*maker_error_mutex);
+            if (!*first_maker_error) *first_maker_error = std::current_exception();
+            throw;
+          }
+          co_return;
+        }(&makers_, this, &environment, maker_context, &cfg, &maker_cancellation,
+          &maker_error_mutex, &first_maker_error));
+    maker_tasks.push_back(
+        [](ServiceMakers* makers, ServiceFunctions* functions,
+           servicelib::IServiceEnvironment* environment, servicelib::Context maker_context,
+           const config::Config* cfg,
+
+           std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
+           std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
+          try {
+            functions->process_inventory_item = co_await makers->process_inventory_item(maker_context, cfg->endpoints.processOrderItem, *environment);
+            if (!functions->process_inventory_item) {
               throw std::logic_error("function maker ProcessOrderItemSource returned null");
             }
           } catch (...) {

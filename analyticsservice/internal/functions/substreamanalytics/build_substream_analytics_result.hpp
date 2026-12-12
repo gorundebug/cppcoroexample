@@ -40,8 +40,9 @@ struct BuildSubstreamAnalyticsResult final {
 struct BuildSubstreamAnalyticsResultDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<BuildSubstreamAnalyticsResult>> MakeBuildSubstreamAnalyticsResult(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
+    servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const BuildSubstreamAnalyticsResultDependencies* dependencies) {
+  (void)config;
   (void)dependencies;
   (void)context;
   (void)environment;

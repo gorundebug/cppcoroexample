@@ -64,8 +64,7 @@ struct SubstreamAnalyticsInputSource final
 struct SubstreamAnalyticsInputSourceDependencies {};
 
 inline boost::asio::awaitable<std::unique_ptr<SubstreamAnalyticsInputSource>> MakeSubstreamAnalyticsInputSource(
-    servicelib::Context context, servicelib::IServiceEnvironment& environment,
-    const auto& config,
+    servicelib::Context context, const servicelib::config::CustomEndpointConfig& config, servicelib::IServiceEnvironment& environment,
     const SubstreamAnalyticsInputSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;
