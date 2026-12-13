@@ -74,7 +74,7 @@ class ServiceGenerated;
           example::model::types::OrderProcessed, example::model::types::OrderProcessed, functions::OrderProcessedEndpointSource, std::exception_ptr>;
   struct ConsumeOrderProcessedKafkaConsumerOwner final {
     ConsumeOrderProcessedKafkaConsumerOwner(
-        servicelib::IServiceEnvironment& environment, int endpoint_id)
+        servicelib::IRuntimeEnvironment& environment, int endpoint_id)
         : client(environment, endpoint_id) {}
 
     servicelib::datasource::kafka::LibrdkafkaConsumerClient client;

@@ -83,39 +83,33 @@ class DeadlineStream final : public servicelib::StreamBase {
                      std::unordered_set<size_t>&) const override {}
 };
 
-TEST(SoftDeadlineConfig, SharedFunctionUsesCallingStreamConfiguration) {
+TEST(SoftDeadlineConfig, InstancesUseInitialConfigurationAndAcceptedUpdates) {
   DeadlineEnvironment environment;
   DeadlineStream first{&environment, 1};
   DeadlineStream second{&environment, 2};
-  SoftDeadline function;
+  SoftDeadline firstFunction{125ms};
+  SoftDeadline secondFunction{350ms};
+  firstFunction.observe(environment, 1);
+  secondFunction.observe(environment, 2);
   const example::order_service::types::Order order{};
 
-  EXPECT_EQ(function(servicelib::MessageContext{}, first, order), 125ms);
-  EXPECT_EQ(function(servicelib::MessageContext{}, second, order), 350ms);
-  EXPECT_EQ(function(servicelib::MessageContext{}, first, order), 125ms);
+  EXPECT_EQ(firstFunction(servicelib::MessageContext{}, first, order), 125ms);
+  EXPECT_EQ(secondFunction(servicelib::MessageContext{}, second, order), 350ms);
+
+  DeadlineConfig updated;
+  updated.first.duration = 200;
+  updated.second.duration = 400;
+  cfg::RuntimeConfigRegistry::Publish(std::make_shared<const cfg::RuntimeConfig>(updated));
+  EXPECT_EQ(firstFunction(servicelib::MessageContext{}, first, order), 200ms);
+  EXPECT_EQ(secondFunction(servicelib::MessageContext{}, second, order), 400ms);
+  cfg::RuntimeConfigRegistry::Publish(nullptr);
 }
 
-TEST(SoftDeadlineConfig, ExplicitMarginOverridesStreamConfiguration) {
-  DeadlineEnvironment environment;
-  DeadlineStream stream{&environment, 1};
+TEST(SoftDeadlineConfig, ExplicitMarginNeedsNoRuntimeConfiguration) {
+  DeadlineStream stream{nullptr, 1};
   SoftDeadline function{75ms};
   EXPECT_EQ(function(servicelib::MessageContext{}, stream,
                      example::order_service::types::Order{}), 75ms);
-}
-
-TEST(SoftDeadlineConfig, MissingEnvironmentIsNotSilentlyZeroMargin) {
-  DeadlineStream stream{nullptr, 1};
-  SoftDeadline function;
-  EXPECT_THROW(function(servicelib::MessageContext{}, stream,
-                        example::order_service::types::Order{}), std::logic_error);
-}
-
-TEST(SoftDeadlineConfig, MissingStreamConfigurationIsReported) {
-  DeadlineEnvironment environment;
-  DeadlineStream stream{&environment, 99};
-  SoftDeadline function;
-  EXPECT_THROW(function(servicelib::MessageContext{}, stream,
-                        example::order_service::types::Order{}), std::logic_error);
 }
 
 }  // namespace

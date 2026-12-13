@@ -11,6 +11,7 @@
 #include <boost/asio/awaitable.hpp>
 
 #include <servicelib/runtime/context.hpp>
+#include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
@@ -25,7 +26,7 @@ namespace example::order_service::functions {
 struct ProcessOrderItems final {
   template <typename Output>
   boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::StreamBase& stream,
+                  servicelib::IStream& stream,
                   const example::order_service::types::Order& value,
                   Output&& out) const {
     (void)stream;

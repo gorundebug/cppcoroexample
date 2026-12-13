@@ -27,7 +27,7 @@ namespace example::analytics_service::functions {
 struct JoinOrderPaymentAnalytics final {
   template <typename Output>
   boost::asio::awaitable<bool> operator()(servicelib::MessageContext context,
-                  servicelib::StreamBase& stream,
+                  servicelib::IStream& stream,
                   std::string& key,
                   std::pair<std::vector<example::analytics_service::types::AnalyticsEvent>,
                             std::vector<example::analytics_service::types::AnalyticsEvent>>& values,

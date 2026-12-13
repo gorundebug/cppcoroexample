@@ -27,7 +27,7 @@ namespace example::order_service::functions {
 struct MapToOrderProcessed final {
   template <typename Output>
   boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::StreamBase& stream,
+                  servicelib::IStream& stream,
                   const example::order_service::types::OrderState& value,
                   Output&& out) const {
     (void)stream;

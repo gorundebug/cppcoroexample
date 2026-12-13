@@ -27,7 +27,7 @@ namespace example::inventory_service::functions {
 struct GetInventoryItemError final {
   template <typename Output>
   boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::StreamBase& stream,
+                  servicelib::IStream& stream,
                   const example::inventory_service::types::InventoryFailure& value,
                   Output&& out) const {
     (void)stream;
