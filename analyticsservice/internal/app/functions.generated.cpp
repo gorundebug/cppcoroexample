@@ -113,7 +113,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->advance_cycle_analytics = co_await makers->advance_cycle_analytics(maker_context, cfg->streams.advanceCycleAnalytics, *environment);
+            functions->advance_cycle_analytics = co_await makers->advance_cycle_analytics(maker_context, cfg->streams.advanceCycleAnalytics, environment->configListenerEnvironment("stream", cfg->streams.advanceCycleAnalytics.id, cfg->streams.advanceCycleAnalytics.name));
             if (!functions->advance_cycle_analytics) {
               throw std::logic_error("function maker AdvanceCycleAnalytics returned null");
             }
@@ -134,7 +134,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_orders = co_await makers->analytics_orders(maker_context, cfg->endpoints.analyticsOrders, *environment);
+            functions->analytics_orders = co_await makers->analytics_orders(maker_context, cfg->endpoints.analyticsOrders, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsOrders.id, cfg->endpoints.analyticsOrders.name));
             if (!functions->analytics_orders) {
               throw std::logic_error("function maker AnalyticsOrdersSource returned null");
             }
@@ -155,7 +155,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_payments = co_await makers->analytics_payments(maker_context, cfg->endpoints.analyticsPayments, *environment);
+            functions->analytics_payments = co_await makers->analytics_payments(maker_context, cfg->endpoints.analyticsPayments, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsPayments.id, cfg->endpoints.analyticsPayments.name));
             if (!functions->analytics_payments) {
               throw std::logic_error("function maker AnalyticsPaymentsSource returned null");
             }
@@ -176,7 +176,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_schedule = co_await makers->analytics_schedule(maker_context, cfg->endpoints.analyticsSchedule, *environment);
+            functions->analytics_schedule = co_await makers->analytics_schedule(maker_context, cfg->endpoints.analyticsSchedule, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsSchedule.id, cfg->endpoints.analyticsSchedule.name));
             if (!functions->analytics_schedule) {
               throw std::logic_error("function maker AnalyticsScheduleSource returned null");
             }
@@ -197,7 +197,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_shipments = co_await makers->analytics_shipments(maker_context, cfg->endpoints.analyticsShipments, *environment);
+            functions->analytics_shipments = co_await makers->analytics_shipments(maker_context, cfg->endpoints.analyticsShipments, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsShipments.id, cfg->endpoints.analyticsShipments.name));
             if (!functions->analytics_shipments) {
               throw std::logic_error("function maker AnalyticsShipmentsSource returned null");
             }
@@ -218,7 +218,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->build_substream_analytics_result = co_await makers->build_substream_analytics_result(maker_context, cfg->streams.buildSubstreamAnalyticsResult, *environment);
+            functions->build_substream_analytics_result = co_await makers->build_substream_analytics_result(maker_context, cfg->streams.buildSubstreamAnalyticsResult, environment->configListenerEnvironment("stream", cfg->streams.buildSubstreamAnalyticsResult.id, cfg->streams.buildSubstreamAnalyticsResult.name));
             if (!functions->build_substream_analytics_result) {
               throw std::logic_error("function maker BuildSubstreamAnalyticsResult returned null");
             }
@@ -239,7 +239,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->complete_cycle_analytics = co_await makers->complete_cycle_analytics(maker_context, cfg->streams.completeCycleAnalytics, *environment);
+            functions->complete_cycle_analytics = co_await makers->complete_cycle_analytics(maker_context, cfg->streams.completeCycleAnalytics, environment->configListenerEnvironment("stream", cfg->streams.completeCycleAnalytics.id, cfg->streams.completeCycleAnalytics.name));
             if (!functions->complete_cycle_analytics) {
               throw std::logic_error("function maker CompleteCycleAnalytics returned null");
             }
@@ -260,7 +260,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->consume_order_processed = co_await makers->consume_order_processed(maker_context, cfg->endpoints.orderProcessed, *environment);
+            functions->consume_order_processed = co_await makers->consume_order_processed(maker_context, cfg->endpoints.orderProcessed, environment->configListenerEnvironment("endpoint", cfg->endpoints.orderProcessed.id, cfg->endpoints.orderProcessed.name));
             if (!functions->consume_order_processed) {
               throw std::logic_error("function maker OrderProcessedEndpointSource returned null");
             }
@@ -281,7 +281,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->continue_cycle_analytics = co_await makers->continue_cycle_analytics(maker_context, cfg->streams.continueCycleAnalytics, *environment);
+            functions->continue_cycle_analytics = co_await makers->continue_cycle_analytics(maker_context, cfg->streams.continueCycleAnalytics, environment->configListenerEnvironment("stream", cfg->streams.continueCycleAnalytics.id, cfg->streams.continueCycleAnalytics.name));
             if (!functions->continue_cycle_analytics) {
               throw std::logic_error("function maker ContinueCycleAnalytics returned null");
             }
@@ -302,7 +302,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->count_order_processed = co_await makers->count_order_processed(maker_context, cfg->streams.countOrderProcessed, *environment);
+            functions->count_order_processed = co_await makers->count_order_processed(maker_context, cfg->streams.countOrderProcessed, environment->configListenerEnvironment("stream", cfg->streams.countOrderProcessed.id, cfg->streams.countOrderProcessed.name));
             if (!functions->count_order_processed) {
               throw std::logic_error("function maker CountOrderProcessed returned null");
             }
@@ -323,7 +323,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->cycle_analytics_input = co_await makers->cycle_analytics_input(maker_context, cfg->endpoints.cycleAnalyticsInput, *environment);
+            functions->cycle_analytics_input = co_await makers->cycle_analytics_input(maker_context, cfg->endpoints.cycleAnalyticsInput, environment->configListenerEnvironment("endpoint", cfg->endpoints.cycleAnalyticsInput.id, cfg->endpoints.cycleAnalyticsInput.name));
             if (!functions->cycle_analytics_input) {
               throw std::logic_error("function maker CycleAnalyticsInputSource returned null");
             }
@@ -344,7 +344,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->invoke_analytics_substream = co_await makers->invoke_analytics_substream(maker_context, cfg->streams.invokeAnalyticsSubstream, *environment);
+            functions->invoke_analytics_substream = co_await makers->invoke_analytics_substream(maker_context, cfg->streams.invokeAnalyticsSubstream, environment->configListenerEnvironment("stream", cfg->streams.invokeAnalyticsSubstream.id, cfg->streams.invokeAnalyticsSubstream.name));
             if (!functions->invoke_analytics_substream) {
               throw std::logic_error("function maker InvokeAnalyticsSubstream returned null");
             }
@@ -365,7 +365,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->join_order_payment_analytics = co_await makers->join_order_payment_analytics(maker_context, cfg->streams.joinOrderPaymentAnalytics, *environment);
+            functions->join_order_payment_analytics = co_await makers->join_order_payment_analytics(maker_context, cfg->streams.joinOrderPaymentAnalytics, environment->configListenerEnvironment("stream", cfg->streams.joinOrderPaymentAnalytics.id, cfg->streams.joinOrderPaymentAnalytics.name));
             if (!functions->join_order_payment_analytics) {
               throw std::logic_error("function maker JoinOrderPaymentAnalytics returned null");
             }
@@ -386,7 +386,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->key_orders_for_join = co_await makers->key_orders_for_join(maker_context, cfg->streams.keyOrdersForJoin, *environment);
+            functions->key_orders_for_join = co_await makers->key_orders_for_join(maker_context, cfg->streams.keyOrdersForJoin, environment->configListenerEnvironment("stream", cfg->streams.keyOrdersForJoin.id, cfg->streams.keyOrdersForJoin.name));
             if (!functions->key_orders_for_join) {
               throw std::logic_error("function maker KeyOrdersForJoin returned null");
             }
@@ -407,7 +407,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->key_orders_for_multi_join = co_await makers->key_orders_for_multi_join(maker_context, cfg->streams.keyOrdersForMultiJoin, *environment);
+            functions->key_orders_for_multi_join = co_await makers->key_orders_for_multi_join(maker_context, cfg->streams.keyOrdersForMultiJoin, environment->configListenerEnvironment("stream", cfg->streams.keyOrdersForMultiJoin.id, cfg->streams.keyOrdersForMultiJoin.name));
             if (!functions->key_orders_for_multi_join) {
               throw std::logic_error("function maker KeyOrdersForMultiJoin returned null");
             }
@@ -428,7 +428,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->key_payments_for_join = co_await makers->key_payments_for_join(maker_context, cfg->streams.keyPaymentsForJoin, *environment);
+            functions->key_payments_for_join = co_await makers->key_payments_for_join(maker_context, cfg->streams.keyPaymentsForJoin, environment->configListenerEnvironment("stream", cfg->streams.keyPaymentsForJoin.id, cfg->streams.keyPaymentsForJoin.name));
             if (!functions->key_payments_for_join) {
               throw std::logic_error("function maker KeyPaymentsForJoin returned null");
             }
@@ -449,7 +449,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->key_payments_for_multi_join = co_await makers->key_payments_for_multi_join(maker_context, cfg->streams.keyPaymentsForMultiJoin, *environment);
+            functions->key_payments_for_multi_join = co_await makers->key_payments_for_multi_join(maker_context, cfg->streams.keyPaymentsForMultiJoin, environment->configListenerEnvironment("stream", cfg->streams.keyPaymentsForMultiJoin.id, cfg->streams.keyPaymentsForMultiJoin.name));
             if (!functions->key_payments_for_multi_join) {
               throw std::logic_error("function maker KeyPaymentsForMultiJoin returned null");
             }
@@ -470,7 +470,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->key_shipments_for_multi_join = co_await makers->key_shipments_for_multi_join(maker_context, cfg->streams.keyShipmentsForMultiJoin, *environment);
+            functions->key_shipments_for_multi_join = co_await makers->key_shipments_for_multi_join(maker_context, cfg->streams.keyShipmentsForMultiJoin, environment->configListenerEnvironment("stream", cfg->streams.keyShipmentsForMultiJoin.id, cfg->streams.keyShipmentsForMultiJoin.name));
             if (!functions->key_shipments_for_multi_join) {
               throw std::logic_error("function maker KeyShipmentsForMultiJoin returned null");
             }
@@ -491,7 +491,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->multi_join_analytics_events = co_await makers->multi_join_analytics_events(maker_context, cfg->streams.multiJoinAnalyticsEvents, *environment);
+            functions->multi_join_analytics_events = co_await makers->multi_join_analytics_events(maker_context, cfg->streams.multiJoinAnalyticsEvents, environment->configListenerEnvironment("stream", cfg->streams.multiJoinAnalyticsEvents.id, cfg->streams.multiJoinAnalyticsEvents.name));
             if (!functions->multi_join_analytics_events) {
               throw std::logic_error("function maker MultiJoinAnalyticsEvents returned null");
             }
@@ -512,7 +512,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->route_analytics_result = co_await makers->route_analytics_result(maker_context, cfg->streams.routeAnalyticsResult, *environment);
+            functions->route_analytics_result = co_await makers->route_analytics_result(maker_context, cfg->streams.routeAnalyticsResult, environment->configListenerEnvironment("stream", cfg->streams.routeAnalyticsResult.id, cfg->streams.routeAnalyticsResult.name));
             if (!functions->route_analytics_result) {
               throw std::logic_error("function maker RouteAnalyticsResult returned null");
             }
@@ -533,7 +533,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->substream_analytics_input = co_await makers->substream_analytics_input(maker_context, cfg->endpoints.substreamAnalyticsInput, *environment);
+            functions->substream_analytics_input = co_await makers->substream_analytics_input(maker_context, cfg->endpoints.substreamAnalyticsInput, environment->configListenerEnvironment("endpoint", cfg->endpoints.substreamAnalyticsInput.id, cfg->endpoints.substreamAnalyticsInput.name));
             if (!functions->substream_analytics_input) {
               throw std::logic_error("function maker SubstreamAnalyticsInputSource returned null");
             }
@@ -554,7 +554,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_cycle_analytics = co_await makers->write_cycle_analytics(maker_context, cfg->endpoints.cycleAnalyticsResult, *environment);
+            functions->write_cycle_analytics = co_await makers->write_cycle_analytics(maker_context, cfg->endpoints.cycleAnalyticsResult, environment->configListenerEnvironment("endpoint", cfg->endpoints.cycleAnalyticsResult.id, cfg->endpoints.cycleAnalyticsResult.name));
             if (!functions->write_cycle_analytics) {
               throw std::logic_error("function maker CycleAnalyticsResultSink returned null");
             }
@@ -575,7 +575,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_high_value_analytics = co_await makers->write_high_value_analytics(maker_context, cfg->endpoints.highValueAnalytics, *environment);
+            functions->write_high_value_analytics = co_await makers->write_high_value_analytics(maker_context, cfg->endpoints.highValueAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.highValueAnalytics.id, cfg->endpoints.highValueAnalytics.name));
             if (!functions->write_high_value_analytics) {
               throw std::logic_error("function maker HighValueAnalyticsSink returned null");
             }
@@ -596,7 +596,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_joined_analytics = co_await makers->write_joined_analytics(maker_context, cfg->endpoints.joinedAnalytics, *environment);
+            functions->write_joined_analytics = co_await makers->write_joined_analytics(maker_context, cfg->endpoints.joinedAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.joinedAnalytics.id, cfg->endpoints.joinedAnalytics.name));
             if (!functions->write_joined_analytics) {
               throw std::logic_error("function maker JoinedAnalyticsSink returned null");
             }
@@ -617,7 +617,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_standard_analytics = co_await makers->write_standard_analytics(maker_context, cfg->endpoints.standardAnalytics, *environment);
+            functions->write_standard_analytics = co_await makers->write_standard_analytics(maker_context, cfg->endpoints.standardAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.standardAnalytics.id, cfg->endpoints.standardAnalytics.name));
             if (!functions->write_standard_analytics) {
               throw std::logic_error("function maker StandardAnalyticsSink returned null");
             }
@@ -638,7 +638,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_substream_analytics = co_await makers->write_substream_analytics(maker_context, cfg->endpoints.substreamAnalyticsResult, *environment);
+            functions->write_substream_analytics = co_await makers->write_substream_analytics(maker_context, cfg->endpoints.substreamAnalyticsResult, environment->configListenerEnvironment("endpoint", cfg->endpoints.substreamAnalyticsResult.id, cfg->endpoints.substreamAnalyticsResult.name));
             if (!functions->write_substream_analytics) {
               throw std::logic_error("function maker SubstreamAnalyticsResultSink returned null");
             }

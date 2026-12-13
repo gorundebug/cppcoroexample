@@ -59,7 +59,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->map_order_item_result_to_order_state = co_await makers->map_order_item_result_to_order_state(maker_context, cfg->streams.mapOrderItemResultToOrderState, *environment);
+            functions->map_order_item_result_to_order_state = co_await makers->map_order_item_result_to_order_state(maker_context, cfg->streams.mapOrderItemResultToOrderState, environment->configListenerEnvironment("stream", cfg->streams.mapOrderItemResultToOrderState.id, cfg->streams.mapOrderItemResultToOrderState.name));
             if (!functions->map_order_item_result_to_order_state) {
               throw std::logic_error("function maker MapOrderItemResultToOrderState returned null");
             }
@@ -80,7 +80,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->map_to_order_processed = co_await makers->map_to_order_processed(maker_context, cfg->streams.mapToOrderProcessed, *environment);
+            functions->map_to_order_processed = co_await makers->map_to_order_processed(maker_context, cfg->streams.mapToOrderProcessed, environment->configListenerEnvironment("stream", cfg->streams.mapToOrderProcessed.id, cfg->streams.mapToOrderProcessed.name));
             if (!functions->map_to_order_processed) {
               throw std::logic_error("function maker MapToOrderProcessed returned null");
             }
@@ -101,7 +101,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->map_to_order_state = co_await makers->map_to_order_state(maker_context, cfg->streams.mapToOrderState, *environment);
+            functions->map_to_order_state = co_await makers->map_to_order_state(maker_context, cfg->streams.mapToOrderState, environment->configListenerEnvironment("stream", cfg->streams.mapToOrderState.id, cfg->streams.mapToOrderState.name));
             if (!functions->map_to_order_state) {
               throw std::logic_error("function maker MapToOrderState returned null");
             }
@@ -122,7 +122,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_order = co_await makers->process_order(maker_context, cfg->endpoints.processOrder, *environment);
+            functions->process_order = co_await makers->process_order(maker_context, cfg->endpoints.processOrder, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrder.id, cfg->endpoints.processOrder.name));
             if (!functions->process_order) {
               throw std::logic_error("function maker ProcessOrderSource returned null");
             }
@@ -143,7 +143,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_order_item = co_await makers->process_order_item(maker_context, cfg->endpoints.processOrderItem, *environment);
+            functions->process_order_item = co_await makers->process_order_item(maker_context, cfg->endpoints.processOrderItem, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrderItem.id, cfg->endpoints.processOrderItem.name));
             if (!functions->process_order_item) {
               throw std::logic_error("function maker ProcessOrderItemSink returned null");
             }
@@ -164,7 +164,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_order_items = co_await makers->process_order_items(maker_context, cfg->streams.processOrderItems, *environment);
+            functions->process_order_items = co_await makers->process_order_items(maker_context, cfg->streams.processOrderItems, environment->configListenerEnvironment("stream", cfg->streams.processOrderItems.id, cfg->streams.processOrderItems.name));
             if (!functions->process_order_items) {
               throw std::logic_error("function maker ProcessOrderItems returned null");
             }
@@ -185,7 +185,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->publish_order_processed = co_await makers->publish_order_processed(maker_context, cfg->endpoints.orderProcessed, *environment);
+            functions->publish_order_processed = co_await makers->publish_order_processed(maker_context, cfg->endpoints.orderProcessed, environment->configListenerEnvironment("endpoint", cfg->endpoints.orderProcessed.id, cfg->endpoints.orderProcessed.name));
             if (!functions->publish_order_processed) {
               throw std::logic_error("function maker OrderProcessedEndpointSink returned null");
             }
@@ -206,7 +206,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->soft_deadline = co_await makers->soft_deadline(maker_context, cfg->streams.softDeadline, *environment);
+            functions->soft_deadline = co_await makers->soft_deadline(maker_context, cfg->streams.softDeadline, environment->configListenerEnvironment("stream", cfg->streams.softDeadline.id, cfg->streams.softDeadline.name));
             if (!functions->soft_deadline) {
               throw std::logic_error("function maker SoftDeadline returned null");
             }

@@ -154,6 +154,8 @@ class Config final : public servicelib::config::IConfig {
   } types;
 
   CustomConfig custom;
+  servicelib::config::PropertiesReader properties;
+  servicelib::config::PropertiesReader Properties() const override { return properties; }
 
   std::vector<const servicelib::config::ServiceConfig*> GetServices()
       const override {
@@ -991,9 +993,7 @@ template <typename T>
 inline void ApplyCustomProperties(const YAML::Node& value, T& config) {
   if (!value.IsDefined() || !value.IsMap()) return;
   const auto parsed = servicelib::config::YamlValue(value).As<T>();
-  for (const auto& [name, property] : parsed.properties) {
-    config.properties.insert_or_assign(name, property);
-  }
+  config.properties.Merge(parsed.properties);
 }
 
 inline YAML::Node FindConfigObject(const YAML::Node& root,
@@ -1016,6 +1016,7 @@ inline YAML::Node FindConfigObject(const YAML::Node& root,
 }
 
 inline void ApplyConfig(const YAML::Node& value, Config& config) {
+servicelib::config::detail::ParseRemainingProperties(servicelib::config::YamlValue(value), {"services", "streams", "dataConnectors", "endpoints", "pools", "links", "modules", "types"}, config.properties);
   {
     const auto object = FindConfigObject(value, "endpoints", "analyticsOrders");
     if (const auto field = object["enabled"]; field.IsDefined() && !field.IsNull()) {

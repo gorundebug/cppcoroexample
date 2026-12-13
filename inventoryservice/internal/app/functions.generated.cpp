@@ -44,7 +44,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->get_inventory_item_data = co_await makers->get_inventory_item_data(maker_context, cfg->streams.getInventoryItemData, *environment);
+            functions->get_inventory_item_data = co_await makers->get_inventory_item_data(maker_context, cfg->streams.getInventoryItemData, environment->configListenerEnvironment("stream", cfg->streams.getInventoryItemData.id, cfg->streams.getInventoryItemData.name));
             if (!functions->get_inventory_item_data) {
               throw std::logic_error("function maker GetInventoryItemData returned null");
             }
@@ -65,7 +65,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->map_inventory_item_error = co_await makers->map_inventory_item_error(maker_context, cfg->streams.mapInventoryItemError, *environment);
+            functions->map_inventory_item_error = co_await makers->map_inventory_item_error(maker_context, cfg->streams.mapInventoryItemError, environment->configListenerEnvironment("stream", cfg->streams.mapInventoryItemError.id, cfg->streams.mapInventoryItemError.name));
             if (!functions->map_inventory_item_error) {
               throw std::logic_error("function maker GetInventoryItemError returned null");
             }
@@ -86,7 +86,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_inventory_item = co_await makers->process_inventory_item(maker_context, cfg->endpoints.processOrderItem, *environment);
+            functions->process_inventory_item = co_await makers->process_inventory_item(maker_context, cfg->endpoints.processOrderItem, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrderItem.id, cfg->endpoints.processOrderItem.name));
             if (!functions->process_inventory_item) {
               throw std::logic_error("function maker ProcessOrderItemSource returned null");
             }
