@@ -50,6 +50,7 @@ boost::asio::awaitable<void> ServiceGenerated::start(servicelib::Context context
   try {
 
     servicelib::config::RuntimeConfigRegistry::Publish(runtime_config_);
+    this->initializeServiceIdentity();
     co_await serviceInit(context);
     makers_.initMakers(executor_, io_context_);
     co_await customMakersInit(context);
