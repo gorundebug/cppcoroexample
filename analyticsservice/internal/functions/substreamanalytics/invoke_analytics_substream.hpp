@@ -52,20 +52,21 @@ struct InvokeAnalyticsSubstream final {
   std::shared_ptr<servicelib::ISubStream<Event, Result>> substream_;
 };
 
-struct InvokeAnalyticsSubstreamDependencies {};
+struct InvokeAnalyticsSubstreamDependencies {
+  std::shared_ptr<servicelib::ISubStream<InvokeAnalyticsSubstream::Event, InvokeAnalyticsSubstream::Result>> analyzeAnalyticsSubstream;
+};
 
 inline boost::asio::awaitable<std::unique_ptr<InvokeAnalyticsSubstream>> MakeInvokeAnalyticsSubstream(
     servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
     const InvokeAnalyticsSubstreamDependencies* dependencies) {
   (void)config;
-  (void)dependencies;
   (void)context;
   (void)environment;
 
-  throw std::logic_error(
-      "InvokeAnalyticsSubstream must be constructed by "
-      "Service::customMakersInit with the analyzeAnalyticsSubstream handle");
-  co_return std::unique_ptr<InvokeAnalyticsSubstream>{};
+  if (!dependencies || !dependencies->analyzeAnalyticsSubstream) {
+    throw std::invalid_argument("analytics SubStream is required");
+  }
+  co_return std::make_unique<InvokeAnalyticsSubstream>(dependencies->analyzeAnalyticsSubstream);
 }
 
 }  // namespace example::analytics_service::functions

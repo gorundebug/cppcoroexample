@@ -1,4 +1,4 @@
-# Task 24/26: `StandardAnalyticsSink`
+# Task 24/26: `JoinedAnalyticsSink`
 
 > Rules: [`spec/rules.md`](../rules.md)
 
@@ -8,14 +8,14 @@ Paths and commands below are relative to the generated project root.
 |-------|-------|
 | Language | `C++/Coro` |
 | Kind | `custom-sink` |
-| File | `analyticsservice/internal/functions/endpoint/standard_analytics_sink.hpp` |
-| Test | `analyticsservice/internal/functions/endpoint/standard_analytics_sink_test.cpp` |
+| File | `analyticsservice/internal/functions/endpoint/joined_analytics_sink.hpp` |
+| Test | `analyticsservice/internal/functions/endpoint/joined_analytics_sink_test.cpp` |
 | Service | `Analytics Service` |
 
 
 ## Behaviour
 
-Validate and record analytics results routed to the standard Case branch.
+Validate the result of the two-way analytics join.
 
 
 
@@ -25,12 +25,12 @@ Validate and record analytics results routed to the standard Case branch.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
-- [ ] Open `analyticsservice/internal/functions/endpoint/standard_analytics_sink.hpp` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsResult` in `analyticsservice/internal/types/analytics_result.hpp`
-- [ ] Implement the C++ coroutine function object without retaining borrowed payload/context references
-- [ ] Await collector, sender and result operations according to their generated contracts
-- [ ] Run `./scripts/test.generated.sh`
-- [ ] Implement meaningful assertions in `analyticsservice/internal/functions/endpoint/standard_analytics_sink_test.cpp`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task24.md — StandardAnalyticsSink — C++/Coro — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
+- [x] Open `analyticsservice/internal/functions/endpoint/joined_analytics_sink.hpp` and preserve its generated contract
+- [x] Inspect input type `AnalyticsResult` in `analyticsservice/internal/types/analytics_result.hpp`
+- [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
+- [x] Await collector, sender and result operations according to their generated contracts
+- [x] Run `./scripts/test.generated.sh`
+- [x] Implement meaningful assertions in `analyticsservice/internal/functions/endpoint/joined_analytics_sink_test.cpp`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task24.md — JoinedAnalyticsSink — C++/Coro — done`

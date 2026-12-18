@@ -118,5 +118,30 @@ TEST(ProcessOrderSource, TimeoutKeepsOrderIdAndOriginalTotal) {
   EXPECT_TRUE(result->done);
   result->callback = {};
 }
+
+TEST(ProcessOrderSource, RejectsInvalidInputAndFinalizesFailedInvocation) {
+  ProcessOrderSource handler;
+  Collector stream;
+  for (const auto* body : {"invalid", R"({"items":[]})", R"({"items":[{"item_id":"one","sku":"SKU-001","quantity":0}]})"}) {
+    servicelib::http::Request request;
+    request.body = body;
+    servicelib::http::Response response;
+    HandlerData data{request, response, {}};
+    EXPECT_THROW(test::Run(handler.beginRequest({}, stream, data)), std::exception);
+    EXPECT_EQ(response.status, 400);
+    EXPECT_FALSE(stream.received.has_value());
+  }
+  servicelib::http::Request request;
+  request.body = kBody;
+  servicelib::http::Response response;
+  HandlerData data{request, response, {}};
+  auto begin = test::Run(handler.beginRequest({}, stream, data));
+  const auto error = std::make_exception_ptr(std::runtime_error("pipeline failed"));
+  test::Run(handler.endRequest(begin.context, stream, error, begin.state, data));
+  EXPECT_EQ(response.status, 500);
+  EXPECT_EQ(data.responseBody, "internal server error\n");
+  EXPECT_TRUE(begin.state.shared->cancel.stop_requested());
+}
+
 }  // namespace
 }  // namespace example::order_service::functions

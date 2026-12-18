@@ -27,13 +27,13 @@ Join matching order and payment analytics events and emit their combined total.
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
-- [ ] Open `analyticsservice/internal/functions/joinanalytics/join_order_payment_analytics.hpp` and preserve its generated contract
-- [ ] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analytics_event.hpp`
-- [ ] Inspect output type `AnalyticsResult` in `analyticsservice/internal/types/analytics_result.hpp`
-- [ ] Implement the C++ coroutine function object without retaining borrowed payload/context references
-- [ ] Await collector, sender and result operations according to their generated contracts
-- [ ] Run `./scripts/test.generated.sh`
-- [ ] Implement meaningful assertions in `analyticsservice/internal/functions/joinanalytics/join_order_payment_analytics_test.cpp`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] analyticsservice/task7.md — JoinOrderPaymentAnalytics — C++/Coro — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
+- [x] Open `analyticsservice/internal/functions/joinanalytics/join_order_payment_analytics.hpp` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analytics_event.hpp`
+- [x] Inspect output type `AnalyticsResult` in `analyticsservice/internal/types/analytics_result.hpp`
+- [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
+- [x] Await collector, sender and result operations according to their generated contracts
+- [x] Run `./scripts/test.generated.sh`
+- [x] Implement meaningful assertions in `analyticsservice/internal/functions/joinanalytics/join_order_payment_analytics_test.cpp`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/task7.md — JoinOrderPaymentAnalytics — C++/Coro — done`

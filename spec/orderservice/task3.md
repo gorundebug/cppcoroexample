@@ -28,13 +28,13 @@ Do not add item results at this stage; results received before the timeout are i
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
-- [ ] Open `orderservice/internal/functions/order/map_to_order_state.hpp` and preserve its generated contract
-- [ ] Inspect input type `Order` in `orderservice/internal/types/order.hpp`
-- [ ] Inspect output type `OrderState` in `orderservice/internal/types/order_state.hpp`
-- [ ] Implement the C++ coroutine function object without retaining borrowed payload/context references
-- [ ] Await collector, sender and result operations according to their generated contracts
-- [ ] Run `./scripts/test.generated.sh`
-- [ ] Implement meaningful assertions in `orderservice/internal/functions/order/map_to_order_state_test.cpp`
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] orderservice/task3.md — MapToOrderState — C++/Coro — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
+- [x] Open `orderservice/internal/functions/order/map_to_order_state.hpp` and preserve its generated contract
+- [x] Inspect input type `Order` in `orderservice/internal/types/order.hpp`
+- [x] Inspect output type `OrderState` in `orderservice/internal/types/order_state.hpp`
+- [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
+- [x] Await collector, sender and result operations according to their generated contracts
+- [x] Run `./scripts/test.generated.sh`
+- [x] Implement meaningful assertions in `orderservice/internal/functions/order/map_to_order_state_test.cpp`
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] orderservice/task3.md — MapToOrderState — C++/Coro — done`

@@ -75,6 +75,9 @@ class ServiceGenerated;
   using WriteCycleAnalyticsCustomSinkEndpoint =
       servicelib::datasink::localsink::Endpoint<
           example::analytics_service::types::AnalyticsEvent, std::monostate, functions::CycleAnalyticsResultSink, std::exception_ptr>;
+  using WriteSubstreamAnalyticsCustomSinkEndpoint =
+      servicelib::datasink::localsink::Endpoint<
+          example::analytics_service::types::AnalyticsResult, std::monostate, functions::SubstreamAnalyticsResultSink, std::exception_ptr>;
   using WriteJoinedAnalyticsCustomSinkEndpoint =
       servicelib::datasink::localsink::Endpoint<
           example::analytics_service::types::AnalyticsResult, std::monostate, functions::JoinedAnalyticsSink, std::exception_ptr>;
@@ -84,9 +87,6 @@ class ServiceGenerated;
   using WriteStandardAnalyticsCustomSinkEndpoint =
       servicelib::datasink::localsink::Endpoint<
           example::analytics_service::types::AnalyticsResult, std::monostate, functions::StandardAnalyticsSink, std::exception_ptr>;
-  using WriteSubstreamAnalyticsCustomSinkEndpoint =
-      servicelib::datasink::localsink::Endpoint<
-          example::analytics_service::types::AnalyticsResult, std::monostate, functions::SubstreamAnalyticsResultSink, std::exception_ptr>;
 
 
 
@@ -104,6 +104,21 @@ class ServiceGenerated;
         }
         return binding->endpoint->consume(
             std::move(context), servicelib::Payload<example::analytics_service::types::AnalyticsEvent>::make(value));
+      }
+    };
+  };
+  struct WriteSubstreamAnalyticsSinkBinding final {
+    using Endpoint = WriteSubstreamAnalyticsCustomSinkEndpoint;
+    Endpoint* endpoint{};
+    struct Function final {
+      WriteSubstreamAnalyticsSinkBinding* binding;
+      boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
+                      const example::analytics_service::types::AnalyticsResult& value) const {
+        if (!binding->endpoint) {
+          throw std::logic_error("sink endpoint is not bound");
+        }
+        return binding->endpoint->consume(
+            std::move(context), servicelib::Payload<example::analytics_service::types::AnalyticsResult>::make(value));
       }
     };
   };
@@ -152,28 +167,13 @@ class ServiceGenerated;
       }
     };
   };
-  struct WriteSubstreamAnalyticsSinkBinding final {
-    using Endpoint = WriteSubstreamAnalyticsCustomSinkEndpoint;
-    Endpoint* endpoint{};
-    struct Function final {
-      WriteSubstreamAnalyticsSinkBinding* binding;
-      boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                      const example::analytics_service::types::AnalyticsResult& value) const {
-        if (!binding->endpoint) {
-          throw std::logic_error("sink endpoint is not bound");
-        }
-        return binding->endpoint->consume(
-            std::move(context), servicelib::Payload<example::analytics_service::types::AnalyticsResult>::make(value));
-      }
-    };
-  };
 
   struct ServiceBindings final {
     WriteCycleAnalyticsSinkBinding write_cycle_analytics;
+    WriteSubstreamAnalyticsSinkBinding write_substream_analytics;
     WriteJoinedAnalyticsSinkBinding write_joined_analytics;
     WriteHighValueAnalyticsSinkBinding write_high_value_analytics;
     WriteStandardAnalyticsSinkBinding write_standard_analytics;
-    WriteSubstreamAnalyticsSinkBinding write_substream_analytics;
   };
 
 

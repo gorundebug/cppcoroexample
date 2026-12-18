@@ -1,33 +1,43 @@
-#include <concepts>
-
 #include <gtest/gtest.h>
 
 #include "analyticsservice/internal/functions/endpoint/analytics_orders_source.hpp"
-#include "analyticsservice/internal/functions/endpoint/analytics_payments_source.hpp"
-#include "analyticsservice/internal/functions/endpoint/analytics_shipments_source.hpp"
-#include "analyticsservice/internal/functions/endpoint/cycle_analytics_input_source.hpp"
-#include "analyticsservice/internal/functions/endpoint/substream_analytics_input_source.hpp"
 #include "analyticsservice/internal/functions/test_stream.hpp"
 
 namespace example::analytics_service::functions {
 
 namespace {
-using Event = types::AnalyticsEvent;
+struct Results {
+  bool* complete;
+  void done() { *complete = true; }
+};
+struct InputStream {
+  bool* complete;
+  std::vector<types::AnalyticsEvent> values;
+  boost::asio::awaitable<void> collect(servicelib::MessageContext, const types::AnalyticsEvent& value) {
+    EXPECT_FALSE(*complete);
+    co_await boost::asio::post(boost::asio::use_awaitable);
+    EXPECT_FALSE(*complete);
+    values.push_back(value);
+    co_return;
+  }
+};
+}  // namespace
 
-template <typename Source>
-void CheckProducer(const std::vector<Event>& expected) {
-  Source source;
+TEST(AnalyticsOrdersSource, ProducesExpectedValues) {
+  AnalyticsOrdersSource function;
+  using Event = types::AnalyticsEvent;
+  const std::vector<Event> expected{{"high-value", 10, "order"}, {"standard", 1, "order"}};
   std::vector<Event> actual;
   std::size_t active = 0;
-  auto receive = [&](servicelib::MessageContext, servicelib::Payload<Event> value)
-      -> boost::asio::awaitable<void> {
+  auto receive = [&](servicelib::MessageContext, servicelib::Payload<Event> value) -> boost::asio::awaitable<void> {
     ++active;
     EXPECT_EQ(active, 1U);
     co_await boost::asio::post(boost::asio::use_awaitable);
     actual.push_back(value.get());
     --active;
+    co_return;
   };
-  test::Run(source.start({}, receive));
+  test::Run(function.start({}, receive));
   EXPECT_EQ(active, 0U);
   ASSERT_EQ(actual.size(), expected.size());
   for (std::size_t i = 0; i < expected.size(); ++i) {
@@ -35,46 +45,22 @@ void CheckProducer(const std::vector<Event>& expected) {
     EXPECT_EQ(actual[i].value, expected[i].value);
     EXPECT_EQ(actual[i].kind, expected[i].kind);
   }
-  test::Run(source.stop({}));
+  test::Run(function.stop({}));
 }
 
-struct Results {
-  bool* completed;
-  void done() { *completed = true; }
-};
-
-struct Stream {
-  bool* completed;
-  std::vector<Event> values;
-  boost::asio::awaitable<void> collect(servicelib::MessageContext, const Event& value) {
-    EXPECT_FALSE(*completed);
-    co_await boost::asio::post(boost::asio::use_awaitable);
-    EXPECT_FALSE(*completed);
-    values.push_back(value);
-  }
-};
-}  // namespace
-
-TEST(AnalyticsOrdersSource, ProducersAwaitDeliveryAndKeepTheirData) {
-  CheckProducer<AnalyticsOrdersSource>({{"high-value", 10, "order"}, {"standard", 1, "order"}});
-  CheckProducer<AnalyticsPaymentsSource>({{"high-value", 20, "payment"}, {"standard", 2, "payment"}});
-  CheckProducer<AnalyticsShipmentsSource>({{"high-value", 30, "shipment"}, {"standard", 3, "shipment"}});
-  CheckProducer<CycleAnalyticsInputSource>({{"cycle", 0, "cycle"}});
-  CheckProducer<SubstreamAnalyticsInputSource>({{"substream", 7, "input"}});
-}
-
-TEST(AnalyticsOrdersSource, SignalsDoneOnlyAfterDownstreamReturns) {
-  AnalyticsOrdersSource source;
-  bool completed = false;
-  Stream stream{&completed, {}};
-  auto begin = test::Run(source.beginRequest({}, stream));
-  const Event input{"order-1", 42, "order"};
-  test::Run(source.consumeMessage(begin.context, stream, begin.state, input, Results{&completed}));
-  EXPECT_TRUE(completed);
+TEST(AnalyticsOrdersSource, CompletesAfterDownstreamReceivesValue) {
+  AnalyticsOrdersSource function;
+  bool complete = false;
+  InputStream stream{&complete, {}};
+  const types::AnalyticsEvent value{"sample", 42, "event"};
+  auto begin = test::Run(function.beginRequest({}, stream));
+  test::Run(function.consumeMessage(begin.context, stream, begin.state, value, Results{&complete}));
+  EXPECT_TRUE(complete);
   ASSERT_EQ(stream.values.size(), 1U);
-  EXPECT_EQ(stream.values.front().key, input.key);
-  EXPECT_EQ(stream.values.front().value, input.value);
-  test::Run(source.endRequest(begin.context, stream, {}, begin.state));
+  EXPECT_EQ(stream.values[0].key, value.key);
+  EXPECT_EQ(stream.values[0].value, value.value);
+  EXPECT_EQ(stream.values[0].kind, value.kind);
+  test::Run(function.endRequest(begin.context, stream, {}, begin.state));
 }
 
 }  // namespace example::analytics_service::functions

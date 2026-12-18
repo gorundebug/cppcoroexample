@@ -108,10 +108,10 @@ class ServiceGenerated;
     std::shared_ptr<SubstreamAnalyticsInputCustomSourceEndpoint> substream_analytics_input;
     std::shared_ptr<servicelib::datasource::cron::Endpoint> analytics_schedule;
     std::shared_ptr<WriteCycleAnalyticsCustomSinkEndpoint> write_cycle_analytics;
+    std::shared_ptr<WriteSubstreamAnalyticsCustomSinkEndpoint> write_substream_analytics;
     std::shared_ptr<WriteJoinedAnalyticsCustomSinkEndpoint> write_joined_analytics;
     std::shared_ptr<WriteHighValueAnalyticsCustomSinkEndpoint> write_high_value_analytics;
     std::shared_ptr<WriteStandardAnalyticsCustomSinkEndpoint> write_standard_analytics;
-    std::shared_ptr<WriteSubstreamAnalyticsCustomSinkEndpoint> write_substream_analytics;
 
   void initDataSinks(ServiceGenerated& service, const config::Config& cfg);
   void initDataSources(ServiceGenerated& service, const config::Config& cfg);

@@ -37,14 +37,14 @@ If the inventory call fails, the caller returns a non-reserved PROCESSING_ERROR 
 
 ## Checklist
 
-- [ ] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
-- [ ] Open `inventoryservice/internal/functions/endpoint/process_order_item_source.hpp` and preserve its generated contract
-- [ ] Inspect emitted message type `OrderItem` in `model_cppcoro/include/example/model/types/order_item.hpp`
-- [ ] Inspect graph result type `OrderItemResult` in `model_cppcoro/include/example/model/types/order_item_result.hpp`
-- [ ] Implement the C++ coroutine function object without retaining borrowed payload/context references
-- [ ] Await collector, sender and result operations according to their generated contracts
-- [ ] Run `./scripts/test.generated.sh`
-- [ ] Implement meaningful assertions in `inventoryservice/internal/functions/endpoint/process_order_item_source_test.cpp`
-- [ ] Verify the endpoint/result lifecycle, including completion and error paths
-- [ ] Re-read this checklist
-- [ ] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — ProcessOrderItemSource — C++/Coro — done`
+- [x] Read [`spec/rules.md`](../rules.md), especially the `C++/Coro` section
+- [x] Open `inventoryservice/internal/functions/endpoint/process_order_item_source.hpp` and preserve its generated contract
+- [x] Inspect emitted message type `OrderItem` in `model_cppcoro/include/example/model/types/order_item.hpp`
+- [x] Inspect graph result type `OrderItemResult` in `model_cppcoro/include/example/model/types/order_item_result.hpp`
+- [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
+- [x] Await collector, sender and result operations according to their generated contracts
+- [x] Run `./scripts/test.generated.sh`
+- [x] Implement meaningful assertions in `inventoryservice/internal/functions/endpoint/process_order_item_source_test.cpp`
+- [x] Verify the endpoint/result lifecycle, including completion and error paths
+- [x] Re-read this checklist
+- [x] Append to `spec/progress.md`: `- [x] inventoryservice/task3.md — ProcessOrderItemSource — C++/Coro — done`
