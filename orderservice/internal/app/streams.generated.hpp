@@ -59,6 +59,7 @@ class ServiceGenerated;
 struct ServiceFunctions;
 struct ServiceStreams final {
   servicelib::InputStream<example::order_service::types::Order, example::order_service::types::OrderState, std::exception_ptr, ServiceGenerated>* process_order{};
+  servicelib::StreamBase* convert_order{nullptr};
   servicelib::StreamBase* split_pipeline{nullptr};
   servicelib::StreamBase* process_order_items{nullptr};
   servicelib::SinkEndpointStreamRef<example::model::types::OrderItem, example::model::types::OrderItemResult, example::order_service::types::OrderState> process_order_item;
