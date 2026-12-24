@@ -1,0 +1,40 @@
+# Task: `CompleteCycleAnalytics`
+
+> Rules: [`spec/rules.md`](../../rules.md)
+
+Paths and commands below are relative to the generated project root.
+
+| Field | Value |
+|-------|-------|
+| Language | `C++/Coro` |
+| Kind | `filter` |
+| File | `analyticsservice/internal/functions/cycleanalytics/complete_cycle_analytics.hpp` |
+| Test | `analyticsservice/internal/functions/cycleanalytics/complete_cycle_analytics_test.cpp` |
+| Service | `Analytics Service` |
+
+
+## Behaviour
+
+Keep the terminal analytics event once its cycle counter reaches three.
+
+
+
+
+## Stream types
+- Input: `AnalyticsEvent` — `analyticsservice/internal/types/analytics_event.hpp`
+- Output: `AnalyticsEvent` — `analyticsservice/internal/types/analytics_event.hpp`
+
+## Checklist
+
+- [x] Read `servicegen://semantics/operator-selection` for the `filter` task before implementation
+- [x] Read [`spec/rules.md`](../../rules.md), especially the `C++/Coro` section
+- [x] Open `analyticsservice/internal/functions/cycleanalytics/complete_cycle_analytics.hpp` and preserve its generated contract
+- [x] Inspect input type `AnalyticsEvent` in `analyticsservice/internal/types/analytics_event.hpp`
+- [x] Inspect output type `AnalyticsEvent` in `analyticsservice/internal/types/analytics_event.hpp`
+- [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
+- [x] Await collector, sender and result operations according to their generated contracts
+- [x] Run `./scripts/test.generated.sh`
+- [x] Implement meaningful assertions in `analyticsservice/internal/functions/cycleanalytics/complete_cycle_analytics_test.cpp`
+- [x] Re-read this checklist
+- [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/cppCoro/cycleanalytics/CompleteCycleAnalytics/operator"` and record answers through the checker (task ledger `review-cycleanalytics.CompleteCycleAnalytics.md`, model ledgers per subject)
+- [x] Append to `spec/progress.md`: `- [x] analyticsservice/cycle_analytics/task-cycleanalytics.CompleteCycleAnalytics.md — CompleteCycleAnalytics — C++/Coro — done`

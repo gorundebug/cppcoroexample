@@ -14,8 +14,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "12e59733a72970a53616898e35493a8fee5769a613eb1c68ba173f63894d92ed"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "f8bf93086936a32d6442a19ddc16109b3d44c7f461f8ee8d226acf43ac122db0"
     },
     "analyticsservice/cppCoro/cron/AnalyticsScheduleSource/source": {
       "commands": [
@@ -30,8 +30,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "a12798c6486dce7360b047b73f92613a71f8d6470ea4e91d625606e4c1bd5df6"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "94dc6811bd900af540c8eae35e4307d486f6eed7868cd533d10914a08ab396b2"
     },
     "analyticsservice/cppCoro/cycleanalytics/AdvanceCycleAnalytics/operator": {
       "commands": [
@@ -46,8 +46,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "6e39da5e6ea937dd4035e1621ce97e3f90ec93afea62b34a6b4e80cdb9033adb"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "03183a2e25d2e05b6df911adf293f639306e5ed1a5ed9ed34d87230152f256c7"
     },
     "analyticsservice/cppCoro/cycleanalytics/CompleteCycleAnalytics/operator": {
       "commands": [
@@ -62,8 +62,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "1e2f665b7b95e20e433f7c1a1768fd98ca105355bfdb3dbc6751e2b9d67fa2bf"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "e59511895ea21cc94610b223d623c68286bf73a224c388b230735f55b773303d"
     },
     "analyticsservice/cppCoro/cycleanalytics/ContinueCycleAnalytics/operator": {
       "commands": [
@@ -78,8 +78,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "c8ff5e12f72e1a80dcdf505eade0c69894aa9b0780b228a18dc00b71e35e6413"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "0404c1ac5ebf102d4fd1cf6ab41e1b198c572b30ea27fd8a8f0bef656d75e70f"
     },
     "analyticsservice/cppCoro/endpoint/AnalyticsOrdersSource/source": {
       "commands": [
@@ -94,8 +94,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "d408ad83a97d4b7c53e9385aaf36d9293a74a6f35030faeabd0d9d4e6f26bcf8"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "d7d0948e92911696498bb7db4ebac39f8bc0f238365955f4f6a874bb4161c0b4"
     },
     "analyticsservice/cppCoro/endpoint/AnalyticsPaymentsSource/source": {
       "commands": [
@@ -110,8 +110,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "13c32800f2eb108165a6acd95c170f5bc3dc57fe832bdb25636c423bc6981657"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "1b6b1856d47ad6b6e5b1361dffdfbb2f953c7a989a02a325eb3197cc7aa7e4e5"
     },
     "analyticsservice/cppCoro/endpoint/AnalyticsShipmentsSource/source": {
       "commands": [
@@ -126,8 +126,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "bb0336a7385e33125e18ce6b483f1303c703193225c630a4315fee122b895d23"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "10080b4126068fd7153a1d63ec737560891afdc234126ff2fe82f3de720cc7ac"
     },
     "analyticsservice/cppCoro/endpoint/CycleAnalyticsInputSource/source": {
       "commands": [
@@ -142,8 +142,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "f7a6aaf77d8ab62b665d5ae1c788d437630eea6a75b4c9bf940172ea50ffd6a3"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "43347ff4476b5a7e548bcc102a7f8da217c9064ad02f9dc60a137af8f847b75a"
     },
     "analyticsservice/cppCoro/endpoint/CycleAnalyticsResultSink/sink": {
       "commands": [
@@ -158,8 +158,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "a7f495c2eca22d87338c8ef2c34c5e377e64dd6ad8e9e12eaa877cde8c48c55a"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "210ce2877902d8909ae715c3f7bc1dddc9cbe49f0bdcacf159be7f3cfa7fcbff"
     },
     "analyticsservice/cppCoro/endpoint/HighValueAnalyticsSink/sink": {
       "commands": [
@@ -174,8 +174,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "b5ad5a97357fce3fffac7c76b1d5cfa8ac440847aa92cd3e8c3951f2d6502b39"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "7ad98dc79d0879949f0cb2017a1e79c3daf76756fecc726384e3799e64686913"
     },
     "analyticsservice/cppCoro/endpoint/JoinedAnalyticsSink/sink": {
       "commands": [
@@ -190,8 +190,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "cd20051f3f035da4b3349945d40ce13d916d45ee8a96a43229fc42b0972d0779"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "f34f02b479b6cba7e663b187514ce2d4652d6c654475a05fb3fe4fba5e3eb371"
     },
     "analyticsservice/cppCoro/endpoint/OrderProcessedEndpointSource/source": {
       "commands": [
@@ -206,8 +206,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "a8d7bda9935621b50e9ee9701e25b80ac53e858911e4c2c19805148c8a8bf287"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "4fb81c7143b78fe39d0b01d4f324b0e791dc9b7a9650dd983d2818dd76bfba1e"
     },
     "analyticsservice/cppCoro/endpoint/StandardAnalyticsSink/sink": {
       "commands": [
@@ -222,8 +222,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "62c7fbd2b0ce48f41f6c537095d6775f55a99db9ed0bfe654f7b7f06815550ec"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "dfccece6ed3913114e2eac7daca6f2deeeebc837ef1e9f70c4214d7e1f4560b0"
     },
     "analyticsservice/cppCoro/endpoint/SubstreamAnalyticsInputSource/source": {
       "commands": [
@@ -238,8 +238,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "7d7d7cefc278c5a5b31cf555b1ba16941089fb19ddd2e76119ad910ace64e40f"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "138738c0e596503f59454addd68ff9adb4cac3a24b2397cf34a4368742bd92b6"
     },
     "analyticsservice/cppCoro/endpoint/SubstreamAnalyticsResultSink/sink": {
       "commands": [
@@ -254,8 +254,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "08bd4d6133a1795f7a095c16edf356ee9ca80308ef6770b50b56f189b4970d00"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "ad81adbef849444ff5e97f92928c9066fc520011950f6b1d31f584ae8f9e1fda"
     },
     "analyticsservice/cppCoro/joinanalytics/JoinOrderPaymentAnalytics/operator": {
       "commands": [
@@ -270,8 +270,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "05326d0afad2971afae4247096637a3cebafa600d5e7c959cb9f01c1a4b840b7"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "0a3e4c90077eea180d950bcfc175f87b1848bdf8843f3486ffaf5e5a92507aae"
     },
     "analyticsservice/cppCoro/joinanalytics/KeyOrdersForJoin/operator": {
       "commands": [
@@ -286,8 +286,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "b43e68aaf6ef68ac1e06058251e962634d59a7c42d8051f4379eab7c19e0e00c"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "2a404109ba338fd873aef394ae2a2d2312f3950bcc827ec09eddba94969ccec0"
     },
     "analyticsservice/cppCoro/joinanalytics/KeyPaymentsForJoin/operator": {
       "commands": [
@@ -302,8 +302,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "160b6ae384b852101b55a06e8feef22a1039aec9c0e02c5b73194f7b69362e8f"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "bae2ed0c7b08c89153fe5a6c1d61a882952db0ad761e04e45198165485c1dcc9"
     },
     "analyticsservice/cppCoro/multijoinanalytics/KeyOrdersForMultiJoin/operator": {
       "commands": [
@@ -318,8 +318,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "ab4764eeb41fd98eb6ded39e53a88a9b68c3b9ec1978b49789a32f6268bef456"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "46064d203aa026bea273baa931296b18a36a4abdb7e661e8154fb5c3eb44bc64"
     },
     "analyticsservice/cppCoro/multijoinanalytics/KeyPaymentsForMultiJoin/operator": {
       "commands": [
@@ -334,8 +334,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "8e8f0837c5f13153231caa36f69de05b33957c6d5d35f2391bedfe32351c1019"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "a7641231561b0c22db596295a143812e773df90a51d31161374f81df31bc2a2f"
     },
     "analyticsservice/cppCoro/multijoinanalytics/KeyShipmentsForMultiJoin/operator": {
       "commands": [
@@ -350,8 +350,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "bd39c5b2f563495b80082625f6087ea14e2122f8899e401d79660a373ea1c746"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "af07239a33dca9d12908f9a009d47c6d10a0010c816672a3c4340b77bdd8812f"
     },
     "analyticsservice/cppCoro/multijoinanalytics/MultiJoinAnalyticsEvents/operator": {
       "commands": [
@@ -366,8 +366,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "d0f8dee6063c695ece8c3d9926b14e33094cd35ce283ccdddc4d9f7b86eada00"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "2a971433a21b07914bf39cae4ca936db2c0b4be7fd18bc2697ec6311bbc2ebc4"
     },
     "analyticsservice/cppCoro/multijoinanalytics/RouteAnalyticsResult/operator": {
       "commands": [
@@ -382,8 +382,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "4ee1c2e21d2c1b1c6fc98f61c0e30d5d63198d36e573d3f8fd0789e04e158646"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "9502c4c65870cef9760a61ff0059b01aa8202152ba54d42722f3c8723bb36ad0"
     },
     "analyticsservice/cppCoro/substreamanalytics/BuildSubstreamAnalyticsResult/operator": {
       "commands": [
@@ -398,8 +398,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "d1267c68ee065f3860da47fa0fc443180edfa287b81ff98a2edf3c04951e9cf0"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "21132092176f5dd1135eabb23b507842e31532e77ddaef0ec0a55f2c8c026e8d"
     },
     "analyticsservice/cppCoro/substreamanalytics/InvokeAnalyticsSubstream/operator": {
       "commands": [
@@ -414,8 +414,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "a9bc26e661151c51b4f460978dc1024f2a51e9909dbeb40d3979a02683ffd262"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "4bf84e2da5d2c879b2a2dbf2d09117686972f63d0c68104750235af57797fc8e"
     },
     "automationservice/golang/activity/ActivityJobEndpointSink/sink": {
       "commands": [
@@ -430,8 +430,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "10beb80467c6a607ec5ec3761e9ca62de0bdb74c86367c31e3cd84934a2b33a5"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "d8d4ba848a89089891fa6326308710a2c786650bf2fbf476a8e203caec09c181"
     },
     "automationservice/golang/activity/ActivityJobEndpointSource/source": {
       "commands": [
@@ -446,8 +446,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "ea670cd9b0dda1c1a030d65a97d69156aa30ac42b3ef500d0ff0e418f680f938"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "52d6cdd0b25ba36e5dac03afdf55011b992196b528355b3cc033c54b88f02fe5"
     },
     "automationservice/golang/activity/FanoutActivityAEndpointSink/sink": {
       "commands": [
@@ -462,8 +462,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "b19882d2ac1bb828f1e7c00e4f1f57d0860ea9529561e8c866e134b8dd6a8ed5"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "1eee9d7f76f02d35845cede1d7604b2b3c3fe3df6e040a17bd3ce621f1b3168d"
     },
     "automationservice/golang/activity/FanoutActivityAEndpointSource/source": {
       "commands": [
@@ -478,8 +478,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "8a1eade4f46e1c4bec7b4f214ac3187efe20477e712f0ab5c307c960328ee4a6"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "23bd7025a82bd1c1bf73c1c019bc82a46777883b3c70c9b413222b954730b331"
     },
     "automationservice/golang/activity/FanoutActivityBEndpointSink/sink": {
       "commands": [
@@ -494,8 +494,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "77e78b3a34b5c50a8668c1fbc347a0866cd3769ef02a48d2c7a2fa61a896c815"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "b01019676c547c573b9e4325d95c259a52baaa2f0caae02ae4d3735f81b5ec50"
     },
     "automationservice/golang/activity/FanoutActivityBEndpointSource/source": {
       "commands": [
@@ -510,8 +510,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "d62d1cfaf93f01c281ed6db5d92696cba9ce67e139a4462e5f9efef0434a3fa3"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "841bd831c5467c228e71253b584bd6cee2b956f4b9e9ba7041b9bcfb47dd1b77"
     },
     "automationservice/golang/activity/FanoutActivityCEndpointSink/sink": {
       "commands": [
@@ -526,8 +526,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "8093f33257a4c5539d55be5eb7216942c88d2010de3453d9fb4d59f7436562a8"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "f5ee3c17091b7837dfdd8d861c3e46347ae5a9591eb58b970f97517f727c5154"
     },
     "automationservice/golang/activity/FanoutActivityCEndpointSource/source": {
       "commands": [
@@ -542,8 +542,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "af7deb0b57385705318121354c81c52b93d13aae7cbbf954d83ff4aea7e79b28"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "52c734d019c2df07c45259d66ef66681b194936defa5028396077f507fe1ee2f"
     },
     "automationservice/golang/activity/SequentialActivityAEndpointSink/sink": {
       "commands": [
@@ -558,8 +558,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "22984070143d5f83b6b2c55c0830c9d88e7002ee6ecb7126016bb8e3d79a455f"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "9cf59b501f589ea91eea7956604997dee2b74ee5781913339b41ad2108a8da41"
     },
     "automationservice/golang/activity/SequentialActivityAEndpointSource/source": {
       "commands": [
@@ -574,8 +574,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "583bc71183dc7378ccba62bf0862f87bfcfec0ee40178667b14fff54e01cae79"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "e125c21b32ad22f78bf2bfc29b13e3eb8313a88c07d560fbaa425d73af4a0249"
     },
     "automationservice/golang/activity/SequentialActivityBEndpointSink/sink": {
       "commands": [
@@ -590,8 +590,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "ab7ffbaaaa9de6b3c305374b230c39e0238d81ccba210a89b62a4f6c5b1f6c64"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "2716da4d4fef1424c1b0189c9f5cd25e036b906132869fdccf55cd92194c12e4"
     },
     "automationservice/golang/activity/SequentialActivityBEndpointSource/source": {
       "commands": [
@@ -606,8 +606,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "10234e17780451f70cbdd825b3719e92c81997a049727f781edb501deda1101a"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "2594afda71f8da4313f2fe43a22ab738909eb20f75272aa737f7b465ea61a2ee"
     },
     "automationservice/golang/activity/TemporalActivityScheduleSource/source": {
       "commands": [
@@ -622,8 +622,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "045dd2a8b6ed321d4bafcf861c8f7cb918d3c1e5b0ebd2b8db4fce09a9e307de"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "9f096cf013ca39754f75e5c04f5645a731a4b32ab64b0b7959f63d2046f87e5d"
     },
     "automationservice/golang/automation/ActivityPause/operator": {
       "commands": [
@@ -638,8 +638,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "70163cd746a719c46b9f0f53195d563784168977ae97e26e1dc750ccdebc7c0b"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "840fd12077e7038fd9b8cd72fb1cd6eaf592612c480a6121ca0e71b4928dd5f3"
     },
     "automationservice/golang/automation/ObserveActivityResult/operator": {
       "commands": [
@@ -654,8 +654,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "17152748909ad210bd765318e7913d43a296505e6260267772d9606cccdaf381"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "dfbe67f22942bab8c5f2f14d898102bc609df3058ed0ab17fc093f5b08fac84a"
     },
     "automationservice/golang/automation/ObserveFanoutActivityB/operator": {
       "commands": [
@@ -670,8 +670,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "986c7235fbd802b57ff1137ec90a520cd3d4e701812c097c39ce3070723940ea"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "20304156d3a8e54118c380c82353c2926f78860b99c2f1f00c41e312fce46598"
     },
     "automationservice/golang/automation/ObserveFanoutActivityC/operator": {
       "commands": [
@@ -686,8 +686,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "55db1ecce000eb949272eba242e83027dd815316f57c1b440450c0a400aac50f"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "0a8251050f24f5f4c6bdc33e55c153847d9789c5433a637b9c38214cb53693f2"
     },
     "automationservice/golang/automation/ObserveWorkflowResult/operator": {
       "commands": [
@@ -702,8 +702,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "fcd6b67e8749bee2928ac9f1a160a8b5fc817fd1e74914bc6504e00ea2b21d45"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "d00533bc18e26fc5a903bdad78609c04388a0f5c9415f4aee76d86a031f02b00"
     },
     "automationservice/golang/automation/ProcessActivityJob/operator": {
       "commands": [
@@ -718,8 +718,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "c12367bbcdbdbcebb8c4f641f0650ba69d5fdf1ce02aa2849a0bdf063591380a"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "f5ea26c1cb14acf8dcbe7c08fd5f920a5813314d930c0a00202973ce59ff8e7d"
     },
     "automationservice/golang/automation/ProcessFanoutActivityA/operator": {
       "commands": [
@@ -734,8 +734,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "62f209a29318ffed3cefc53428ff910a6a8333d47c6645453626595630c7b227"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "1006e1ba51e9230533162b123d5ecfa87aaab1971fdaca896787431a0fd72fb5"
     },
     "automationservice/golang/automation/ProcessFanoutActivityB/operator": {
       "commands": [
@@ -750,8 +750,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "710b8dfd36c107cf669744d0e93f924704db13bbf994b8cdafa85f8a1ce27cd4"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "7b0d84ef56699d6543e65d202b35da1893482b839c4a75333c2d9dfd5d373ac1"
     },
     "automationservice/golang/automation/ProcessFanoutActivityC/operator": {
       "commands": [
@@ -766,8 +766,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "bb134ee340055ee94172d945dbae75c8c1bf4644ed46e7f8e88e6ca197094add"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "4a1fcac90615bde1e8153eece6a249d92faacdb405aca9f631b38cf3cd260eed"
     },
     "automationservice/golang/automation/ProcessScheduledActivity/operator": {
       "commands": [
@@ -782,8 +782,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "c15533379e0e35aa918e8793415d77c5491deb2c395d2612f754a294e9219cb5"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "c86084a1ca2bee54746cdbbcea226cf1731f5c0e9d6764f81a0e547b4619e65c"
     },
     "automationservice/golang/automation/ProcessScheduledWorkflow/operator": {
       "commands": [
@@ -798,8 +798,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "9a3dd3a61bd885562c0b13e803e83654d01832173a7cd8f91ce5b89de42d8e20"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "74cc451613fc6d2cbf5c79ae1308a86f238b2f7348182450248fe6cbca0437b8"
     },
     "automationservice/golang/automation/ProcessSequentialActivityA/operator": {
       "commands": [
@@ -814,8 +814,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "1ac2dc261280ed0cb3e7d05cb454f2fbfda67f4767aa612c138c3e53831e7db8"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "19136e8af536accec2ed0c12042cbe7ab3677e4ca93b3b0f967184a06f5a3f3d"
     },
     "automationservice/golang/automation/ProcessSequentialActivityB/operator": {
       "commands": [
@@ -830,8 +830,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "7c3c24814be1e995662256696c286ab2f25a55181ac3c313a5d595a3fa8e7f81"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "587c597b3071097c1e96df176f9ea82a08310292d5150ab62271717daecd9c80"
     },
     "automationservice/golang/automation/ProcessWorkflowJob/operator": {
       "commands": [
@@ -846,8 +846,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "4955b6ea1a52fdcfd04bff0b675d393caeacabaf37cce2d91d3b8a9ce98aac10"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "7aa21695dd8c8dc6b5658841951227d665e5ebe27ac6a5c32bc12794b218b3d0"
     },
     "automationservice/golang/automation/ScheduledActivityPause/operator": {
       "commands": [
@@ -862,8 +862,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "f1f9dc143a869d0da064d9adcd5fa949ee776ebac8ab0b5ea1e9b550b8ee3771"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "18b84b7d454fbeb840dcfc757b6e150e37c1332c3d53a16dfce6ba626a8a5838"
     },
     "automationservice/golang/automation/ScheduledWorkflowPause/operator": {
       "commands": [
@@ -878,8 +878,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "14f07b93a0ce73c8228429d06a052c7ba2b96387d1f08a64a1850c91facdf8b7"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "c4a73b5ee210e666e806e73fc715ee6ceacdeda2746cc603ac4a66f20953ae06"
     },
     "automationservice/golang/automation/WorkflowPause/operator": {
       "commands": [
@@ -894,8 +894,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "874282f724e2ba468224ec33152952c7039dcd3d4bbba470cd198dd21e2a89a7"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "094fdc27819310c5de8d73e4d3c85614aaf3ccefcfd723f3fe0bbeb291c11035"
     },
     "automationservice/golang/cron/LocalScheduleSource/source": {
       "commands": [
@@ -910,8 +910,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "d379c6c2b067137763ce3fccbe1ae2f520447c6b3708cf084b63c5abfb6d065d"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "4094eb906cb4ecaf0cbbfccd245fae8056f3984d0550e789ccf8f81592b45965"
     },
     "automationservice/golang/workflow/FanoutWorkflowJobEndpointSink/sink": {
       "commands": [
@@ -926,8 +926,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "14aba130c6b9b1a84052e13e5edb4d0b7c87440867a3e668a202b6501c3c22f3"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "9d4c6ff9587c272406bc746280dbb5a0f5bc6979e808c947742eea1a4ed49bf5"
     },
     "automationservice/golang/workflow/FanoutWorkflowJobEndpointSource/source": {
       "commands": [
@@ -942,8 +942,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "450b1953fea1a45a6ec9fb1f1c5be8d69e395e1de0faf1e4b05ed872755529f0"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "c95388dfaff034d0ff368775c19cf859443e42d7b11d37035e7a3c17df5a12bb"
     },
     "automationservice/golang/workflow/TemporalWorkflowScheduleSource/source": {
       "commands": [
@@ -958,8 +958,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "0959adf5826ca3eda342a774d485ad425a8ced18d751817ef36af95728d3320c"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "f016e04dbc5c8c8236e20f5be159d249f4cae8d88ffed076970c4426a6b35bc1"
     },
     "automationservice/golang/workflow/WorkflowJobEndpointSink/sink": {
       "commands": [
@@ -974,8 +974,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "b0e1fddccd9fa74f50589f481ebb382fd3a595b10d417c32eeec0a8b10877c5d"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "33d16c9cb3b229ed9b4003439f847ca2792c2cc045974c06f18f04709a2abd64"
     },
     "automationservice/golang/workflow/WorkflowJobEndpointSource/source": {
       "commands": [
@@ -990,8 +990,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "cb5425d6c9b89aff1fe6db629f82f58f4c575a4922b1cdd9d86cf11183c8b600"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "7b68d6122eada96589426e8f2603af6e2944561b3ba4e6293a63899084aca698"
     },
     "inventoryservice/cppCoro/endpoint/ProcessOrderItemSource/source": {
       "commands": [
@@ -1006,8 +1006,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "5ace7cfa1121b24df29cf5698dc5610aa064992ddad4dbc9f4cfd249d0396182"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "867a81d9560d4559f82c81f4a62eb1719c7b8c23164b413ee389ece7805257b5"
     },
     "inventoryservice/cppCoro/inventoryItem/GetInventoryItemData/operator": {
       "commands": [
@@ -1022,8 +1022,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "8132ecffea85bb9cc1954f0dea0a4b6eac840bc7763536c22ae4099e27846961"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "e6472186431773de92dcaddf787602fad6458bf0126321bdf74b68072e573158"
     },
     "inventoryservice/cppCoro/inventoryItem/GetInventoryItemError/operator": {
       "commands": [
@@ -1038,8 +1038,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "f1a90d9c56d58dd7464e63b718658b00518440d077bf4997b771a1aeacfb2be1"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "71bfe4772de66c6edff15a80435cf7fbcdf2e0fe5c42ae9d2e7532aecd4f74e6"
     },
     "orderservice/cppCoro/endpoint/OrderProcessedEndpointSink/sink": {
       "commands": [
@@ -1054,8 +1054,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "e208977aba130050818fac4ab096c0da98cc134b9dc73836387d6c09ecef5b1f"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "377d1626e6bfd74a61495afa35cab18f0edf16152a6e89f1484e391e851a9774"
     },
     "orderservice/cppCoro/endpoint/ProcessOrderItemSink/sink": {
       "commands": [
@@ -1070,8 +1070,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "5da5a812fbfd5a1374eca300093af84541749364ab3d142ac2eec8e09fab6aea"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "04792c8da00b27e9faaa58dc4eba7e8b42a89702f943c300351a23ee71556ac3"
     },
     "orderservice/cppCoro/endpoint/ProcessOrderSource/source": {
       "commands": [
@@ -1086,8 +1086,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "2c5a29d4a3b57d6a33225598fcffabd4809a7f05db832273ddc59f400b01cf51"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "42efdca0e2548c53e2866cf629bd7025116df90ef7fefc9105a00ed112f57839"
     },
     "orderservice/cppCoro/order/MapOrderItemResultToOrderState/operator": {
       "commands": [
@@ -1102,8 +1102,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "e79ce65e7c3d73ed6fa482c24b2c6f28717a64443eb1ef780dde88ab12eea6c6"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "fecb3a580c32d10d275199e5b4d6d441fd529f5c5f1141fc424663d8a2c6a499"
     },
     "orderservice/cppCoro/order/MapToOrderProcessed/operator": {
       "commands": [
@@ -1118,8 +1118,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "895fbee44e950f82182fac4d1c0985e123c0e4f0bced670532957ea8bcad97a4"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "5af70dd7c3b8ea56a3104076b4a6eb1c4cf09f1256df07ae4df114a987c0bf18"
     },
     "orderservice/cppCoro/order/MapToOrderState/operator": {
       "commands": [
@@ -1134,8 +1134,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "96ea363d60f0b08ba2df1b64e364f64e52b2505e39639d703d80ef417083679e"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "39091ab954dfbe3657e954f98c6a4ee5354511b4911d6a9c184df51e453d2dae"
     },
     "orderservice/cppCoro/order/ProcessOrderItems/operator": {
       "commands": [
@@ -1150,8 +1150,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "5d114e1a9e48c3785c759bef1008dec02de777c65f21a94239aa6426ac8436f4"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "73fc289ffc3979f5ac8a36be33dbe8407d014b1d100fb8e65b70e82c32b1bd17"
     },
     "orderservice/cppCoro/order/SoftDeadline/operator": {
       "commands": [
@@ -1166,8 +1166,8 @@
           "exitCode": 0
         }
       ],
-      "sourceFingerprint": "829197d322a4a9639ea7e3ae10b844762995944dbb5655a76a9e2afc9459102d",
-      "taskFingerprint": "580a547eac39e13a36f2714ca86b7dbec9f0e5ed0e1c86ecce440e0af1659f7f"
+      "sourceFingerprint": "4c6279dad22e09f1574afcee9e4a60afb41bff45b54e09d9c153154742861741",
+      "taskFingerprint": "bfe822888a4bfb924506235b79dc2ca3a504e1de3bb36c872e359e298bc1a31b"
     }
   }
 }
