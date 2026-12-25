@@ -1,4 +1,10 @@
 #include <chrono>
+#include <exception>
+#include <stdexcept>
+
+#include <boost/asio/co_spawn.hpp>
+#include <boost/asio/io_context.hpp>
+#include <boost/asio/use_future.hpp>
 
 #include <gtest/gtest.h>
 
@@ -28,6 +34,22 @@ TEST(SoftDeadline, FiresBeforeRequestDeadline) {
       function(context, stream, example::order_service::types::Order{});
   EXPECT_GE(delay, 350ms);
   EXPECT_LE(delay, 400ms);
+}
+
+TEST(SoftDeadline, DropsTheOrderWhenTheDelayIsRejected) {
+  SoftDeadline function;
+  test::Stream stream;
+  int output = 0;
+  boost::asio::io_context io;
+  auto done = boost::asio::co_spawn(
+      io,
+      function.delayError(servicelib::MessageContext{}, stream,
+                            example::order_service::types::Order{},
+                            std::make_exception_ptr(std::runtime_error("rejected")),
+                            output),
+      boost::asio::use_future);
+  io.run();
+  EXPECT_NO_THROW(done.get());
 }
 
 }  // namespace example::order_service::functions

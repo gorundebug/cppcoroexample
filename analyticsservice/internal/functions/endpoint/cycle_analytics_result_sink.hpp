@@ -23,11 +23,6 @@ struct CycleAnalyticsResultSink final
  {
   using State = std::monostate;
 
-  boost::asio::awaitable<std::string> getStreamId(
-      servicelib::MessageContext, const example::analytics_service::types::AnalyticsEvent&) const {
-    co_return std::string{};
-  }
-
   boost::asio::awaitable<servicelib::BeginResult<State>> beginRequest(
       servicelib::MessageContext context, auto&) const {
     co_return servicelib::BeginResult<State>{std::move(context), {}};

@@ -73,8 +73,11 @@ struct ProcessOrderItemSource final {
 
   boost::asio::awaitable<void> eof(servicelib::MessageContext, auto&, State&) const { co_return; }
 
-  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&, std::exception_ptr,
-                  State&) const { co_return; }
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&, std::exception_ptr error,
+                  State&) const {
+    if (error) std::rethrow_exception(error);
+    co_return;
+  }
 };
 
 struct ProcessOrderItemSourceDependencies {};

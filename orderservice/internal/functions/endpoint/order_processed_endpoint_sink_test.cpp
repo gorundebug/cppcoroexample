@@ -68,7 +68,6 @@ TEST_F(KafkaCoroutineSinkTest, PublishesOrderWithoutBlockingGraphWorkerAndDrains
   value.order_id = "order-42";
   auto operation = [&]() -> boost::asio::awaitable<void> {
     std::monostate stream;
-    EXPECT_EQ(co_await handler.getStreamId({}, value), value.order_id);
     auto begin = co_await handler.beginRequest({}, stream);
     co_await handler.consumeMessage(begin.context, stream, begin.state, value, message);
     co_await handler.endRequest(begin.context, stream, {}, begin.state);

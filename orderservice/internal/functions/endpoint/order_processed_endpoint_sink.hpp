@@ -23,12 +23,6 @@ namespace example::order_service::functions {
 struct OrderProcessedEndpointSink final {
   using State = std::monostate;
 
-  boost::asio::awaitable<std::string> getStreamId(
-      servicelib::MessageContext,
-      const example::model::types::OrderProcessed& value) const {
-    co_return value.order_id;
-  }
-
   boost::asio::awaitable<servicelib::BeginResult<State>> beginRequest(
       servicelib::MessageContext context, auto&) const {
     co_return servicelib::BeginResult<State>{std::move(context), {}};
