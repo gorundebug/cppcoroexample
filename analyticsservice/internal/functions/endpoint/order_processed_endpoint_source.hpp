@@ -48,7 +48,8 @@ struct OrderProcessedEndpointSource final {
     auto value = boost::json::value_to<
         example::model::types::OrderProcessed>(
         boost::json::parse(message.value()));
-    const auto message_id = value.order_id;
+    if (value.event_id.empty()) throw std::invalid_argument("order processed event ID is required");
+    const auto message_id = value.event_id;
     result.setResultCallback(
         message_id,
         [message, result](servicelib::MessageContext, auto&, State&,
@@ -63,7 +64,7 @@ struct OrderProcessedEndpointSource final {
   boost::asio::awaitable<std::string> getMessageId(
       servicelib::MessageContext, auto&, State&,
       const example::model::types::OrderProcessed& value) const {
-    co_return value.order_id;
+    co_return value.event_id;
   }
 
   boost::asio::awaitable<void> endRequest(

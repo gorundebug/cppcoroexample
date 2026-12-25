@@ -79,7 +79,7 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
   OrderState second{
       "order-123",
       "OUT_OF_STOCK",
-      {{"order-123", "two", "missing", 1, 0, false, "OUT_OF_STOCK", 7, {}}},
+      {{"order-123", "two", "missing", 1, 0, false, "PROCESSING_ERROR", 7, "private upstream host and credentials"}},
       7,
       {}};
   EXPECT_TRUE(test::Run(result->callback(second, data)));
@@ -89,6 +89,7 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
   EXPECT_EQ(json.at("status").as_string(), "PARTIALLY_CONFIRMED");
   EXPECT_EQ(json.at("total_amount").as_double(), 27);
   EXPECT_EQ(json.at("confirmed_items").as_array().size(), 2);
+  EXPECT_EQ(boost::json::value_to<std::string>(json.at("confirmed_items").as_array()[1].as_object().at("error")), "Order item processing failed");
   const auto responseBody = data.responseBody;
   EXPECT_TRUE(test::Run(result->callback(second, data)));
   EXPECT_EQ(data.responseBody, responseBody);
