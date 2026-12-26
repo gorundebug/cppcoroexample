@@ -36,7 +36,7 @@ Consumers decode the event and mark its Kafka message processed only after the p
 - [x] Inspect graph result type `OrderProcessed` in `model_cppcoro/include/example/model/types/order_processed.hpp`
 - [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
 - [x] Await collector, sender and result operations according to their generated contracts
-- [x] Run `./scripts/test.generated.sh`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `analyticsservice/internal/functions/endpoint/order_processed_endpoint_source_test.cpp`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task analyticsservice/cppCoro/endpoint/OrderProcessedEndpointSource/source"` and record answers through the checker (task ledger `review-endpoint.OrderProcessedEndpointSource.md`, model ledgers per subject)

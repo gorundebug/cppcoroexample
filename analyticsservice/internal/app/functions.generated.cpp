@@ -134,7 +134,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_orders = co_await makers->analytics_orders(maker_context, cfg->endpoints.analyticsOrders, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsOrders.id, cfg->endpoints.analyticsOrders.name));
+            functions->analytics_orders = co_await makers->analytics_orders(maker_context, cfg->endpoints.analyticsOrders, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsOrders.id, cfg->endpoints.analyticsOrders.name, servicelib::SubStreamCall::Stream{cfg->streams.analyticsOrders.id, cfg->streams.analyticsOrders.name}));
             if (!functions->analytics_orders) {
               throw std::logic_error("function maker AnalyticsOrdersSource returned null");
             }
@@ -155,7 +155,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_payments = co_await makers->analytics_payments(maker_context, cfg->endpoints.analyticsPayments, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsPayments.id, cfg->endpoints.analyticsPayments.name));
+            functions->analytics_payments = co_await makers->analytics_payments(maker_context, cfg->endpoints.analyticsPayments, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsPayments.id, cfg->endpoints.analyticsPayments.name, servicelib::SubStreamCall::Stream{cfg->streams.analyticsPayments.id, cfg->streams.analyticsPayments.name}));
             if (!functions->analytics_payments) {
               throw std::logic_error("function maker AnalyticsPaymentsSource returned null");
             }
@@ -176,7 +176,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_schedule = co_await makers->analytics_schedule(maker_context, cfg->endpoints.analyticsSchedule, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsSchedule.id, cfg->endpoints.analyticsSchedule.name));
+            functions->analytics_schedule = co_await makers->analytics_schedule(maker_context, cfg->endpoints.analyticsSchedule, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsSchedule.id, cfg->endpoints.analyticsSchedule.name, servicelib::SubStreamCall::Stream{cfg->streams.analyticsSchedule.id, cfg->streams.analyticsSchedule.name}));
             if (!functions->analytics_schedule) {
               throw std::logic_error("function maker AnalyticsScheduleSource returned null");
             }
@@ -197,7 +197,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->analytics_shipments = co_await makers->analytics_shipments(maker_context, cfg->endpoints.analyticsShipments, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsShipments.id, cfg->endpoints.analyticsShipments.name));
+            functions->analytics_shipments = co_await makers->analytics_shipments(maker_context, cfg->endpoints.analyticsShipments, environment->configListenerEnvironment("endpoint", cfg->endpoints.analyticsShipments.id, cfg->endpoints.analyticsShipments.name, servicelib::SubStreamCall::Stream{cfg->streams.analyticsShipments.id, cfg->streams.analyticsShipments.name}));
             if (!functions->analytics_shipments) {
               throw std::logic_error("function maker AnalyticsShipmentsSource returned null");
             }
@@ -260,7 +260,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->consume_order_processed = co_await makers->consume_order_processed(maker_context, cfg->endpoints.orderProcessed, environment->configListenerEnvironment("endpoint", cfg->endpoints.orderProcessed.id, cfg->endpoints.orderProcessed.name));
+            functions->consume_order_processed = co_await makers->consume_order_processed(maker_context, cfg->endpoints.orderProcessed, environment->configListenerEnvironment("endpoint", cfg->endpoints.orderProcessed.id, cfg->endpoints.orderProcessed.name, servicelib::SubStreamCall::Stream{cfg->streams.consumeOrderProcessed.id, cfg->streams.consumeOrderProcessed.name}));
             if (!functions->consume_order_processed) {
               throw std::logic_error("function maker OrderProcessedEndpointSource returned null");
             }
@@ -323,7 +323,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->cycle_analytics_input = co_await makers->cycle_analytics_input(maker_context, cfg->endpoints.cycleAnalyticsInput, environment->configListenerEnvironment("endpoint", cfg->endpoints.cycleAnalyticsInput.id, cfg->endpoints.cycleAnalyticsInput.name));
+            functions->cycle_analytics_input = co_await makers->cycle_analytics_input(maker_context, cfg->endpoints.cycleAnalyticsInput, environment->configListenerEnvironment("endpoint", cfg->endpoints.cycleAnalyticsInput.id, cfg->endpoints.cycleAnalyticsInput.name, servicelib::SubStreamCall::Stream{cfg->streams.cycleAnalyticsInput.id, cfg->streams.cycleAnalyticsInput.name}));
             if (!functions->cycle_analytics_input) {
               throw std::logic_error("function maker CycleAnalyticsInputSource returned null");
             }
@@ -533,7 +533,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->substream_analytics_input = co_await makers->substream_analytics_input(maker_context, cfg->endpoints.substreamAnalyticsInput, environment->configListenerEnvironment("endpoint", cfg->endpoints.substreamAnalyticsInput.id, cfg->endpoints.substreamAnalyticsInput.name));
+            functions->substream_analytics_input = co_await makers->substream_analytics_input(maker_context, cfg->endpoints.substreamAnalyticsInput, environment->configListenerEnvironment("endpoint", cfg->endpoints.substreamAnalyticsInput.id, cfg->endpoints.substreamAnalyticsInput.name, servicelib::SubStreamCall::Stream{cfg->streams.substreamAnalyticsInput.id, cfg->streams.substreamAnalyticsInput.name}));
             if (!functions->substream_analytics_input) {
               throw std::logic_error("function maker SubstreamAnalyticsInputSource returned null");
             }
@@ -554,7 +554,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_cycle_analytics = co_await makers->write_cycle_analytics(maker_context, cfg->endpoints.cycleAnalyticsResult, environment->configListenerEnvironment("endpoint", cfg->endpoints.cycleAnalyticsResult.id, cfg->endpoints.cycleAnalyticsResult.name));
+            functions->write_cycle_analytics = co_await makers->write_cycle_analytics(maker_context, cfg->endpoints.cycleAnalyticsResult, environment->configListenerEnvironment("endpoint", cfg->endpoints.cycleAnalyticsResult.id, cfg->endpoints.cycleAnalyticsResult.name, servicelib::SubStreamCall::Stream{cfg->streams.writeCycleAnalytics.id, cfg->streams.writeCycleAnalytics.name}));
             if (!functions->write_cycle_analytics) {
               throw std::logic_error("function maker CycleAnalyticsResultSink returned null");
             }
@@ -575,7 +575,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_high_value_analytics = co_await makers->write_high_value_analytics(maker_context, cfg->endpoints.highValueAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.highValueAnalytics.id, cfg->endpoints.highValueAnalytics.name));
+            functions->write_high_value_analytics = co_await makers->write_high_value_analytics(maker_context, cfg->endpoints.highValueAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.highValueAnalytics.id, cfg->endpoints.highValueAnalytics.name, servicelib::SubStreamCall::Stream{cfg->streams.writeHighValueAnalytics.id, cfg->streams.writeHighValueAnalytics.name}));
             if (!functions->write_high_value_analytics) {
               throw std::logic_error("function maker HighValueAnalyticsSink returned null");
             }
@@ -596,7 +596,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_joined_analytics = co_await makers->write_joined_analytics(maker_context, cfg->endpoints.joinedAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.joinedAnalytics.id, cfg->endpoints.joinedAnalytics.name));
+            functions->write_joined_analytics = co_await makers->write_joined_analytics(maker_context, cfg->endpoints.joinedAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.joinedAnalytics.id, cfg->endpoints.joinedAnalytics.name, servicelib::SubStreamCall::Stream{cfg->streams.writeJoinedAnalytics.id, cfg->streams.writeJoinedAnalytics.name}));
             if (!functions->write_joined_analytics) {
               throw std::logic_error("function maker JoinedAnalyticsSink returned null");
             }
@@ -617,7 +617,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_standard_analytics = co_await makers->write_standard_analytics(maker_context, cfg->endpoints.standardAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.standardAnalytics.id, cfg->endpoints.standardAnalytics.name));
+            functions->write_standard_analytics = co_await makers->write_standard_analytics(maker_context, cfg->endpoints.standardAnalytics, environment->configListenerEnvironment("endpoint", cfg->endpoints.standardAnalytics.id, cfg->endpoints.standardAnalytics.name, servicelib::SubStreamCall::Stream{cfg->streams.writeStandardAnalytics.id, cfg->streams.writeStandardAnalytics.name}));
             if (!functions->write_standard_analytics) {
               throw std::logic_error("function maker StandardAnalyticsSink returned null");
             }
@@ -638,7 +638,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->write_substream_analytics = co_await makers->write_substream_analytics(maker_context, cfg->endpoints.substreamAnalyticsResult, environment->configListenerEnvironment("endpoint", cfg->endpoints.substreamAnalyticsResult.id, cfg->endpoints.substreamAnalyticsResult.name));
+            functions->write_substream_analytics = co_await makers->write_substream_analytics(maker_context, cfg->endpoints.substreamAnalyticsResult, environment->configListenerEnvironment("endpoint", cfg->endpoints.substreamAnalyticsResult.id, cfg->endpoints.substreamAnalyticsResult.name, servicelib::SubStreamCall::Stream{cfg->streams.writeSubstreamAnalytics.id, cfg->streams.writeSubstreamAnalytics.name}));
             if (!functions->write_substream_analytics) {
               throw std::logic_error("function maker SubstreamAnalyticsResultSink returned null");
             }

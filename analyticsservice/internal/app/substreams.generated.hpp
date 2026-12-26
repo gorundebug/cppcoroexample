@@ -61,6 +61,7 @@
 #include <example/model/types/automation_job.hpp>
 #include <example/model/types/order_processed.hpp>
 
+#include "analyticsservice/config/config.generated.hpp"
 
 
 namespace example::analytics_service::app {
@@ -69,8 +70,17 @@ class ServiceGenerated;
 
 // Business functions may retain handles without retaining the graph itself.
 template <typename T, typename R>
-class SubStreamHandle final : public servicelib::ISubStream<T, R> {
+class SubStreamHandle final : public servicelib::ISubStreamHandle<T, R> {
  public:
+  void bindConfig(std::shared_ptr<const servicelib::config::SubStreamConfig> config) {
+    config_ = std::move(config);
+  }
+
+  const servicelib::config::SubStreamConfig& getConfig() const override {
+    if (!config_) throw std::logic_error("SubStream configuration is not loaded");
+    return *config_;
+  }
+
   void bind(const std::shared_ptr<servicelib::ISubStream<T, R>>& stream) {
     stream_.store(stream, std::memory_order_release);
   }
@@ -87,12 +97,14 @@ class SubStreamHandle final : public servicelib::ISubStream<T, R> {
 
  private:
   std::atomic<std::weak_ptr<servicelib::ISubStream<T, R>>> stream_;
+  std::shared_ptr<const servicelib::config::SubStreamConfig> config_;
 };
 
 
 struct ServiceSubStreams final {
   std::shared_ptr<SubStreamHandle<example::analytics_service::types::AnalyticsEvent, example::analytics_service::types::AnalyticsResult>> analyze_analytics_substream_substream_ =
       std::make_shared<SubStreamHandle<example::analytics_service::types::AnalyticsEvent, example::analytics_service::types::AnalyticsResult>>();
+  void bindConfig(const std::shared_ptr<const config::Config>& config);
   void bind(const struct ServiceStreams& streams);
 };
 

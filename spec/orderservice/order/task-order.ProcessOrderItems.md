@@ -35,7 +35,7 @@ Preserve each item's data and assign the parent order ID.
 - [x] Inspect output type `OrderItem` in `model_cppcoro/include/example/model/types/order_item.hpp`
 - [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
 - [x] Await collector, sender and result operations according to their generated contracts
-- [x] Run `./scripts/test.generated.sh`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/internal/functions/order/process_order_items_test.cpp`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/cppCoro/order/ProcessOrderItems/operator"` and record answers through the checker (task ledger `review-order.ProcessOrderItems.md`, model ledgers per subject)

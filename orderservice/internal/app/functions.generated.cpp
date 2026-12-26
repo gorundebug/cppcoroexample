@@ -122,7 +122,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_order = co_await makers->process_order(maker_context, cfg->endpoints.processOrder, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrder.id, cfg->endpoints.processOrder.name));
+            functions->process_order = co_await makers->process_order(maker_context, cfg->endpoints.processOrder, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrder.id, cfg->endpoints.processOrder.name, servicelib::SubStreamCall::Stream{cfg->streams.processOrder.id, cfg->streams.processOrder.name}));
             if (!functions->process_order) {
               throw std::logic_error("function maker ProcessOrderSource returned null");
             }
@@ -143,7 +143,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_order_item = co_await makers->process_order_item(maker_context, cfg->endpoints.processOrderItem, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrderItem.id, cfg->endpoints.processOrderItem.name));
+            functions->process_order_item = co_await makers->process_order_item(maker_context, cfg->endpoints.processOrderItem, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrderItem.id, cfg->endpoints.processOrderItem.name, servicelib::SubStreamCall::Stream{cfg->streams.processOrderItem.id, cfg->streams.processOrderItem.name}));
             if (!functions->process_order_item) {
               throw std::logic_error("function maker ProcessOrderItemSink returned null");
             }
@@ -185,7 +185,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->publish_order_processed = co_await makers->publish_order_processed(maker_context, cfg->endpoints.orderProcessed, environment->configListenerEnvironment("endpoint", cfg->endpoints.orderProcessed.id, cfg->endpoints.orderProcessed.name));
+            functions->publish_order_processed = co_await makers->publish_order_processed(maker_context, cfg->endpoints.orderProcessed, environment->configListenerEnvironment("endpoint", cfg->endpoints.orderProcessed.id, cfg->endpoints.orderProcessed.name, servicelib::SubStreamCall::Stream{cfg->streams.publishOrderProcessed.id, cfg->streams.publishOrderProcessed.name}));
             if (!functions->publish_order_processed) {
               throw std::logic_error("function maker OrderProcessedEndpointSink returned null");
             }

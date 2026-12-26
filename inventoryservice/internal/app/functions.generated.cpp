@@ -86,7 +86,7 @@ boost::asio::awaitable<void> ServiceFunctions::initFunctions(
            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
            std::exception_ptr* first_maker_error) -> boost::asio::awaitable<void> {
           try {
-            functions->process_inventory_item = co_await makers->process_inventory_item(maker_context, cfg->endpoints.processOrderItem, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrderItem.id, cfg->endpoints.processOrderItem.name));
+            functions->process_inventory_item = co_await makers->process_inventory_item(maker_context, cfg->endpoints.processOrderItem, environment->configListenerEnvironment("endpoint", cfg->endpoints.processOrderItem.id, cfg->endpoints.processOrderItem.name, servicelib::SubStreamCall::Stream{cfg->streams.processInventoryItem.id, cfg->streams.processInventoryItem.name}));
             if (!functions->process_inventory_item) {
               throw std::logic_error("function maker ProcessOrderItemSource returned null");
             }

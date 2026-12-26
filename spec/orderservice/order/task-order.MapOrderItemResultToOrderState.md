@@ -36,7 +36,7 @@ Record the time when this result is produced.
 - [x] Inspect output type `OrderState` in `orderservice/internal/types/order_state.hpp`
 - [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
 - [x] Await collector, sender and result operations according to their generated contracts
-- [x] Run `./scripts/test.generated.sh`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/internal/functions/order/map_order_item_result_to_order_state_test.cpp`
 - [x] Re-read this checklist
 - [x] Answer the current review units via `make architecture-check ARCHITECTURE_CHECK_ARGS="--review-queue --task orderservice/cppCoro/order/MapOrderItemResultToOrderState/operator"` and record answers through the checker (task ledger `review-order.MapOrderItemResultToOrderState.md`, model ledgers per subject)

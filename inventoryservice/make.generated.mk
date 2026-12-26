@@ -25,7 +25,7 @@ export MODULE_MODEL_CPPCORO_SOURCE_CONTEXT := ../model_cppcoro
 endif
 
 ifneq ($(strip $(DEPENDENCY_PROXY_DIR)),)
-export SERVICELIB_SOURCE_CONTEXT ?= $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/cppcoroservicelib.git\#v0.2.211
+export SERVICELIB_SOURCE_CONTEXT ?= $(DEPENDENCY_GIT_MIRROR_DOCKER_BASE)/github.com/gorundebug/cppcoroservicelib.git\#v0.2.212
 endif
 
 .PHONY: cpp-tools build test release-build release-test asan-build asan-start asan-up asan-down asan-test \
@@ -84,12 +84,11 @@ tsan-test: ## Run standalone service tests with TSan
 
 release-up: release-build ## Build the optimized service
 
-lint: ## Run generated clang-format and clang-tidy targets
+lint: ## [Docker] Run generated clang-format and clang-tidy targets
 	@./scripts/lint.generated.sh
 
-fmt: ## Format C++ sources
-	@find . -type f \( -name '*.cpp' -o -name '*.hpp' \) -not -path './build/*' \
-		-exec clang-format -i {} +
+fmt: ## [Docker] Format C++ sources
+	@./scripts/format.generated.sh
 
 clean: ## Remove CMake build artifacts
 	@docker compose -f docker-compose.cmake.generated.yml down --volumes --remove-orphans

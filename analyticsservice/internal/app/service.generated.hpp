@@ -38,7 +38,7 @@ class ServiceGenerated
   servicelib::metrics::Metrics& getMetrics() override;
   servicelib::tracing::Tracing* getTracing() override;
 
-  std::shared_ptr<servicelib::ISubStream<example::analytics_service::types::AnalyticsEvent, example::analytics_service::types::AnalyticsResult>>
+  std::shared_ptr<servicelib::ISubStreamHandle<example::analytics_service::types::AnalyticsEvent, example::analytics_service::types::AnalyticsResult>>
   getAnalyzeAnalyticsSubstreamSubStream() const noexcept {
     return substreams_.analyze_analytics_substream_substream_;
   }

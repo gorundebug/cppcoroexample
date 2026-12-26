@@ -65,7 +65,7 @@ TODO_RESPONSE
 - [x] Inspect graph result type `OrderState` in `orderservice/internal/types/order_state.hpp`
 - [x] Implement the C++ coroutine function object without retaining borrowed payload/context references
 - [x] Await collector, sender and result operations according to their generated contracts
-- [x] Run `./scripts/test.generated.sh`
+- [ ] Run `make test`
 - [x] Implement meaningful assertions in `orderservice/internal/functions/endpoint/process_order_source_test.cpp`
 - [x] Verify the endpoint/result lifecycle, including completion and error paths
 - [ ] Start the project, run the command from `Call example` and record the response there

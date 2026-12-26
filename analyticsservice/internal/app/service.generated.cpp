@@ -91,11 +91,13 @@ boost::asio::awaitable<void> ServiceGenerated::initRuntime(servicelib::Context c
     throw std::runtime_error("service config is null");
   }
   co_await servers_.initInfrastructure(*this, context, *config_snapshot, *service_config);
+  substreams_.bindConfig(config_snapshot);
   co_await functions_.initFunctions(context, *config_snapshot, *this, makers_, executor_);
   co_await customFunctionsInit(context);
   streams_.initStreams(*config_snapshot, *this);
   streams_.build(*config_snapshot, *this, functions_, bindings_);
   substreams_.bind(streams_);
+  finishSubStreamCalls();
 
   endpoints_.initDataSinks(*this, *config_snapshot);
 
