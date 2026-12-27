@@ -20,8 +20,9 @@ class OrderProcessedSerde final
     SerializeTo(result, value);
     return result;
   }
-  void SerializeTo(servicelib::serde::SerdeData& output,
-                   const example::model::types::OrderProcessed& value) const override {
+  void SerializeTo(
+      servicelib::serde::SerdeData& output,
+      const example::model::types::OrderProcessed& value) const override {
     const auto text = boost::json::serialize(boost::json::value_from(value));
     const auto* bytes = reinterpret_cast<const std::byte*>(text.data());
     output.insert(output.end(), bytes, bytes + text.size());

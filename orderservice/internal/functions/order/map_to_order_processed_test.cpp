@@ -11,8 +11,8 @@ namespace example::order_service::functions {
 namespace {
 struct EventCollector final {
   std::optional<example::model::types::OrderProcessed> value;
-  boost::asio::awaitable<void> out(servicelib::MessageContext,
-           example::model::types::OrderProcessed event) {
+  boost::asio::awaitable<void> out(
+      servicelib::MessageContext, example::model::types::OrderProcessed event) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     value = std::move(event);
     co_return;
@@ -30,10 +30,16 @@ TEST(MapToOrderProcessed, ProducesEvent) {
           "order-1",
           "PARTIALLY_CONFIRMED",
           {
-              {"order-1", "item-1", "SKU-1", 1, 1, true,
-               "CONFIRMED", 10.0, {}},
-              {"order-1", "item-2", "SKU-2", 1, 0, false,
-               "OUT_OF_STOCK", 20.0, {}},
+              {"order-1", "item-1", "SKU-1", 1, 1, true, "CONFIRMED", 10.0, {}},
+              {"order-1",
+               "item-2",
+               "SKU-2",
+               1,
+               0,
+               false,
+               "OUT_OF_STOCK",
+               20.0,
+               {}},
           },
           30.0,
           "2026-08-16T12:30:00Z",

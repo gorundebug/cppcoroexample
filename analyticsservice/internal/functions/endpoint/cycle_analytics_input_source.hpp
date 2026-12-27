@@ -9,13 +9,12 @@
 
 #include <boost/asio/awaitable.hpp>
 
+#include <servicelib/datasource/localsource/custom.hpp>
 #include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/config/endpoint_types.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
-#include <servicelib/datasource/localsource/custom.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -27,10 +26,12 @@ struct CycleAnalyticsInputSource final
   boost::asio::awaitable<void> start(
       servicelib::Context,
       typename servicelib::datasource::localsource::DataProducer<
-          example::analytics_service::types::AnalyticsEvent>::Consumer consumer) override {
+          example::analytics_service::types::AnalyticsEvent>::Consumer consumer)
+      override {
     using Event = example::analytics_service::types::AnalyticsEvent;
-    co_await consumer(servicelib::MessageContext{},
-             servicelib::Payload<Event>::make(Event{"cycle", 0, "cycle"}));
+    co_await consumer(
+        servicelib::MessageContext{},
+        servicelib::Payload<Event>::make(Event{"cycle", 0, "cycle"}));
   }
 
   boost::asio::awaitable<void> stop(servicelib::Context) override { co_return; }
@@ -51,20 +52,23 @@ struct CycleAnalyticsInputSource final
   }
 
   boost::asio::awaitable<std::string> getMessageId(
-      servicelib::MessageContext, auto&, State&,
-      const std::monostate&) const {
+      servicelib::MessageContext, auto&, State&, const std::monostate&) const {
     co_return std::string{};
   }
 
-  boost::asio::awaitable<void> endRequest(
-      servicelib::MessageContext, auto&, std::exception_ptr,
-      State&) const { co_return; }
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&,
+                                          std::exception_ptr, State&) const {
+    co_return;
+  }
 };
 
 struct CycleAnalyticsInputSourceDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<CycleAnalyticsInputSource>> MakeCycleAnalyticsInputSource(
-    servicelib::Context context, const servicelib::config::CustomEndpointConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<CycleAnalyticsInputSource>>
+MakeCycleAnalyticsInputSource(
+    servicelib::Context context,
+    const servicelib::config::CustomEndpointConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const CycleAnalyticsInputSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;

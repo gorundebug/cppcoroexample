@@ -11,13 +11,16 @@
 
 namespace example::analytics_service::app {
 
-void ServiceSubStreams::bindConfig(const std::shared_ptr<const config::Config>& config) {
-  analyze_analytics_substream_substream_->bindConfig({config, &config->streams.analyzeAnalyticsSubstream});
+void ServiceSubStreams::bindConfig(
+    const std::shared_ptr<const config::Config>& config) {
+  analyze_analytics_substream_substream_->bindConfig(
+      {config, &config->streams.analyzeAnalyticsSubstream});
 }
 
 void ServiceSubStreams::bind(const ServiceStreams& streams) {
   (void)streams;
-  analyze_analytics_substream_substream_->bind(streams.analyze_analytics_substream);
+  analyze_analytics_substream_substream_->bind(
+      streams.analyze_analytics_substream);
 }
 
 }  // namespace example::analytics_service::app

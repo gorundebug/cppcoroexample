@@ -1,9 +1,9 @@
 #pragma once
 
+#include <algorithm>
 #include <chrono>
 #include <cstddef>
 #include <memory>
-#include <algorithm>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -11,14 +11,13 @@
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <example/model/types/order_processed.hpp>
 #include <orderservice/internal/types/order_state.hpp>
-
 
 namespace example::order_service::functions {
 
@@ -26,19 +25,22 @@ namespace example::order_service::functions {
 // when the generated stream graph binds it to an operator.
 struct MapToOrderProcessed final {
   template <typename Output>
-  boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::IStream& stream,
-                  const example::order_service::types::OrderState& value,
-                  Output&& out) const {
+  boost::asio::awaitable<void> operator()(
+      servicelib::MessageContext context, servicelib::IStream& stream,
+      const example::order_service::types::OrderState& value,
+      Output&& out) const {
     (void)stream;
     const auto confirmed_items = static_cast<std::size_t>(std::count_if(
         value.confirmed_items.begin(), value.confirmed_items.end(),
         [](const auto& item) { return item.reserved; }));
     std::vector<std::string> item_ids;
-    for (const auto& item : value.confirmed_items) item_ids.push_back(item.item_id);
+    for (const auto& item : value.confirmed_items)
+      item_ids.push_back(item.item_id);
     std::sort(item_ids.begin(), item_ids.end());
     const std::string kind = value.status == "TIMED_OUT" ? "timeout" : "items";
-    auto frame = [](const std::string& part) { return std::to_string(part.size()) + ":" + part; };
+    auto frame = [](const std::string& part) {
+      return std::to_string(part.size()) + ":" + part;
+    };
     auto event_id = frame(value.order_id) + frame(kind);
     for (const auto& item_id : item_ids) event_id += frame(item_id);
     co_await out.out(
@@ -57,9 +59,11 @@ struct MapToOrderProcessed final {
 
 struct MapToOrderProcessedDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<MapToOrderProcessed>> MakeMapToOrderProcessed(
-    servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
-    const MapToOrderProcessedDependencies* dependencies) {
+inline boost::asio::awaitable<std::unique_ptr<MapToOrderProcessed>>
+MakeMapToOrderProcessed(servicelib::Context context,
+                        const servicelib::config::MapStreamConfig& config,
+                        servicelib::IServiceEnvironment& environment,
+                        const MapToOrderProcessedDependencies* dependencies) {
   (void)config;
   (void)dependencies;
   (void)context;

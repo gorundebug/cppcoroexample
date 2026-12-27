@@ -10,15 +10,14 @@
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
 #include <analyticsservice/internal/types/analytics_key.hpp>
 #include <analyticsservice/internal/types/analytics_result.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -27,30 +26,34 @@ namespace example::analytics_service::functions {
 struct MultiJoinAnalyticsEvents final {
   template <typename Values, typename Output>
   boost::asio::awaitable<bool> operator()(servicelib::MessageContext context,
-                  servicelib::IStream& stream,
-                  std::string& key,
-                  Values& values,
-                  Output&& out, std::exception_ptr error) const {
+                                          servicelib::IStream& stream,
+                                          std::string& key, Values& values,
+                                          Output&& out,
+                                          std::exception_ptr error) const {
     if (error) co_return false;
     (void)stream;
     const auto& orders = std::get<0>(values);
     const auto& payments = std::get<1>(values);
     const auto& shipments = std::get<2>(values);
-    if (orders.empty() || payments.empty() || shipments.empty()) co_return false;
+    if (orders.empty() || payments.empty() || shipments.empty())
+      co_return false;
     co_await std::forward<Output>(out).out(
-        std::move(context),
-        example::analytics_service::types::AnalyticsResult{
-            key, orders.front().value + payments.front().value +
-                     shipments.front().value,
-            "multi"});
+        std::move(context), example::analytics_service::types::AnalyticsResult{
+                                key,
+                                orders.front().value + payments.front().value +
+                                    shipments.front().value,
+                                "multi"});
     co_return true;
   }
 };
 
 struct MultiJoinAnalyticsEventsDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<MultiJoinAnalyticsEvents>> MakeMultiJoinAnalyticsEvents(
-    servicelib::Context context, const servicelib::config::MultiJoinStreamConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<MultiJoinAnalyticsEvents>>
+MakeMultiJoinAnalyticsEvents(
+    servicelib::Context context,
+    const servicelib::config::MultiJoinStreamConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const MultiJoinAnalyticsEventsDependencies* dependencies) {
   (void)config;
   (void)dependencies;

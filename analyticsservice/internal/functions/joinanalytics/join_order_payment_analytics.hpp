@@ -10,15 +10,14 @@
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
 #include <analyticsservice/internal/types/analytics_key.hpp>
 #include <analyticsservice/internal/types/analytics_result.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -26,12 +25,13 @@ namespace example::analytics_service::functions {
 // when the generated stream graph binds it to an operator.
 struct JoinOrderPaymentAnalytics final {
   template <typename Output>
-  boost::asio::awaitable<bool> operator()(servicelib::MessageContext context,
-                  servicelib::IStream& stream,
-                  std::string& key,
-                  std::pair<std::vector<example::analytics_service::types::AnalyticsEvent>,
-                            std::vector<example::analytics_service::types::AnalyticsEvent>>& values,
-                  Output&& out, std::exception_ptr error) const {
+  boost::asio::awaitable<bool> operator()(
+      servicelib::MessageContext context, servicelib::IStream& stream,
+      std::string& key,
+      std::pair<std::vector<example::analytics_service::types::AnalyticsEvent>,
+                std::vector<example::analytics_service::types::AnalyticsEvent>>&
+          values,
+      Output&& out, std::exception_ptr error) const {
     if (error) co_return false;
     (void)stream;
     if (values.first.empty() || values.second.empty()) co_return false;
@@ -46,8 +46,11 @@ struct JoinOrderPaymentAnalytics final {
 
 struct JoinOrderPaymentAnalyticsDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<JoinOrderPaymentAnalytics>> MakeJoinOrderPaymentAnalytics(
-    servicelib::Context context, const servicelib::config::JoinStreamConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<JoinOrderPaymentAnalytics>>
+MakeJoinOrderPaymentAnalytics(
+    servicelib::Context context,
+    const servicelib::config::JoinStreamConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const JoinOrderPaymentAnalyticsDependencies* dependencies) {
   (void)config;
   (void)dependencies;

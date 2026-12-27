@@ -11,8 +11,6 @@
 
 namespace example::inventory_service::app {
 
-void ServiceSubStreams::bind(const ServiceStreams& streams) {
-  (void)streams;
-}
+void ServiceSubStreams::bind(const ServiceStreams& streams) { (void)streams; }
 
 }  // namespace example::inventory_service::app

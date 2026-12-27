@@ -19,10 +19,13 @@ struct OrderProcessed final {
 
 inline void tag_invoke(boost::json::value_from_tag, boost::json::value& json,
                        const OrderProcessed& value) {
-  json = {{"order_id", value.order_id}, {"status", value.status},
-          {"processed_at", value.processed_at}, {"total_items", value.total_items},
+  json = {{"order_id", value.order_id},
+          {"status", value.status},
+          {"processed_at", value.processed_at},
+          {"total_items", value.total_items},
           {"confirmed_items", value.confirmed_items},
-          {"failure_reason", value.failure_reason}, {"event_id", value.event_id}};
+          {"failure_reason", value.failure_reason},
+          {"event_id", value.event_id}};
 }
 
 inline OrderProcessed tag_invoke(boost::json::value_to_tag<OrderProcessed>,
@@ -33,7 +36,9 @@ inline OrderProcessed tag_invoke(boost::json::value_to_tag<OrderProcessed>,
           boost::json::value_to<std::string>(object.at("processed_at")),
           boost::json::value_to<std::size_t>(object.at("total_items")),
           boost::json::value_to<std::size_t>(object.at("confirmed_items")),
-          object.contains("failure_reason") ? boost::json::value_to<std::string>(object.at("failure_reason")) : std::string{},
+          object.contains("failure_reason")
+              ? boost::json::value_to<std::string>(object.at("failure_reason"))
+              : std::string{},
           boost::json::value_to<std::string>(object.at("event_id"))};
 }
 

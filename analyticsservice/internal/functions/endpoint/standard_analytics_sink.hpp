@@ -9,18 +9,16 @@
 
 #include <boost/asio/awaitable.hpp>
 
+#include <servicelib/datasink/localsink/custom.hpp>
 #include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/config/endpoint_types.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
-#include <servicelib/datasink/localsink/custom.hpp>
 
 #include <analyticsservice/internal/types/analytics_result.hpp>
 
-
 namespace example::analytics_service::functions {
 
-struct StandardAnalyticsSink final
- {
+struct StandardAnalyticsSink final {
   using State = std::monostate;
 
   boost::asio::awaitable<servicelib::BeginResult<State>> beginRequest(
@@ -31,22 +29,25 @@ struct StandardAnalyticsSink final
   boost::asio::awaitable<void> consumeMessage(
       servicelib::MessageContext, auto&, State&,
       const example::analytics_service::types::AnalyticsResult& value) const {
-    if (value.key != "standard" || value.total != 6 ||
-        value.kind != "multi") {
+    if (value.key != "standard" || value.total != 6 || value.kind != "multi") {
       throw std::runtime_error("unexpected standard analytics result");
     }
     co_return;
   }
 
-  boost::asio::awaitable<void> endRequest(
-      servicelib::MessageContext, auto&, std::exception_ptr,
-      State&) const { co_return; }
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&,
+                                          std::exception_ptr, State&) const {
+    co_return;
+  }
 };
 
 struct StandardAnalyticsSinkDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<StandardAnalyticsSink>> MakeStandardAnalyticsSink(
-    servicelib::Context context, const servicelib::config::CustomEndpointConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<StandardAnalyticsSink>>
+MakeStandardAnalyticsSink(
+    servicelib::Context context,
+    const servicelib::config::CustomEndpointConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const StandardAnalyticsSinkDependencies* dependencies) {
   (void)dependencies;
   (void)config;

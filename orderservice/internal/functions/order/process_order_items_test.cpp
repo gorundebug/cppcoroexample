@@ -12,7 +12,7 @@ namespace {
 struct ItemCollector final {
   std::vector<example::model::types::OrderItem> values;
   boost::asio::awaitable<void> out(servicelib::MessageContext,
-           example::model::types::OrderItem value) {
+                                   example::model::types::OrderItem value) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     values.push_back(std::move(value));
     co_return;
@@ -24,21 +24,19 @@ TEST(ProcessOrderItems, EmitsEveryItemWithParentOrderId) {
   ProcessOrderItems function;
   ItemCollector out;
   test::Stream stream;
-  test::Run(function(
-      servicelib::MessageContext{},
-      stream,
-      example::order_service::types::Order{
-          "order-1",
-          "customer-1",
-          {
-              {"stale", "item-1", "SKU-001", 2, 3.5},
-              {"stale", "item-2", "SKU-002", 1, 7.0},
-          },
-          14.0,
-          {},
-          {},
-      },
-      out));
+  test::Run(function(servicelib::MessageContext{}, stream,
+                     example::order_service::types::Order{
+                         "order-1",
+                         "customer-1",
+                         {
+                             {"stale", "item-1", "SKU-001", 2, 3.5},
+                             {"stale", "item-2", "SKU-002", 1, 7.0},
+                         },
+                         14.0,
+                         {},
+                         {},
+                     },
+                     out));
 
   ASSERT_EQ(out.values.size(), 2);
   EXPECT_EQ(out.values[0].order_id, "order-1");

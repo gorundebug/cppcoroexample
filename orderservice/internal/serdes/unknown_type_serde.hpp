@@ -11,8 +11,8 @@
 
 namespace example::order_service::types::serde {
 
-class UnknownTypeSerde final
-    : public servicelib::serde::Serde<example::order_service::types::UnknownType> {
+class UnknownTypeSerde final : public servicelib::serde::Serde<
+                                   example::order_service::types::UnknownType> {
  public:
   bool IsStub() const noexcept override { return false; }
 
@@ -22,8 +22,9 @@ class UnknownTypeSerde final
     SerializeTo(output, value);
     return output;
   }
-  void SerializeTo(servicelib::serde::SerdeData& output,
-                   const example::order_service::types::UnknownType& value) const override {
+  void SerializeTo(
+      servicelib::serde::SerdeData& output,
+      const example::order_service::types::UnknownType& value) const override {
     const auto text = boost::json::serialize(boost::json::value_from(value));
     const auto* bytes = reinterpret_cast<const std::byte*>(text.data());
     output.insert(output.end(), bytes, bytes + text.size());

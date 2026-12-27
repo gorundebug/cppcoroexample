@@ -10,15 +10,14 @@
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
-#include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/base.hpp>
+#include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
 #include <analyticsservice/internal/types/analytics_result.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -33,10 +32,10 @@ struct InvokeAnalyticsSubstream final {
       : substream_(std::move(substream)) {}
 
   template <typename Output>
-  boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::IStream& stream,
-                  const example::analytics_service::types::AnalyticsEvent& value,
-                  Output&& out) const {
+  boost::asio::awaitable<void> operator()(
+      servicelib::MessageContext context, servicelib::IStream& stream,
+      const example::analytics_service::types::AnalyticsEvent& value,
+      Output&& out) const {
     (void)stream;
     co_await substream_->consume(
         std::move(context), servicelib::Payload<Event>::make(value),
@@ -53,11 +52,16 @@ struct InvokeAnalyticsSubstream final {
 };
 
 struct InvokeAnalyticsSubstreamDependencies {
-  std::shared_ptr<servicelib::ISubStream<InvokeAnalyticsSubstream::Event, InvokeAnalyticsSubstream::Result>> analyzeAnalyticsSubstream;
+  std::shared_ptr<servicelib::ISubStream<InvokeAnalyticsSubstream::Event,
+                                         InvokeAnalyticsSubstream::Result>>
+      analyzeAnalyticsSubstream;
 };
 
-inline boost::asio::awaitable<std::unique_ptr<InvokeAnalyticsSubstream>> MakeInvokeAnalyticsSubstream(
-    servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<InvokeAnalyticsSubstream>>
+MakeInvokeAnalyticsSubstream(
+    servicelib::Context context,
+    const servicelib::config::MapStreamConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const InvokeAnalyticsSubstreamDependencies* dependencies) {
   (void)config;
   (void)context;
@@ -66,7 +70,8 @@ inline boost::asio::awaitable<std::unique_ptr<InvokeAnalyticsSubstream>> MakeInv
   if (!dependencies || !dependencies->analyzeAnalyticsSubstream) {
     throw std::invalid_argument("analytics SubStream is required");
   }
-  co_return std::make_unique<InvokeAnalyticsSubstream>(dependencies->analyzeAnalyticsSubstream);
+  co_return std::make_unique<InvokeAnalyticsSubstream>(
+      dependencies->analyzeAnalyticsSubstream);
 }
 
 }  // namespace example::analytics_service::functions

@@ -15,14 +15,16 @@ using HandlerData = servicelib::datasource::http::HandlerData;
 
 struct Collector {
   std::optional<servicelib::Payload<Order>> received;
-  boost::asio::awaitable<void> collect(servicelib::MessageContext, servicelib::Payload<Order> payload) {
+  boost::asio::awaitable<void> collect(servicelib::MessageContext,
+                                       servicelib::Payload<Order> payload) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     received.emplace(std::move(payload));
   }
 };
 
 struct CallbackState {
-  std::function<boost::asio::awaitable<bool>(const OrderState&, HandlerData&)> callback;
+  std::function<boost::asio::awaitable<bool>(const OrderState&, HandlerData&)>
+      callback;
   bool done{};
 };
 
@@ -30,12 +32,14 @@ struct Results {
   std::shared_ptr<CallbackState> shared;
   template <typename Callback>
   void setResultCallback(const std::string&, Callback callback) {
-    shared->callback = [callback = std::move(callback)](
-                           const OrderState& value, HandlerData& data) mutable -> boost::asio::awaitable<bool> {
+    shared->callback =
+        [callback = std::move(callback)](
+            const OrderState& value,
+            HandlerData& data) mutable -> boost::asio::awaitable<bool> {
       int unused_stream = 0;
       ProcessOrderSource::State unused_state;
-      co_return co_await callback(servicelib::MessageContext{}, unused_stream, unused_state,
-                      value, data);
+      co_return co_await callback(servicelib::MessageContext{}, unused_stream,
+                                  unused_state, value, data);
     };
   }
   void done() { shared->done = true; }
@@ -54,12 +58,13 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
   request.body = kBody;
   servicelib::http::Response response;
   HandlerData data{request, response, {}};
-  auto begin = test::Run(handler.beginRequest(servicelib::MessageContext{}, stream, data));
+  auto begin = test::Run(
+      handler.beginRequest(servicelib::MessageContext{}, stream, data));
   const Order* original = &begin.state.shared->order->get();
   const auto* original_items = original->items.data();
   auto result = std::make_shared<CallbackState>();
   test::Run(handler.consumeMessage(begin.context, stream, begin.state, data,
-                         Results{result}));
+                                   Results{result}));
   ASSERT_TRUE(stream.received);
   EXPECT_EQ(&stream.received->get(), original);
   EXPECT_EQ(stream.received->get().items.data(), original_items);
@@ -79,7 +84,8 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
   OrderState second{
       "order-123",
       "OUT_OF_STOCK",
-      {{"order-123", "two", "missing", 1, 0, false, "PROCESSING_ERROR", 7, "private upstream host and credentials"}},
+      {{"order-123", "two", "missing", 1, 0, false, "PROCESSING_ERROR", 7,
+        "private upstream host and credentials"}},
       7,
       {}};
   EXPECT_TRUE(test::Run(result->callback(second, data)));
@@ -89,7 +95,10 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
   EXPECT_EQ(json.at("status").as_string(), "PARTIALLY_CONFIRMED");
   EXPECT_EQ(json.at("total_amount").as_double(), 27);
   EXPECT_EQ(json.at("confirmed_items").as_array().size(), 2);
-  EXPECT_EQ(boost::json::value_to<std::string>(json.at("confirmed_items").as_array()[1].as_object().at("error")), "Order item processing failed");
+  EXPECT_EQ(
+      boost::json::value_to<std::string>(
+          json.at("confirmed_items").as_array()[1].as_object().at("error")),
+      "Order item processing failed");
   const auto responseBody = data.responseBody;
   EXPECT_TRUE(test::Run(result->callback(second, data)));
   EXPECT_EQ(data.responseBody, responseBody);
@@ -104,10 +113,11 @@ TEST(ProcessOrderSource, TimeoutKeepsOrderIdAndOriginalTotal) {
   request.body = kBody;
   servicelib::http::Response response;
   HandlerData data{request, response, {}};
-  auto begin = test::Run(handler.beginRequest(servicelib::MessageContext{}, stream, data));
+  auto begin = test::Run(
+      handler.beginRequest(servicelib::MessageContext{}, stream, data));
   auto result = std::make_shared<CallbackState>();
   test::Run(handler.consumeMessage(begin.context, stream, begin.state, data,
-                         Results{result}));
+                                   Results{result}));
   begin.state.shared.reset();
   stream.received.reset();
   OrderState timeout{"order-timeout", "TIMED_OUT", {}, 0, {}};
@@ -123,12 +133,15 @@ TEST(ProcessOrderSource, TimeoutKeepsOrderIdAndOriginalTotal) {
 TEST(ProcessOrderSource, RejectsInvalidInputAndFinalizesFailedInvocation) {
   ProcessOrderSource handler;
   Collector stream;
-  for (const auto* body : {"invalid", R"({"items":[]})", R"({"items":[{"item_id":"one","sku":"SKU-001","quantity":0}]})"}) {
+  for (const auto* body :
+       {"invalid", R"({"items":[]})",
+        R"({"items":[{"item_id":"one","sku":"SKU-001","quantity":0}]})"}) {
     servicelib::http::Request request;
     request.body = body;
     servicelib::http::Response response;
     HandlerData data{request, response, {}};
-    EXPECT_THROW(test::Run(handler.beginRequest({}, stream, data)), std::exception);
+    EXPECT_THROW(test::Run(handler.beginRequest({}, stream, data)),
+                 std::exception);
     EXPECT_EQ(response.status, 400);
     EXPECT_FALSE(stream.received.has_value());
   }
@@ -137,8 +150,10 @@ TEST(ProcessOrderSource, RejectsInvalidInputAndFinalizesFailedInvocation) {
   servicelib::http::Response response;
   HandlerData data{request, response, {}};
   auto begin = test::Run(handler.beginRequest({}, stream, data));
-  const auto error = std::make_exception_ptr(std::runtime_error("pipeline failed"));
-  test::Run(handler.endRequest(begin.context, stream, error, begin.state, data));
+  const auto error =
+      std::make_exception_ptr(std::runtime_error("pipeline failed"));
+  test::Run(
+      handler.endRequest(begin.context, stream, error, begin.state, data));
   EXPECT_EQ(response.status, 500);
   EXPECT_EQ(data.responseBody, "internal server error\n");
   EXPECT_TRUE(begin.state.shared->cancel.stop_requested());

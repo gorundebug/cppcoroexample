@@ -13,7 +13,6 @@
 
 #include <example/model/types/automation_job.hpp>
 
-
 namespace example::analytics_service::functions {
 
 struct AnalyticsScheduleSource final {
@@ -24,21 +23,26 @@ struct AnalyticsScheduleSource final {
     co_return servicelib::BeginResult<State>{std::move(context), {}};
   }
 
-  boost::asio::awaitable<void> consumeMessage(servicelib::MessageContext context,
-                  auto& sc, State&, const servicelib::ScheduleTrigger& trigger) const {
-    co_await sc.collect(
-        std::move(context),
-        "analytics:" + trigger.scheduleId + ":" + trigger.triggerId);
+  boost::asio::awaitable<void> consumeMessage(
+      servicelib::MessageContext context, auto& sc, State&,
+      const servicelib::ScheduleTrigger& trigger) const {
+    co_await sc.collect(std::move(context), "analytics:" + trigger.scheduleId +
+                                                ":" + trigger.triggerId);
   }
 
-  boost::asio::awaitable<void> endRequest(
-      servicelib::MessageContext, auto&, std::exception_ptr, State&) const { co_return; }
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&,
+                                          std::exception_ptr, State&) const {
+    co_return;
+  }
 };
 
 struct AnalyticsScheduleSourceDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<AnalyticsScheduleSource>> MakeAnalyticsScheduleSource(
-    servicelib::Context context, const servicelib::config::CronEndpointConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<AnalyticsScheduleSource>>
+MakeAnalyticsScheduleSource(
+    servicelib::Context context,
+    const servicelib::config::CronEndpointConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const AnalyticsScheduleSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;

@@ -12,8 +12,7 @@ struct Response final {
   boost::json::object properties;
 };
 
-inline void tag_invoke(boost::json::value_from_tag,
-                       boost::json::value& output,
+inline void tag_invoke(boost::json::value_from_tag, boost::json::value& output,
                        const Response& response) {
   output = response.properties;
 }

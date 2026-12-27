@@ -12,9 +12,13 @@ TEST(JoinedAnalyticsSink, AcceptsExpectedResultAndRejectsIncorrectValue) {
   const types::AnalyticsResult standard{"standard", 3, "join"};
   const types::AnalyticsResult bad{"high-value", 31, "join"};
   auto begin = test::Run(function.beginRequest({}, stream));
-  EXPECT_NO_THROW(test::Run(function.consumeMessage(begin.context, stream, begin.state, good)));
-  EXPECT_NO_THROW(test::Run(function.consumeMessage(begin.context, stream, begin.state, standard)));
-  EXPECT_THROW(test::Run(function.consumeMessage(begin.context, stream, begin.state, bad)), std::runtime_error);
+  EXPECT_NO_THROW(test::Run(
+      function.consumeMessage(begin.context, stream, begin.state, good)));
+  EXPECT_NO_THROW(test::Run(
+      function.consumeMessage(begin.context, stream, begin.state, standard)));
+  EXPECT_THROW(test::Run(function.consumeMessage(begin.context, stream,
+                                                 begin.state, bad)),
+               std::runtime_error);
   test::Run(function.endRequest(begin.context, stream, {}, begin.state));
 }
 

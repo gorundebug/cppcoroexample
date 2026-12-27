@@ -13,7 +13,8 @@
 namespace example::inventory_service::app {
 
 boost::asio::awaitable<void> ServiceServers::initInfrastructure(
-    ServiceGenerated& service, servicelib::Context context, [[maybe_unused]] const config::Config& cfg,
+    ServiceGenerated& service, servicelib::Context context,
+    [[maybe_unused]] const config::Config& cfg,
     const servicelib::config::ServiceConfig& service_config) {
   auto& makers_ = service.makers_;
   auto& servers_ = *this;
@@ -22,15 +23,16 @@ boost::asio::awaitable<void> ServiceServers::initInfrastructure(
     throw std::logic_error("HTTP infrastructure makers are not configured");
   }
 
-  servers_.http_router_ = co_await makers_.http_router(context, service, service_config);
+  servers_.http_router_ =
+      co_await makers_.http_router(context, service, service_config);
   if (!servers_.http_router_) {
     throw std::logic_error("HTTP router maker returned null");
   }
   std::stop_source maker_cancellation;
   std::mutex maker_error_mutex;
   std::exception_ptr first_maker_error;
-  const auto maker_context = context.withExternalCancellation(
-      maker_cancellation.get_token());
+  const auto maker_context =
+      context.withExternalCancellation(maker_cancellation.get_token());
   std::vector<boost::asio::awaitable<void>> maker_tasks;
   const auto launch = [&](auto task) {
     maker_tasks.push_back(std::move(task));
@@ -38,13 +40,13 @@ boost::asio::awaitable<void> ServiceServers::initInfrastructure(
   launch([](ServiceGenerated* service,
             servicelib::config::ServiceConfig service_config,
             servicelib::Context maker_context,
-            std::stop_source* maker_cancellation,
-            std::mutex* maker_error_mutex,
+            std::stop_source* maker_cancellation, std::mutex* maker_error_mutex,
             std::exception_ptr* first_maker_error)
              -> boost::asio::awaitable<void> {
     try {
       service->servers_.http_server_ = co_await service->makers_.http_server(
-          maker_context, *service, service_config, service->servers_.http_router_);
+          maker_context, *service, service_config,
+          service->servers_.http_router_);
       if (!service->servers_.http_server_) {
         throw std::logic_error("HTTP server maker returned null");
       }
@@ -57,16 +59,16 @@ boost::asio::awaitable<void> ServiceServers::initInfrastructure(
       throw;
     }
   }(&service, service_config, maker_context, &maker_cancellation,
-    &maker_error_mutex, &first_maker_error));
+             &maker_error_mutex, &first_maker_error));
 
   try {
-    co_await servicelib::detail::AwaitInitializationGroup(executor_, std::move(maker_tasks), maker_cancellation);
+    co_await servicelib::detail::AwaitInitializationGroup(
+        executor_, std::move(maker_tasks), maker_cancellation);
   } catch (...) {
     if (!first_maker_error) first_maker_error = std::current_exception();
   }
   // Successful makers retain this scope until their owner is cancelled.
   if (first_maker_error) std::rethrow_exception(first_maker_error);
 }
-
 
 }  // namespace example::inventory_service::app

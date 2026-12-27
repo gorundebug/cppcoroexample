@@ -10,22 +10,21 @@
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
-
 
 namespace example::analytics_service::functions {
 
 // User-owned callable. Its operator is checked by servicelib::StreamFunction
 // when the generated stream graph binds it to an operator.
 struct ContinueCycleAnalytics final {
-  bool operator()(servicelib::MessageContext context,
-                                       servicelib::IStream& stream,
-                                       const example::analytics_service::types::AnalyticsEvent& value) const {
+  bool operator()(
+      servicelib::MessageContext context, servicelib::IStream& stream,
+      const example::analytics_service::types::AnalyticsEvent& value) const {
     (void)context;
     (void)stream;
     return value.value < 3;
@@ -34,8 +33,11 @@ struct ContinueCycleAnalytics final {
 
 struct ContinueCycleAnalyticsDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<ContinueCycleAnalytics>> MakeContinueCycleAnalytics(
-    servicelib::Context context, const servicelib::config::FilterStreamConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<ContinueCycleAnalytics>>
+MakeContinueCycleAnalytics(
+    servicelib::Context context,
+    const servicelib::config::FilterStreamConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const ContinueCycleAnalyticsDependencies* dependencies) {
   (void)config;
   (void)dependencies;

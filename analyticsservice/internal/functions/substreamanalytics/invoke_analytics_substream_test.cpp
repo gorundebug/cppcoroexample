@@ -6,10 +6,15 @@
 namespace example::analytics_service::functions {
 
 namespace {
-class FakeSubstream final : public servicelib::ISubStream<types::AnalyticsEvent, types::AnalyticsResult> {
+class FakeSubstream final
+    : public servicelib::ISubStream<types::AnalyticsEvent,
+                                    types::AnalyticsResult> {
  public:
-  boost::asio::awaitable<void> consume(servicelib::MessageContext context, servicelib::Payload<types::AnalyticsEvent> value,
-      std::shared_ptr<servicelib::SubStreamCollector<types::AnalyticsResult>> out) override {
+  boost::asio::awaitable<void> consume(
+      servicelib::MessageContext context,
+      servicelib::Payload<types::AnalyticsEvent> value,
+      std::shared_ptr<servicelib::SubStreamCollector<types::AnalyticsResult>>
+          out) override {
     EXPECT_EQ(value.get().key, "substream");
     EXPECT_EQ(value.get().value, 7);
     types::AnalyticsResult result{"substream", 14, "substream"};

@@ -10,13 +10,12 @@
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -24,10 +23,10 @@ namespace example::analytics_service::functions {
 // when the generated stream graph binds it to an operator.
 struct AdvanceCycleAnalytics final {
   template <typename Output>
-  boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::IStream& stream,
-                  const example::analytics_service::types::AnalyticsEvent& value,
-                  Output&& out) const {
+  boost::asio::awaitable<void> operator()(
+      servicelib::MessageContext context, servicelib::IStream& stream,
+      const example::analytics_service::types::AnalyticsEvent& value,
+      Output&& out) const {
     (void)stream;
     auto next = value;
     ++next.value;
@@ -37,8 +36,11 @@ struct AdvanceCycleAnalytics final {
 
 struct AdvanceCycleAnalyticsDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<AdvanceCycleAnalytics>> MakeAdvanceCycleAnalytics(
-    servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<AdvanceCycleAnalytics>>
+MakeAdvanceCycleAnalytics(
+    servicelib::Context context,
+    const servicelib::config::MapStreamConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const AdvanceCycleAnalyticsDependencies* dependencies) {
   (void)config;
   (void)dependencies;

@@ -10,19 +10,22 @@ namespace example::inventory_service::functions {
 namespace {
 struct FailureResultCollector {
   std::optional<example::model::types::OrderItemResult> value;
-  boost::asio::awaitable<void> out(servicelib::MessageContext, example::model::types::OrderItemResult result) {
+  boost::asio::awaitable<void> out(
+      servicelib::MessageContext,
+      example::model::types::OrderItemResult result) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     value = std::move(result);
     co_return;
   }
 };
-}
+}  // namespace
 TEST(GetInventoryItemError, PreservesInventoryFailureData) {
   test::Stream stream;
   FailureResultCollector out;
   const example::inventory_service::types::InventoryFailure failure{
       {"order-1", "item-1", "SKU-001", 3, 12.5}, 2};
-  test::Run(GetInventoryItemError{}(servicelib::MessageContext{}, stream, failure, out));
+  test::Run(GetInventoryItemError{}(servicelib::MessageContext{}, stream,
+                                    failure, out));
   ASSERT_TRUE(out.value.has_value());
   EXPECT_EQ(out.value->order_id, "order-1");
   EXPECT_EQ(out.value->item_id, "item-1");

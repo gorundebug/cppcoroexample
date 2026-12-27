@@ -13,39 +13,62 @@
 
 namespace example::inventory_service::app {
 
-void ServiceMakers::initMakers(boost::asio::any_io_executor executor, [[maybe_unused]] boost::asio::io_context* io_context) {
+void ServiceMakers::initMakers(
+    boost::asio::any_io_executor executor,
+    [[maybe_unused]] boost::asio::io_context* io_context) {
   auto& makers_ = *this;
 
-  makers_.get_inventory_item_data = [](servicelib::Context context, const servicelib::config::ProcessStreamConfig& config, servicelib::IServiceEnvironment& environment) {
-    // A generated default injects no dependencies. The condition is a compile-time
-    // constant, so an empty declaration costs nothing here.
-    if (!std::is_empty_v<functions::GetInventoryItemDataDependencies>) {
-      throw std::runtime_error(
-          "get_inventory_item_data uses the generated default, but GetInventoryItemDataDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
-    }
-    return functions::MakeGetInventoryItemData(std::move(context), config, environment, nullptr);
-  };
-  makers_.map_inventory_item_error = [](servicelib::Context context, const servicelib::config::MapStreamConfig& config, servicelib::IServiceEnvironment& environment) {
-    // A generated default injects no dependencies. The condition is a compile-time
-    // constant, so an empty declaration costs nothing here.
-    if (!std::is_empty_v<functions::GetInventoryItemErrorDependencies>) {
-      throw std::runtime_error(
-          "map_inventory_item_error uses the generated default, but GetInventoryItemErrorDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
-    }
-    return functions::MakeGetInventoryItemError(std::move(context), config, environment, nullptr);
-  };
-  makers_.process_inventory_item = [](servicelib::Context context, const servicelib::config::GrpcEndpointConfig& config, servicelib::IServiceEnvironment& environment) {
-    // A generated default injects no dependencies. The condition is a compile-time
-    // constant, so an empty declaration costs nothing here.
-    if (!std::is_empty_v<functions::ProcessOrderItemSourceDependencies>) {
-      throw std::runtime_error(
-          "process_inventory_item uses the generated default, but ProcessOrderItemSourceDependencies declares members that only application wiring can supply: install this maker, or remove the declared members");
-    }
-    return functions::MakeProcessOrderItemSource(std::move(context), config, environment, nullptr);
-  };
-  makers_.http_router = [](
-      servicelib::Context context, servicelib::IServiceEnvironment& environment,
-      const servicelib::config::ServiceConfig& config)
+  makers_.get_inventory_item_data =
+      [](servicelib::Context context,
+         const servicelib::config::ProcessStreamConfig& config,
+         servicelib::IServiceEnvironment& environment) {
+        // A generated default injects no dependencies. The condition is a
+        // compile-time constant, so an empty declaration costs nothing here.
+        if (!std::is_empty_v<functions::GetInventoryItemDataDependencies>) {
+          throw std::runtime_error(
+              "get_inventory_item_data uses the generated default, but "
+              "GetInventoryItemDataDependencies declares members that only "
+              "application wiring can supply: install this maker, or remove "
+              "the declared members");
+        }
+        return functions::MakeGetInventoryItemData(std::move(context), config,
+                                                   environment, nullptr);
+      };
+  makers_.map_inventory_item_error =
+      [](servicelib::Context context,
+         const servicelib::config::MapStreamConfig& config,
+         servicelib::IServiceEnvironment& environment) {
+        // A generated default injects no dependencies. The condition is a
+        // compile-time constant, so an empty declaration costs nothing here.
+        if (!std::is_empty_v<functions::GetInventoryItemErrorDependencies>) {
+          throw std::runtime_error(
+              "map_inventory_item_error uses the generated default, but "
+              "GetInventoryItemErrorDependencies declares members that only "
+              "application wiring can supply: install this maker, or remove "
+              "the declared members");
+        }
+        return functions::MakeGetInventoryItemError(std::move(context), config,
+                                                    environment, nullptr);
+      };
+  makers_.process_inventory_item =
+      [](servicelib::Context context,
+         const servicelib::config::GrpcEndpointConfig& config,
+         servicelib::IServiceEnvironment& environment) {
+        // A generated default injects no dependencies. The condition is a
+        // compile-time constant, so an empty declaration costs nothing here.
+        if (!std::is_empty_v<functions::ProcessOrderItemSourceDependencies>) {
+          throw std::runtime_error(
+              "process_inventory_item uses the generated default, but "
+              "ProcessOrderItemSourceDependencies declares members that only "
+              "application wiring can supply: install this maker, or remove "
+              "the declared members");
+        }
+        return functions::MakeProcessOrderItemSource(std::move(context), config,
+                                                     environment, nullptr);
+      };
+  makers_.http_router = [](servicelib::Context context,
+                           servicelib::IServiceEnvironment& environment,
+                           const servicelib::config::ServiceConfig& config)
       -> boost::asio::awaitable<std::shared_ptr<servicelib::http::Router>> {
     (void)context;
     (void)environment;
@@ -53,17 +76,18 @@ void ServiceMakers::initMakers(boost::asio::any_io_executor executor, [[maybe_un
     co_return std::make_shared<servicelib::http::Router>();
   };
   makers_.http_server = [executor](
-      servicelib::Context context, servicelib::IServiceEnvironment& environment,
-      const servicelib::config::ServiceConfig& config,
-      std::shared_ptr<servicelib::http::Router> router)
+                            servicelib::Context context,
+                            servicelib::IServiceEnvironment& environment,
+                            const servicelib::config::ServiceConfig& config,
+                            std::shared_ptr<servicelib::http::Router> router)
       -> boost::asio::awaitable<std::unique_ptr<servicelib::http::Server>> {
     (void)context;
     if (config.httpPort < 0 || config.httpPort > 65535) {
       throw std::invalid_argument("service HTTP port is out of range");
     }
     servicelib::http::Server::Options options;
-    options.address = config.httpHost.empty() ? std::string{"0.0.0.0"}
-                                               : config.httpHost;
+    options.address =
+        config.httpHost.empty() ? std::string{"0.0.0.0"} : config.httpHost;
     options.port = static_cast<std::uint16_t>(config.httpPort);
     options.tracingEnabled = environment.getTracing() != nullptr;
     options.shutdownTimeout =
@@ -71,8 +95,6 @@ void ServiceMakers::initMakers(boost::asio::any_io_executor executor, [[maybe_un
     co_return std::make_unique<servicelib::http::Server>(
         executor, std::move(router), std::move(options));
   };
-
 }
-
 
 }  // namespace example::inventory_service::app

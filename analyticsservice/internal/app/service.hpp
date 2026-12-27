@@ -11,11 +11,16 @@ class Service final : public ServiceGenerated {
   ~Service() override = default;
 
  protected:
-  boost::asio::awaitable<void> customMakersInit(servicelib::Context context) override;
-  boost::asio::awaitable<void> customFunctionsInit(servicelib::Context context) override;
-  boost::asio::awaitable<void> serviceInit(servicelib::Context context) override;
-  boost::asio::awaitable<void> serviceStarted(servicelib::Context context) override;
-  boost::asio::awaitable<void> serviceStopping(servicelib::Context context) override;
+  boost::asio::awaitable<void> customMakersInit(
+      servicelib::Context context) override;
+  boost::asio::awaitable<void> customFunctionsInit(
+      servicelib::Context context) override;
+  boost::asio::awaitable<void> serviceInit(
+      servicelib::Context context) override;
+  boost::asio::awaitable<void> serviceStarted(
+      servicelib::Context context) override;
+  boost::asio::awaitable<void> serviceStopping(
+      servicelib::Context context) override;
 };
 
 }  // namespace example::analytics_service::app

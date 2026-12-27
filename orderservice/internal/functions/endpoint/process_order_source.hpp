@@ -18,8 +18,8 @@
 #include <utility>
 #include <vector>
 
-#include <boost/json.hpp>
 #include <boost/asio/awaitable.hpp>
+#include <boost/json.hpp>
 #include <handlers/order_service_api/processorder/requests.hpp>
 #include <handlers/order_service_api/processorder/responses.hpp>
 
@@ -42,7 +42,8 @@ struct ProcessOrderSource final {
   struct SharedState final {
     std::mutex mutex;
     std::stop_source cancel;
-    std::optional<servicelib::Payload<example::order_service::types::Order>> order;
+    std::optional<servicelib::Payload<example::order_service::types::Order>>
+        order;
     std::size_t expectedItems{};
     std::vector<example::model::types::OrderItemResult> results;
     bool responseSent{};
@@ -76,11 +77,10 @@ struct ProcessOrderSource final {
       if (orderId.empty()) orderId = servicelib::http::NewStreamId();
 
       order.id = std::move(orderId);
-      order.customer_id =
-          stringField(json, "customer_id", "customerId", "");
-      order.trace_id = std::string{
-          servicelib::http::Header(data.request.headers, "X-Trace")
-              .value_or("")};
+      order.customer_id = stringField(json, "customer_id", "customerId", "");
+      order.trace_id =
+          std::string{servicelib::http::Header(data.request.headers, "X-Trace")
+                          .value_or("")};
       order.created_at = nowString();
       order.items.reserve(itemsValue->as_array().size());
 
@@ -104,22 +104,22 @@ struct ProcessOrderSource final {
             quantity,
             unitPrice,
         });
-        order.total_amount +=
-            static_cast<double>(quantity) * unitPrice;
+        order.total_amount += static_cast<double>(quantity) * unitPrice;
       }
       shared->expectedItems = order.items.size();
 
       shared->results.reserve(shared->expectedItems);
-      shared->order.emplace(servicelib::Payload<
-          example::order_service::types::Order>::make(std::move(order)));
+      shared->order.emplace(
+          servicelib::Payload<example::order_service::types::Order>::make(
+              std::move(order)));
 
       const auto deadline = std::chrono::steady_clock::now() + timeout_;
       if (!context.deadline() || deadline < *context.deadline()) {
         context = context.withDeadline(deadline);
       }
-      context = context.withExternalCancellation(
-          shared->cancel.get_token());
-      co_return servicelib::BeginResult<State>{std::move(context), State{std::move(shared)}};
+      context = context.withExternalCancellation(shared->cancel.get_token());
+      co_return servicelib::BeginResult<State>{std::move(context),
+                                               State{std::move(shared)}};
     } catch (const std::exception& error) {
       data.response.status = 400;
       data.response.contentType = "text/plain; charset=utf-8";
@@ -137,7 +137,8 @@ struct ProcessOrderSource final {
         [resultContext, shared](
             servicelib::MessageContext, auto&, State&,
             const example::order_service::types::OrderState& value,
-            servicelib::datasource::http::HandlerData& data) mutable -> boost::asio::awaitable<bool> {
+            servicelib::datasource::http::HandlerData& data) mutable
+        -> boost::asio::awaitable<bool> {
           std::lock_guard lock(shared->mutex);
           if (shared->responseSent) co_return true;
 
@@ -151,9 +152,7 @@ struct ProcessOrderSource final {
           auto status = value.status;
           if (status != "TIMED_OUT") {
             status = std::all_of(shared->results.begin(), shared->results.end(),
-                                 [](const auto& item) {
-                                   return item.reserved;
-                                 })
+                                 [](const auto& item) { return item.reserved; })
                          ? "CONFIRMED"
                          : "PARTIALLY_CONFIRMED";
           }
@@ -163,7 +162,8 @@ struct ProcessOrderSource final {
             totalAmount +=
                 item.unit_price * static_cast<double>(item.requested_qty);
           }
-          if (shared->results.empty()) totalAmount = shared->order->get().total_amount;
+          if (shared->results.empty())
+            totalAmount = shared->order->get().total_amount;
 
           data.response.status = 200;
           data.response.contentType = "application/json";
@@ -223,8 +223,7 @@ struct ProcessOrderSource final {
 
   static double doubleField(const boost::json::object& object,
                             std::string_view primary,
-                            std::string_view alternative,
-                            double defaultValue) {
+                            std::string_view alternative, double defaultValue) {
     if (const auto* value = object.if_contains(primary)) {
       return boost::json::value_to<double>(*value);
     }
@@ -235,8 +234,8 @@ struct ProcessOrderSource final {
   }
 
   static std::string nowString() {
-    const auto now = std::chrono::system_clock::to_time_t(
-        std::chrono::system_clock::now());
+    const auto now =
+        std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     std::tm value{};
 #if defined(_WIN32)
     gmtime_s(&value, &now);
@@ -269,7 +268,9 @@ struct ProcessOrderSource final {
             {"status", result.status},
         };
         if (!result.error.empty()) {
-          item["error"] = result.status == "OUT_OF_STOCK" ? "Insufficient stock" : "Order item processing failed";
+          item["error"] = result.status == "OUT_OF_STOCK"
+                              ? "Insufficient stock"
+                              : "Order item processing failed";
         }
         items.push_back(std::move(item));
       }
@@ -283,12 +284,15 @@ struct ProcessOrderSource final {
 
 struct ProcessOrderSourceDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<ProcessOrderSource>> MakeProcessOrderSource(
-    servicelib::Context context, const servicelib::config::HttpEndpointConfig& config, servicelib::IServiceEnvironment& environment,
-    const ProcessOrderSourceDependencies* dependencies) {
+inline boost::asio::awaitable<std::unique_ptr<ProcessOrderSource>>
+MakeProcessOrderSource(servicelib::Context context,
+                       const servicelib::config::HttpEndpointConfig& config,
+                       servicelib::IServiceEnvironment& environment,
+                       const ProcessOrderSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;
-  (void)context; (void)environment;
+  (void)context;
+  (void)environment;
   co_return std::make_unique<ProcessOrderSource>();
 }
 

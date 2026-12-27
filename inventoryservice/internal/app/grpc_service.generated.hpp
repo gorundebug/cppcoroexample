@@ -3,9 +3,9 @@
 #include <atomic>
 #include <memory>
 
-#include <boost/asio/any_io_executor.hpp>
 #include <grpcpp/server_builder.h>
 #include <proto/inventoryserviceapi/inventoryserviceapi.generated.grpc.pb.h>
+#include <boost/asio/any_io_executor.hpp>
 
 #include <servicelib/runtime/detail/grpc_callback_server.hpp>
 #include <servicelib/runtime/detail/grpc_source_handlers.hpp>
@@ -15,9 +15,12 @@ namespace example::inventory_service::app {
 class GrpcServicesGenerated final {
  public:
   void registerServices(::grpc::ServerBuilder& builder);
-  void registerHandlers(ServiceGenerated& service, boost::asio::any_io_executor executor);
+  void registerHandlers(ServiceGenerated& service,
+                        boost::asio::any_io_executor executor);
+
  private:
-  class InventoryServiceApiGrpcService final : public ::inventoryserviceapi::InventoryServiceApi::CallbackService {
+  class InventoryServiceApiGrpcService final
+      : public ::inventoryserviceapi::InventoryServiceApi::CallbackService {
    public:
     struct Binding {
       ServiceGenerated* service;
@@ -26,8 +29,10 @@ class GrpcServicesGenerated final {
     std::atomic<std::shared_ptr<const Binding>> binding;
     ::grpc::ServerUnaryReactor* ProcessOrderItem(
         ::grpc::CallbackServerContext* context,
-        const ::inventoryserviceapi::processorderitem::ProcessOrderItemRequest* request,
-        ::inventoryserviceapi::processorderitem::ProcessOrderItemResponse* response) override;
+        const ::inventoryserviceapi::processorderitem::ProcessOrderItemRequest*
+            request,
+        ::inventoryserviceapi::processorderitem::ProcessOrderItemResponse*
+            response) override;
   } inventory_service_api_service;
 };
 }  // namespace example::inventory_service::app

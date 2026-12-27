@@ -9,18 +9,16 @@
 
 #include <boost/asio/awaitable.hpp>
 
+#include <servicelib/datasink/localsink/custom.hpp>
 #include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/config/endpoint_types.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
-#include <servicelib/datasink/localsink/custom.hpp>
 
 #include <analyticsservice/internal/types/analytics_event.hpp>
 
-
 namespace example::analytics_service::functions {
 
-struct CycleAnalyticsResultSink final
- {
+struct CycleAnalyticsResultSink final {
   using State = std::monostate;
 
   boost::asio::awaitable<servicelib::BeginResult<State>> beginRequest(
@@ -37,15 +35,19 @@ struct CycleAnalyticsResultSink final
     co_return;
   }
 
-  boost::asio::awaitable<void> endRequest(
-      servicelib::MessageContext, auto&, std::exception_ptr,
-      State&) const { co_return; }
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&,
+                                          std::exception_ptr, State&) const {
+    co_return;
+  }
 };
 
 struct CycleAnalyticsResultSinkDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<CycleAnalyticsResultSink>> MakeCycleAnalyticsResultSink(
-    servicelib::Context context, const servicelib::config::CustomEndpointConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<CycleAnalyticsResultSink>>
+MakeCycleAnalyticsResultSink(
+    servicelib::Context context,
+    const servicelib::config::CustomEndpointConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const CycleAnalyticsResultSinkDependencies* dependencies) {
   (void)dependencies;
   (void)config;

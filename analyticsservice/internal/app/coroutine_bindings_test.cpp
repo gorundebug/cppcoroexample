@@ -2,10 +2,10 @@
 #include <future>
 #include <memory>
 
+#include <gtest/gtest.h>
 #include <boost/asio/co_spawn.hpp>
 #include <boost/asio/io_context.hpp>
 #include <boost/asio/use_future.hpp>
-#include <gtest/gtest.h>
 
 #include <servicelib/runtime/detail/sync.hpp>
 
@@ -75,17 +75,17 @@ TEST(CoroutineBindings, SinkBindingWaitsForEndpointCompletion) {
   boost::asio::io_context io;
   CallState state;
   WriteCycleAnalyticsSinkBinding binding;
-  binding.consume = [&state](servicelib::MessageContext,
-                            const types::AnalyticsEvent&)
-      -> boost::asio::awaitable<void> {
+  binding.consume =
+      [&state](servicelib::MessageContext,
+               const types::AnalyticsEvent&) -> boost::asio::awaitable<void> {
     state.entered = true;
     co_await state.resume.AsyncWait();
     state.result = 1;
   };
   WriteCycleAnalyticsSinkBinding::Function function{&binding};
   types::AnalyticsEvent value{};
-  auto completed = boost::asio::co_spawn(
-      io, function({}, value), boost::asio::use_future);
+  auto completed =
+      boost::asio::co_spawn(io, function({}, value), boost::asio::use_future);
   io.poll();
   EXPECT_TRUE(state.entered);
   EXPECT_EQ(state.result, 0);

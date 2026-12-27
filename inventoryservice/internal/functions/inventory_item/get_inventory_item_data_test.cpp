@@ -1,10 +1,10 @@
 #include <atomic>
 #include <barrier>
 #include <exception>
-#include <thread>
-#include <vector>
 #include <optional>
+#include <thread>
 #include <utility>
+#include <vector>
 
 #include <gtest/gtest.h>
 
@@ -18,8 +18,9 @@ namespace {
 struct ResultCollector final {
   std::optional<example::model::types::OrderItemResult> value;
 
-  boost::asio::awaitable<void> out(servicelib::MessageContext,
-           example::model::types::OrderItemResult result) {
+  boost::asio::awaitable<void> out(
+      servicelib::MessageContext,
+      example::model::types::OrderItemResult result) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     value = std::move(result);
     co_return;
@@ -29,7 +30,9 @@ struct ResultCollector final {
 struct ErrorCollector final {
   std::optional<example::inventory_service::types::InventoryFailure> value;
 
-  boost::asio::awaitable<void> out(servicelib::MessageContext, example::inventory_service::types::InventoryFailure error) {
+  boost::asio::awaitable<void> out(
+      servicelib::MessageContext,
+      example::inventory_service::types::InventoryFailure error) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     value = std::move(error);
     co_return;
@@ -44,10 +47,10 @@ TEST(GetInventoryItemData, ReservesAvailableStockAndPreservesPrice) {
   ErrorCollector failure;
   test::Stream stream;
 
-  test::Run(function(servicelib::MessageContext{}, stream,
-           example::model::types::OrderItem{
-               "order-1", "item-1", "SKU-001", 3, 12.5},
-           success, failure));
+  test::Run(function(
+      servicelib::MessageContext{}, stream,
+      example::model::types::OrderItem{"order-1", "item-1", "SKU-001", 3, 12.5},
+      success, failure));
 
   ASSERT_TRUE(success.value.has_value());
   EXPECT_EQ(failure.value.has_value(), false);
@@ -63,21 +66,21 @@ TEST(GetInventoryItemData, RoutesInsufficientStockToErrorOutput) {
   ErrorCollector failure;
   test::Stream stream;
 
-  test::Run(function(servicelib::MessageContext{}, stream,
-           example::model::types::OrderItem{
-               "order-1", "item-1", "UNKNOWN", 3, 4.25},
-           success, failure));
+  test::Run(function(
+      servicelib::MessageContext{}, stream,
+      example::model::types::OrderItem{"order-1", "item-1", "UNKNOWN", 3, 4.25},
+      success, failure));
 
   EXPECT_FALSE(success.value.has_value());
   ASSERT_NE(failure.value.has_value(), false);
-ASSERT_TRUE(failure.value.has_value());
-const auto& failure_data = *failure.value;
-EXPECT_EQ(failure_data.available_qty, 0);
-EXPECT_EQ(failure_data.item.order_id, "order-1");
-EXPECT_EQ(failure_data.item.item_id, "item-1");
-EXPECT_EQ(failure_data.item.sku, "UNKNOWN");
-EXPECT_EQ(failure_data.item.quantity, 3);
-EXPECT_DOUBLE_EQ(failure_data.item.unit_price, 4.25);
+  ASSERT_TRUE(failure.value.has_value());
+  const auto& failure_data = *failure.value;
+  EXPECT_EQ(failure_data.available_qty, 0);
+  EXPECT_EQ(failure_data.item.order_id, "order-1");
+  EXPECT_EQ(failure_data.item.item_id, "item-1");
+  EXPECT_EQ(failure_data.item.sku, "UNKNOWN");
+  EXPECT_EQ(failure_data.item.quantity, 3);
+  EXPECT_DOUBLE_EQ(failure_data.item.unit_price, 4.25);
 }
 
 TEST(GetInventoryItemData, RejectedReservationDoesNotConsumeStock) {
@@ -86,15 +89,17 @@ TEST(GetInventoryItemData, RejectedReservationDoesNotConsumeStock) {
   ResultCollector success;
   ErrorCollector failure;
   test::Run(function(servicelib::MessageContext{}, stream,
-           example::model::types::OrderItem{"order-1", "rejected", "SKU-003", 26, 5.0},
-           success, failure));
+                     example::model::types::OrderItem{"order-1", "rejected",
+                                                      "SKU-003", 26, 5.0},
+                     success, failure));
   ASSERT_TRUE(failure.value.has_value());
   EXPECT_EQ(failure.value->available_qty, 25);
   EXPECT_FALSE(success.value.has_value());
   failure.value.reset();
   test::Run(function(servicelib::MessageContext{}, stream,
-           example::model::types::OrderItem{"order-1", "accepted", "SKU-003", 25, 5.0},
-           success, failure));
+                     example::model::types::OrderItem{"order-1", "accepted",
+                                                      "SKU-003", 25, 5.0},
+                     success, failure));
   ASSERT_TRUE(success.value.has_value());
   EXPECT_TRUE(success.value->reserved);
   EXPECT_EQ(success.value->available_qty, 25);
@@ -112,10 +117,11 @@ TEST(GetInventoryItemData, ConcurrentReservationsNeverOverdrawStock) {
       test::Stream stream;
       ResultCollector success;
       ErrorCollector failure;
-      const example::model::types::OrderItem item{
-          "order-1", std::to_string(i), "SKU-001", 10, 5.0};
+      const example::model::types::OrderItem item{"order-1", std::to_string(i),
+                                                  "SKU-001", 10, 5.0};
       ready.arrive_and_wait();
-      test::Run(function(servicelib::MessageContext{}, stream, item, success, failure));
+      test::Run(function(servicelib::MessageContext{}, stream, item, success,
+                         failure));
       if (success.value.has_value() && success.value->reserved) {
         ++accepted;
       } else if (failure.value.has_value()) {
@@ -130,4 +136,3 @@ TEST(GetInventoryItemData, ConcurrentReservationsNeverOverdrawStock) {
 }
 
 }  // namespace example::inventory_service::functions
-

@@ -11,8 +11,9 @@ namespace example::order_service::functions {
 namespace {
 struct StateCollector final {
   std::optional<example::order_service::types::OrderState> value;
-  boost::asio::awaitable<void> out(servicelib::MessageContext,
-           example::order_service::types::OrderState state) {
+  boost::asio::awaitable<void> out(
+      servicelib::MessageContext,
+      example::order_service::types::OrderState state) {
     co_await boost::asio::post(boost::asio::use_awaitable);
     value = std::move(state);
     co_return;
@@ -25,8 +26,7 @@ TEST(MapOrderItemResultToOrderState, MapsReservationResult) {
   StateCollector out;
   test::Stream stream;
   test::Run(function(
-      servicelib::MessageContext{},
-      stream,
+      servicelib::MessageContext{}, stream,
       example::model::types::OrderItemResult{
           "order-1", "item-1", "SKU-001", 2, 2, true, "CONFIRMED", 7.0, {}},
       out));

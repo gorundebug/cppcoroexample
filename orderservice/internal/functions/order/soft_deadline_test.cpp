@@ -17,10 +17,8 @@ TEST(SoftDeadline, UsesConfiguredMarginWithoutRequestDeadline) {
   using namespace std::chrono_literals;
   SoftDeadline function{125ms};
   test::Stream stream;
-  const auto delay = function(
-      servicelib::MessageContext{},
-      stream,
-      example::order_service::types::Order{});
+  const auto delay = function(servicelib::MessageContext{}, stream,
+                              example::order_service::types::Order{});
   EXPECT_EQ(delay, 125ms);
 }
 
@@ -43,10 +41,10 @@ TEST(SoftDeadline, DropsTheOrderWhenTheDelayIsRejected) {
   boost::asio::io_context io;
   auto done = boost::asio::co_spawn(
       io,
-      function.delayError(servicelib::MessageContext{}, stream,
-                            example::order_service::types::Order{},
-                            std::make_exception_ptr(std::runtime_error("rejected")),
-                            output),
+      function.delayError(
+          servicelib::MessageContext{}, stream,
+          example::order_service::types::Order{},
+          std::make_exception_ptr(std::runtime_error("rejected")), output),
       boost::asio::use_future);
   io.run();
   EXPECT_NO_THROW(done.get());
@@ -78,17 +76,23 @@ class DeadlineConfig final : public cfg::IConfig {
     second.duration = 350;
   }
 
-  std::vector<const cfg::ServiceConfig*> GetServices() const override { return {}; }
+  std::vector<const cfg::ServiceConfig*> GetServices() const override {
+    return {};
+  }
   std::vector<cfg::StreamConfigRef> GetStreams() const override {
     return {first, second};
   }
   std::vector<cfg::DataConnectorConfigRef> GetDataConnectors() const override {
     return {};
   }
-  std::vector<cfg::EndpointConfigRef> GetEndpoints() const override { return {}; }
+  std::vector<cfg::EndpointConfigRef> GetEndpoints() const override {
+    return {};
+  }
   std::vector<const cfg::PoolConfig*> GetPools() const override { return {}; }
   std::vector<const cfg::LinkConfig*> GetLinks() const override { return {}; }
-  std::vector<const cfg::ModuleConfig*> GetModules() const override { return {}; }
+  std::vector<const cfg::ModuleConfig*> GetModules() const override {
+    return {};
+  }
   std::vector<const cfg::TypeConfig*> GetTypes() const override { return {}; }
 
   cfg::DelayStreamConfig first;
@@ -100,16 +104,19 @@ class DeadlineEnvironment final : public servicelib::IRuntimeEnvironment {
   DeadlineEnvironment()
       : runtime_(std::make_shared<const cfg::RuntimeConfig>(config_)) {}
 
-  std::shared_ptr<const cfg::RuntimeConfig> getRuntimeConfigSnapshot() const override {
+  std::shared_ptr<const cfg::RuntimeConfig> getRuntimeConfigSnapshot()
+      const override {
     return runtime_;
   }
-  std::shared_ptr<const cfg::ServiceConfig> getServiceConfigSnapshot() const override {
+  std::shared_ptr<const cfg::ServiceConfig> getServiceConfigSnapshot()
+      const override {
     return {};
   }
   servicelib::pool::ITaskPool* getTaskPool(const std::string&) override {
     return nullptr;
   }
-  servicelib::pool::IPriorityTaskPool* getPriorityTaskPool(const std::string&) override {
+  servicelib::pool::IPriorityTaskPool* getPriorityTaskPool(
+      const std::string&) override {
     return nullptr;
   }
   servicelib::log::Logger& getLogger() override { return logger_; }
@@ -133,7 +140,9 @@ class DeadlineStream final : public servicelib::StreamBase {
 
  private:
   size_t buildTopology(servicelib::StreamBuilderContext&, size_t id,
-                       std::vector<size_t>*, bool) override { return id; }
+                       std::vector<size_t>*, bool) override {
+    return id;
+  }
   void verifyTopology(servicelib::StreamVerifyContext&) const override {}
   void printTopology(servicelib::TopologyPrinter&,
                      std::unordered_set<size_t>&) const override {}
@@ -155,7 +164,8 @@ TEST(SoftDeadlineConfig, InstancesUseInitialConfigurationAndAcceptedUpdates) {
   DeadlineConfig updated;
   updated.first.duration = 200;
   updated.second.duration = 400;
-  cfg::RuntimeConfigRegistry::Publish(std::make_shared<const cfg::RuntimeConfig>(updated));
+  cfg::RuntimeConfigRegistry::Publish(
+      std::make_shared<const cfg::RuntimeConfig>(updated));
   EXPECT_EQ(firstFunction(servicelib::MessageContext{}, first, order), 200ms);
   EXPECT_EQ(secondFunction(servicelib::MessageContext{}, second, order), 400ms);
   cfg::RuntimeConfigRegistry::Publish(nullptr);
@@ -165,7 +175,8 @@ TEST(SoftDeadlineConfig, ExplicitMarginNeedsNoRuntimeConfiguration) {
   DeadlineStream stream{nullptr, 1};
   SoftDeadline function{75ms};
   EXPECT_EQ(function(servicelib::MessageContext{}, stream,
-                     example::order_service::types::Order{}), 75ms);
+                     example::order_service::types::Order{}),
+            75ms);
 }
 
 }  // namespace

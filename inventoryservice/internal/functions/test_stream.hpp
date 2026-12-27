@@ -16,7 +16,8 @@ namespace example::inventory_service::functions::test {
 template <typename T>
 T Run(boost::asio::awaitable<T> operation) {
   boost::asio::io_context io;
-  auto result = boost::asio::co_spawn(io, std::move(operation), boost::asio::use_future);
+  auto result =
+      boost::asio::co_spawn(io, std::move(operation), boost::asio::use_future);
   io.run();
   return result.get();
 }

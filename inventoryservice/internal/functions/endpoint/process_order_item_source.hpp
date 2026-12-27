@@ -1,14 +1,14 @@
 #pragma once
 
-#include <memory>
 #include <exception>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <variant>
 
-#include <boost/asio/awaitable.hpp>
 #include <proto/inventoryserviceapi/processorderitem/processorderitem.pb.h>
+#include <boost/asio/awaitable.hpp>
 
 #include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/config/endpoint_types.hpp>
@@ -16,7 +16,6 @@
 
 #include <example/model/types/order_item.hpp>
 #include <example/model/types/order_item_result.hpp>
-
 
 namespace example::inventory_service::functions {
 
@@ -32,19 +31,20 @@ struct ProcessOrderItemSource final {
 
   boost::asio::awaitable<void> consumeMessage(
       servicelib::MessageContext context, auto& stream_context, State&,
-      const inventoryserviceapi::processorderitem::ProcessOrderItemRequest& request, auto result_context,
-      auto& sender) const {
+      const inventoryserviceapi::processorderitem::ProcessOrderItemRequest&
+          request,
+      auto result_context, auto& sender) const {
     (void)sender;
     result_context.setResultCallback(
         request.item_id(),
-        [](
-            servicelib::MessageContext callback_context,
-            auto& callback_stream_context, State&,
-            const example::model::types::OrderItemResult& result,
-            auto& callback_sender) -> boost::asio::awaitable<bool> {
+        [](servicelib::MessageContext callback_context,
+           auto& callback_stream_context, State&,
+           const example::model::types::OrderItemResult& result,
+           auto& callback_sender) -> boost::asio::awaitable<bool> {
           (void)callback_context;
           (void)callback_stream_context;
-          inventoryserviceapi::processorderitem::ProcessOrderItemResponse response;
+          inventoryserviceapi::processorderitem::ProcessOrderItemResponse
+              response;
           response.set_available_qty(result.available_qty);
           response.set_reserved(result.reserved);
           response.set_status(result.status);
@@ -52,15 +52,14 @@ struct ProcessOrderItemSource final {
           co_return true;
         });
 
-    co_await stream_context.collect(
-        std::move(context),
-        example::model::types::OrderItem{
-            request.order_id(),
-            request.item_id(),
-            request.sku(),
-            request.quantity(),
-            0.0,
-        });
+    co_await stream_context.collect(std::move(context),
+                                    example::model::types::OrderItem{
+                                        request.order_id(),
+                                        request.item_id(),
+                                        request.sku(),
+                                        request.quantity(),
+                                        0.0,
+                                    });
   }
 
   boost::asio::awaitable<std::string> getMessageId(
@@ -71,10 +70,14 @@ struct ProcessOrderItemSource final {
     co_return result.item_id;
   }
 
-  boost::asio::awaitable<void> eof(servicelib::MessageContext, auto&, State&) const { co_return; }
+  boost::asio::awaitable<void> eof(servicelib::MessageContext, auto&,
+                                   State&) const {
+    co_return;
+  }
 
-  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&, std::exception_ptr error,
-                  State&) const {
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&,
+                                          std::exception_ptr error,
+                                          State&) const {
     if (error) std::rethrow_exception(error);
     co_return;
   }
@@ -82,12 +85,16 @@ struct ProcessOrderItemSource final {
 
 struct ProcessOrderItemSourceDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<ProcessOrderItemSource>> MakeProcessOrderItemSource(
-    servicelib::Context context, const servicelib::config::GrpcEndpointConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<ProcessOrderItemSource>>
+MakeProcessOrderItemSource(
+    servicelib::Context context,
+    const servicelib::config::GrpcEndpointConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const ProcessOrderItemSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;
-  (void)context; (void)environment;
+  (void)context;
+  (void)environment;
   co_return std::make_unique<ProcessOrderItemSource>();
 }
 

@@ -1,8 +1,8 @@
 #pragma once
 
+#include <exception>
 #include <memory>
 #include <optional>
-#include <exception>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -11,13 +11,12 @@
 #include <boost/asio/awaitable.hpp>
 #include <boost/json.hpp>
 
+#include <servicelib/datasource/kafka/librdkafka.hpp>
 #include <servicelib/runtime/common.hpp>
 #include <servicelib/runtime/config/endpoint_types.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
-#include <servicelib/datasource/kafka/librdkafka.hpp>
 
 #include <example/model/types/order_processed.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -25,14 +24,16 @@ struct OrderProcessedEndpointSource final {
   using State = std::monostate;
 
   // No externally restored durable state: retain broker-managed positions.
-  std::optional<servicelib::datasource::kafka::CheckpointOffsets> restoreCheckpoint(
-      servicelib::MessageContext, auto&) const { return std::nullopt; }
+  std::optional<servicelib::datasource::kafka::CheckpointOffsets>
+  restoreCheckpoint(servicelib::MessageContext, auto&) const {
+    return std::nullopt;
+  }
 
   int concurrency(auto&) const noexcept { return 0; }
 
-  boost::asio::awaitable<void> onError(
-      servicelib::MessageContext context, auto& stream,
-      std::exception_ptr error) const {
+  boost::asio::awaitable<void> onError(servicelib::MessageContext context,
+                                       auto& stream,
+                                       std::exception_ptr error) const {
     co_await stream.collectError(std::move(context), std::move(error));
   }
 
@@ -45,10 +46,10 @@ struct OrderProcessedEndpointSource final {
       servicelib::MessageContext context, auto& stream, State&,
       const servicelib::datasource::kafka::ConsumerMessage& message,
       auto result) const {
-    auto value = boost::json::value_to<
-        example::model::types::OrderProcessed>(
+    auto value = boost::json::value_to<example::model::types::OrderProcessed>(
         boost::json::parse(message.value()));
-    if (value.event_id.empty()) throw std::invalid_argument("order processed event ID is required");
+    if (value.event_id.empty())
+      throw std::invalid_argument("order processed event ID is required");
     const auto message_id = value.event_id;
     result.setResultCallback(
         message_id,
@@ -67,19 +68,24 @@ struct OrderProcessedEndpointSource final {
     co_return value.event_id;
   }
 
-  boost::asio::awaitable<void> endRequest(
-      servicelib::MessageContext, auto&, std::exception_ptr,
-      State&) const { co_return; }
+  boost::asio::awaitable<void> endRequest(servicelib::MessageContext, auto&,
+                                          std::exception_ptr, State&) const {
+    co_return;
+  }
 };
 
 struct OrderProcessedEndpointSourceDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<OrderProcessedEndpointSource>> MakeOrderProcessedEndpointSource(
-    servicelib::Context context, const servicelib::config::KafkaEndpointConfig& config, servicelib::IServiceEnvironment& environment,
+inline boost::asio::awaitable<std::unique_ptr<OrderProcessedEndpointSource>>
+MakeOrderProcessedEndpointSource(
+    servicelib::Context context,
+    const servicelib::config::KafkaEndpointConfig& config,
+    servicelib::IServiceEnvironment& environment,
     const OrderProcessedEndpointSourceDependencies* dependencies) {
   (void)dependencies;
   (void)config;
-  (void)context; (void)environment;
+  (void)context;
+  (void)environment;
   co_return std::make_unique<OrderProcessedEndpointSource>();
 }
 

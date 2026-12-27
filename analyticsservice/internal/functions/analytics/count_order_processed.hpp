@@ -1,26 +1,25 @@
 #pragma once
 
 #include <chrono>
-#include <deque>
-#include <mutex>
-#include <unordered_set>
-#include <memory>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
+#include <memory>
+#include <mutex>
 #include <stdexcept>
 #include <tuple>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
 #include <boost/asio/awaitable.hpp>
 
-#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/base.hpp>
 #include <servicelib/runtime/config/stream_types.hpp>
+#include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
 #include <example/model/types/order_processed.hpp>
-
 
 namespace example::analytics_service::functions {
 
@@ -29,16 +28,17 @@ namespace example::analytics_service::functions {
 // Count distinct result events within a 65536-ID instance-local FIFO window.
 // Eviction, restart or partition reassignment may recount older events.
 struct CountOrderProcessed final {
-  CountOrderProcessed(std::unique_ptr<servicelib::metrics::Int64Counter> successful,
-                      std::unique_ptr<servicelib::metrics::Int64Counter> unsuccessful)
-      : successful_(std::move(successful)), unsuccessful_(std::move(unsuccessful)) {}
+  CountOrderProcessed(
+      std::unique_ptr<servicelib::metrics::Int64Counter> successful,
+      std::unique_ptr<servicelib::metrics::Int64Counter> unsuccessful)
+      : successful_(std::move(successful)),
+        unsuccessful_(std::move(unsuccessful)) {}
 
   template <typename Output, typename ErrorOutput>
-  boost::asio::awaitable<void> operator()(servicelib::MessageContext context,
-                  servicelib::IStream& stream,
-                  const example::model::types::OrderProcessed& value,
-                  Output&& out,
-                  ErrorOutput&& errors) const {
+  boost::asio::awaitable<void> operator()(
+      servicelib::MessageContext context, servicelib::IStream& stream,
+      const example::model::types::OrderProcessed& value, Output&& out,
+      ErrorOutput&& errors) const {
     (void)stream;
     (void)errors;
     {
@@ -49,7 +49,8 @@ struct CountOrderProcessed final {
           recent_.pop_front();
         }
         recent_.push_back(value.event_id);
-        auto& counter = value.status == "CONFIRMED" ? successful_ : unsuccessful_;
+        auto& counter =
+            value.status == "CONFIRMED" ? successful_ : unsuccessful_;
         counter->inc();
       }
     }
@@ -66,16 +67,24 @@ struct CountOrderProcessed final {
 
 struct CountOrderProcessedDependencies {};
 
-inline boost::asio::awaitable<std::unique_ptr<CountOrderProcessed>> MakeCountOrderProcessed(
-    servicelib::Context context, const servicelib::config::ProcessStreamConfig& config, servicelib::IServiceEnvironment& environment,
-    const CountOrderProcessedDependencies* dependencies) {
+inline boost::asio::awaitable<std::unique_ptr<CountOrderProcessed>>
+MakeCountOrderProcessed(servicelib::Context context,
+                        const servicelib::config::ProcessStreamConfig& config,
+                        servicelib::IServiceEnvironment& environment,
+                        const CountOrderProcessedDependencies* dependencies) {
   (void)config;
   (void)dependencies;
   (void)context;
   auto metrics = environment.getMetrics().scope("analytics", {});
   co_return std::make_unique<CountOrderProcessed>(
-      metrics->counter("orders_total", "Distinct order result events observed by result (recent ID window)", {{"result", "successful"}}),
-      metrics->counter("orders_total", "Distinct order result events observed by result (recent ID window)", {{"result", "unsuccessful"}}));
+      metrics->counter(
+          "orders_total",
+          "Distinct order result events observed by result (recent ID window)",
+          {{"result", "successful"}}),
+      metrics->counter(
+          "orders_total",
+          "Distinct order result events observed by result (recent ID window)",
+          {{"result", "unsuccessful"}}));
 }
 
 }  // namespace example::analytics_service::functions
