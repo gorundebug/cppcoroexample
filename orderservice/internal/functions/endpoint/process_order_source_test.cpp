@@ -1,3 +1,4 @@
+#include <chrono>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -5,6 +6,7 @@
 #include <gtest/gtest.h>
 
 #include "orderservice/internal/functions/endpoint/process_order_source.hpp"
+#include "orderservice/internal/functions/test_log.hpp"
 #include "orderservice/internal/functions/test_stream.hpp"
 
 namespace example::order_service::functions {
@@ -17,7 +19,7 @@ struct Collector {
   std::optional<servicelib::Payload<Order>> received;
   boost::asio::awaitable<void> collect(servicelib::MessageContext,
                                        servicelib::Payload<Order> payload) {
-    co_await boost::asio::post(boost::asio::use_awaitable);
+    co_await test::Yield();
     received.emplace(std::move(payload));
   }
 };
@@ -51,7 +53,8 @@ constexpr auto kBody = R"({"customer_id":"customer","items":[
 ]})";
 
 TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
-  ProcessOrderSource handler;
+  test::RecordingLogger logger;
+  ProcessOrderSource handler{logger};
   Collector stream;
   servicelib::http::Request request;
   request.headers.emplace("X-Request-ID", "order-123");
@@ -60,12 +63,14 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
   HandlerData data{request, response, {}};
   auto begin = test::Run(
       handler.beginRequest(servicelib::MessageContext{}, stream, data));
-  const Order* original = &begin.state.shared->order->get();
+  const Order* original = &begin.state.shared->order.get();
   const auto* original_items = original->items.data();
   auto result = std::make_shared<CallbackState>();
   test::Run(handler.consumeMessage(begin.context, stream, begin.state, data,
                                    Results{result}));
-  ASSERT_TRUE(stream.received);
+  if (!stream.received) {
+    FAIL() << "the order was not sent";
+  }
   EXPECT_EQ(&stream.received->get(), original);
   EXPECT_EQ(stream.received->get().items.data(), original_items);
   EXPECT_EQ(stream.received->get().items.size(), 2);
@@ -106,7 +111,8 @@ TEST(ProcessOrderSource, SharesOrderAndPreservesAggregatedResponse) {
 }
 
 TEST(ProcessOrderSource, TimeoutKeepsOrderIdAndOriginalTotal) {
-  ProcessOrderSource handler;
+  test::RecordingLogger logger;
+  ProcessOrderSource handler{logger};
   Collector stream;
   servicelib::http::Request request;
   request.headers.emplace("X-Request-ID", "order-timeout");
@@ -131,11 +137,15 @@ TEST(ProcessOrderSource, TimeoutKeepsOrderIdAndOriginalTotal) {
 }
 
 TEST(ProcessOrderSource, RejectsInvalidInputAndFinalizesFailedInvocation) {
-  ProcessOrderSource handler;
+  test::RecordingLogger logger;
+  ProcessOrderSource handler{logger};
   Collector stream;
   for (const auto* body :
        {"invalid", R"({"items":[]})",
-        R"({"items":[{"item_id":"one","sku":"SKU-001","quantity":0}]})"}) {
+        R"({"items":[{"item_id":"one","sku":"SKU-001","quantity":0}]})",
+        R"({"items":[{"item_id":"","sku":"SKU-001","quantity":1}]})",
+        R"({"items":[{"item_id":"one","sku":"SKU-001","quantity":1},
+                     {"item_id":"one","sku":"SKU-001","quantity":1}]})"}) {
     servicelib::http::Request request;
     request.body = body;
     servicelib::http::Response response;
@@ -156,7 +166,53 @@ TEST(ProcessOrderSource, RejectsInvalidInputAndFinalizesFailedInvocation) {
       handler.endRequest(begin.context, stream, error, begin.state, data));
   EXPECT_EQ(response.status, 500);
   EXPECT_EQ(data.responseBody, "internal server error\n");
+  EXPECT_EQ(logger.errors, std::vector<std::string>{"pipeline failed"});
   EXPECT_TRUE(begin.state.shared->cancel.stop_requested());
+}
+
+TEST(ProcessOrderSource, GeneratesOrderIdAndReturnsResultsBeforeTheTimeout) {
+  using namespace std::chrono_literals;
+  test::RecordingLogger logger;
+  ProcessOrderSource handler{logger};
+  Collector stream;
+  servicelib::http::Request request;
+  request.body = kBody;
+  servicelib::http::Response response;
+  HandlerData data{request, response, {}};
+  const auto started = std::chrono::steady_clock::now();
+  auto begin = test::Run(handler.beginRequest({}, stream, data));
+  const auto deadline = begin.context.deadline();
+  if (!deadline) {
+    FAIL() << "the request has no deadline";
+  }
+  EXPECT_GE(*deadline - started, 5s);
+  EXPECT_LE(*deadline - started, 6s);
+  auto result = std::make_shared<CallbackState>();
+  test::Run(handler.consumeMessage(begin.context, stream, begin.state, data,
+                                   Results{result}));
+  if (!stream.received) {
+    FAIL() << "the order was not sent";
+  }
+  const auto& order = stream.received->get();
+  EXPECT_FALSE(order.id.empty());
+  EXPECT_EQ(order.customer_id, "customer");
+  EXPECT_EQ(order.items[0].order_id, order.id);
+  EXPECT_EQ(order.items[0].sku, "SKU-001");
+  EXPECT_EQ(order.items[0].quantity, 2);
+  const OrderState first{
+      order.id,
+      "CONFIRMED",
+      {{order.id, "one", "SKU-001", 2, 2, true, "CONFIRMED", 10, {}}},
+      20,
+      {}};
+  const OrderState timeout{order.id, "TIMED_OUT", {}, 0, {}};
+  EXPECT_FALSE(test::Run(result->callback(first, data)));
+  EXPECT_TRUE(test::Run(result->callback(timeout, data)));
+  const auto json = boost::json::parse(data.responseBody).as_object();
+  EXPECT_EQ(json.at("status").as_string(), "TIMED_OUT");
+  EXPECT_EQ(json.at("total_amount").as_double(), 20);
+  EXPECT_EQ(json.at("confirmed_items").as_array().size(), 1);
+  result->callback = {};
 }
 
 }  // namespace

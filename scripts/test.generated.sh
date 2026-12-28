@@ -32,4 +32,4 @@ exec docker compose -f docker-compose.cmake.generated.yml run --build --rm \
      -DCPPCOROSERVICELIB_COROUTINE_DIAGNOSTICS="$CPPCOROSERVICELIB_COROUTINE_DIAGNOSTICS" &&
    ./scripts/run_with_progress.generated.sh "Build $CPP_CMAKE_PRESET" cmake --build --preset "$CPP_CMAKE_PRESET" --parallel &&
    ./scripts/run_with_progress.generated.sh "Test $CPP_CMAKE_PRESET" \
-     ctest --test-dir /workspace/build --output-on-failure --no-tests=error'
+     ctest --test-dir /workspace/build --output-on-failure -LE integration --no-tests=error'

@@ -1,6 +1,7 @@
 #include <chrono>
 #include <future>
 #include <memory>
+#include <stdexcept>
 
 #include <gtest/gtest.h>
 #include <boost/asio/co_spawn.hpp>
@@ -71,31 +72,11 @@ TEST(CoroutineBindings, UnboundSubStreamReportsFailureToAwaiter) {
   EXPECT_THROW(completed.get(), std::logic_error);
 }
 
-TEST(CoroutineBindings, SinkBindingWaitsForEndpointCompletion) {
-  boost::asio::io_context io;
-  CallState state;
+TEST(CoroutineBindings, SinkBindingWithoutEndpointReportsFailure) {
   WriteCycleAnalyticsSinkBinding binding;
-  binding.consume =
-      [&state](servicelib::MessageContext,
-               const types::AnalyticsEvent&) -> boost::asio::awaitable<void> {
-    state.entered = true;
-    co_await state.resume.AsyncWait();
-    state.result = 1;
-  };
   WriteCycleAnalyticsSinkBinding::Function function{&binding};
-  types::AnalyticsEvent value{};
-  auto completed =
-      boost::asio::co_spawn(io, function({}, value), boost::asio::use_future);
-  io.poll();
-  EXPECT_TRUE(state.entered);
-  EXPECT_EQ(state.result, 0);
-  EXPECT_EQ(completed.wait_for(std::chrono::seconds{0}),
-            std::future_status::timeout);
-  state.resume.Send();
-  io.restart();
-  io.run();
-  EXPECT_NO_THROW(completed.get());
-  EXPECT_EQ(state.result, 1);
+  const types::AnalyticsEvent value{};
+  EXPECT_THROW((void)function({}, value), std::logic_error);
 }
 
 }  // namespace

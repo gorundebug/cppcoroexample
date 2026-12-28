@@ -16,7 +16,7 @@ struct InputStream {
   boost::asio::awaitable<void> collect(servicelib::MessageContext,
                                        const types::AnalyticsEvent& value) {
     EXPECT_FALSE(*complete);
-    co_await boost::asio::post(boost::asio::use_awaitable);
+    co_await test::Yield();
     EXPECT_FALSE(*complete);
     values.push_back(value);
     co_return;
@@ -36,7 +36,7 @@ TEST(AnalyticsPaymentsSource, ProducesExpectedValues) {
           servicelib::Payload<Event> value) -> boost::asio::awaitable<void> {
     ++active;
     EXPECT_EQ(active, 1U);
-    co_await boost::asio::post(boost::asio::use_awaitable);
+    co_await test::Yield();
     actual.push_back(value.get());
     --active;
     co_return;

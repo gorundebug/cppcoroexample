@@ -4,13 +4,9 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
-#include <ctime>
 #include <exception>
-#include <iomanip>
 #include <memory>
 #include <mutex>
-#include <optional>
-#include <sstream>
 #include <stdexcept>
 #include <stop_token>
 #include <string>
@@ -30,21 +26,40 @@
 
 #include <example/model/types/order_item.hpp>
 #include <example/model/types/order_item_result.hpp>
+#include <orderservice/internal/functions/log_error.hpp>
 #include <orderservice/internal/types/order.hpp>
 #include <orderservice/internal/types/order_state.hpp>
+#include "orderservice/internal/functions/now_string.hpp"
 
 namespace example::order_service::functions {
 
+// Accept orders with at least one item, unique nonempty item IDs and positive
+// quantities; reject malformed or invalid requests as client errors.
+// Redact internal failure details in public item responses.
+// Reuse X-Request-ID when supplied, otherwise generate an order ID. Preserve
+// customer, item, price, and X-Trace data, and limit processing to five
+// seconds.
+// Return one response per order. When all items finish, use CONFIRMED only if
+// every item was reserved; otherwise use PARTIALLY_CONFIRMED. If the deadline
+// wins, return TIMED_OUT with the item results received so far.
+// Calculate the total from processed item prices, falling back to the
+// submitted total when no item result arrived, and include individual item
+// failures in the response.
 struct ProcessOrderSource final {
   using Request = handlers::order_service_api::processorder::Request;
   using Response = handlers::order_service_api::processorder::Response;
 
   struct SharedState final {
+    explicit SharedState(
+        servicelib::Payload<example::order_service::types::Order> value)
+        : order(std::move(value)), expectedItems(order.get().items.size()) {
+      results.reserve(expectedItems);
+    }
+
     std::mutex mutex;
     std::stop_source cancel;
-    std::optional<servicelib::Payload<example::order_service::types::Order>>
-        order;
-    std::size_t expectedItems{};
+    const servicelib::Payload<example::order_service::types::Order> order;
+    const std::size_t expectedItems;
     std::vector<example::model::types::OrderItemResult> results;
     bool responseSent{};
   };
@@ -54,14 +69,14 @@ struct ProcessOrderSource final {
   };
 
   explicit ProcessOrderSource(
+      servicelib::log::Logger& logger,
       std::chrono::steady_clock::duration timeout = std::chrono::seconds{5})
-      : timeout_(timeout) {}
+      : logger_(&logger), timeout_(timeout) {}
 
   boost::asio::awaitable<servicelib::BeginResult<State>> beginRequest(
       servicelib::MessageContext context, auto&,
       servicelib::datasource::http::HandlerData& data) const {
     try {
-      auto shared = std::make_shared<SharedState>();
       example::order_service::types::Order order;
       const auto parsed = boost::json::parse(data.request.body);
       const auto& json = parsed.as_object();
@@ -81,7 +96,7 @@ struct ProcessOrderSource final {
       order.trace_id =
           std::string{servicelib::http::Header(data.request.headers, "X-Trace")
                           .value_or("")};
-      order.created_at = nowString();
+      order.created_at = NowString();
       order.items.reserve(itemsValue->as_array().size());
 
       std::unordered_set<std::string> item_ids;
@@ -106,15 +121,13 @@ struct ProcessOrderSource final {
         });
         order.total_amount += static_cast<double>(quantity) * unitPrice;
       }
-      shared->expectedItems = order.items.size();
-
-      shared->results.reserve(shared->expectedItems);
-      shared->order.emplace(
+      auto shared = std::make_shared<SharedState>(
           servicelib::Payload<example::order_service::types::Order>::make(
               std::move(order)));
 
       const auto deadline = std::chrono::steady_clock::now() + timeout_;
-      if (!context.deadline() || deadline < *context.deadline()) {
+      const auto inherited = context.deadline();
+      if (!inherited || deadline < *inherited) {
         context = context.withDeadline(deadline);
       }
       context = context.withExternalCancellation(shared->cancel.get_token());
@@ -133,7 +146,7 @@ struct ProcessOrderSource final {
       servicelib::datasource::http::HandlerData&, auto resultContext) const {
     const auto shared = state.shared;
     resultContext.setResultCallback(
-        shared->order->get().id,
+        shared->order.get().id,
         [resultContext, shared](
             servicelib::MessageContext, auto&, State&,
             const example::order_service::types::OrderState& value,
@@ -163,18 +176,18 @@ struct ProcessOrderSource final {
                 item.unit_price * static_cast<double>(item.requested_qty);
           }
           if (shared->results.empty())
-            totalAmount = shared->order->get().total_amount;
+            totalAmount = shared->order.get().total_amount;
 
           data.response.status = 200;
           data.response.contentType = "application/json";
-          data.setResponseBody(makeResponse(shared->order->get().id, status,
+          data.setResponseBody(makeResponse(shared->order.get().id, status,
                                             shared->results, totalAmount));
           shared->responseSent = true;
           resultContext.done();
           co_return true;
         });
 
-    co_await streamContext.collect(std::move(context), *shared->order);
+    co_await streamContext.collect(std::move(context), shared->order);
   }
 
   boost::asio::awaitable<std::string> getMessageId(
@@ -187,13 +200,17 @@ struct ProcessOrderSource final {
       servicelib::MessageContext, auto&, std::exception_ptr error, State& state,
       servicelib::datasource::http::HandlerData& data) const {
     if (state.shared) state.shared->cancel.request_stop();
-    if (!error || !data.responseBody.empty()) co_return;
+    if (!error) co_return;
+    LogError(*logger_, "order request failed", error);
+    if (!data.responseBody.empty()) co_return;
     try {
       data.response.status = 500;
       data.response.contentType = "text/plain; charset=utf-8";
       data.setResponseBody("internal server error\n");
     } catch (...) {
       // Preserve best-effort response cleanup on shutdown.
+      LogError(*logger_, "order error response was not written",
+               std::current_exception());
     }
   }
 
@@ -233,20 +250,6 @@ struct ProcessOrderSource final {
     return defaultValue;
   }
 
-  static std::string nowString() {
-    const auto now =
-        std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-    std::tm value{};
-#if defined(_WIN32)
-    gmtime_s(&value, &now);
-#else
-    gmtime_r(&now, &value);
-#endif
-    std::ostringstream output;
-    output << std::put_time(&value, "%Y-%m-%dT%H:%M:%SZ");
-    return output.str();
-  }
-
   static std::string makeResponse(
       const std::string& orderId, const std::string& status,
       const std::vector<example::model::types::OrderItemResult>& results,
@@ -255,7 +258,7 @@ struct ProcessOrderSource final {
     json["order_id"] = orderId;
     json["status"] = status;
     json["total_amount"] = totalAmount;
-    json["processed_at"] = nowString();
+    json["processed_at"] = NowString();
     if (!results.empty()) {
       boost::json::array items;
       items.reserve(results.size());
@@ -279,6 +282,8 @@ struct ProcessOrderSource final {
     return boost::json::serialize(json);
   }
 
+  // Owned by the environment, which outlives the function.
+  servicelib::log::Logger* logger_;
   std::chrono::steady_clock::duration timeout_;
 };
 
@@ -292,8 +297,7 @@ MakeProcessOrderSource(servicelib::Context context,
   (void)dependencies;
   (void)config;
   (void)context;
-  (void)environment;
-  co_return std::make_unique<ProcessOrderSource>();
+  co_return std::make_unique<ProcessOrderSource>(environment.getLogger());
 }
 
 }  // namespace example::order_service::functions

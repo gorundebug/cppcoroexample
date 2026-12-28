@@ -9,13 +9,15 @@
 #include <gtest/gtest.h>
 
 #include "orderservice/internal/functions/order/soft_deadline.hpp"
+#include "orderservice/internal/functions/test_log.hpp"
 #include "orderservice/internal/functions/test_stream.hpp"
 
 namespace example::order_service::functions {
 
 TEST(SoftDeadline, UsesConfiguredMarginWithoutRequestDeadline) {
   using namespace std::chrono_literals;
-  SoftDeadline function{125ms};
+  test::RecordingLogger logger;
+  SoftDeadline function{logger, 125ms};
   test::Stream stream;
   const auto delay = function(servicelib::MessageContext{}, stream,
                               example::order_service::types::Order{});
@@ -24,7 +26,8 @@ TEST(SoftDeadline, UsesConfiguredMarginWithoutRequestDeadline) {
 
 TEST(SoftDeadline, FiresBeforeRequestDeadline) {
   using namespace std::chrono_literals;
-  SoftDeadline function{100ms};
+  test::RecordingLogger logger;
+  SoftDeadline function{logger, 100ms};
   test::Stream stream;
   const auto context = servicelib::MessageContext{}.withDeadline(
       std::chrono::steady_clock::now() + 500ms);
@@ -34,8 +37,20 @@ TEST(SoftDeadline, FiresBeforeRequestDeadline) {
   EXPECT_LE(delay, 400ms);
 }
 
-TEST(SoftDeadline, DropsTheOrderWhenTheDelayIsRejected) {
-  SoftDeadline function;
+TEST(SoftDeadline, NeverWaitsPastTheRequestDeadline) {
+  using namespace std::chrono_literals;
+  test::RecordingLogger logger;
+  SoftDeadline function{logger, 500ms};
+  test::Stream stream;
+  const auto context = servicelib::MessageContext{}.withDeadline(
+      std::chrono::steady_clock::now() + 100ms);
+  EXPECT_EQ(function(context, stream, example::order_service::types::Order{}),
+            0ms);
+}
+
+TEST(SoftDeadline, LogsTheErrorAndDropsTheOrder) {
+  test::RecordingLogger logger;
+  SoftDeadline function{logger, std::chrono::steady_clock::duration::zero()};
   test::Stream stream;
   int output = 0;
   boost::asio::io_context io;
@@ -48,6 +63,7 @@ TEST(SoftDeadline, DropsTheOrderWhenTheDelayIsRejected) {
       boost::asio::use_future);
   io.run();
   EXPECT_NO_THROW(done.get());
+  EXPECT_EQ(logger.errors, std::vector<std::string>{"rejected"});
 }
 
 }  // namespace example::order_service::functions
@@ -64,6 +80,7 @@ namespace {
 using namespace std::chrono_literals;
 namespace cfg = servicelib::config;
 using example::order_service::functions::SoftDeadline;
+namespace test = example::order_service::functions::test;
 
 class DeadlineConfig final : public cfg::IConfig {
  public:
@@ -152,8 +169,9 @@ TEST(SoftDeadlineConfig, InstancesUseInitialConfigurationAndAcceptedUpdates) {
   DeadlineEnvironment environment;
   DeadlineStream first{&environment, 1};
   DeadlineStream second{&environment, 2};
-  SoftDeadline firstFunction{125ms};
-  SoftDeadline secondFunction{350ms};
+  test::RecordingLogger logger;
+  SoftDeadline firstFunction{logger, 125ms};
+  SoftDeadline secondFunction{logger, 350ms};
   firstFunction.observe(environment, 1);
   secondFunction.observe(environment, 2);
   const example::order_service::types::Order order{};
@@ -173,7 +191,8 @@ TEST(SoftDeadlineConfig, InstancesUseInitialConfigurationAndAcceptedUpdates) {
 
 TEST(SoftDeadlineConfig, ExplicitMarginNeedsNoRuntimeConfiguration) {
   DeadlineStream stream{nullptr, 1};
-  SoftDeadline function{75ms};
+  test::RecordingLogger logger;
+  SoftDeadline function{logger, 75ms};
   EXPECT_EQ(function(servicelib::MessageContext{}, stream,
                      example::order_service::types::Order{}),
             75ms);

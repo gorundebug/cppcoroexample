@@ -18,6 +18,8 @@
 
 namespace example::analytics_service::functions {
 
+// Accept only the multi-way join result with key standard and total 6; return
+// an error for any other result.
 struct StandardAnalyticsSink final {
   using State = std::monostate;
 

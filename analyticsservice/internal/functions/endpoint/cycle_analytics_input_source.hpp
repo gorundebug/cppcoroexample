@@ -18,6 +18,8 @@
 
 namespace example::analytics_service::functions {
 
+// Produce one analytics event with key cycle and value 0 that starts the
+// finite feedback cycle.
 struct CycleAnalyticsInputSource final
     : public servicelib::datasource::localsource::DataProducer<
           example::analytics_service::types::AnalyticsEvent> {

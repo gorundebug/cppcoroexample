@@ -18,17 +18,23 @@
 #include <servicelib/runtime/context.hpp>
 #include <servicelib/runtime/environment/environment.hpp>
 
+#include <orderservice/internal/functions/log_error.hpp>
 #include <orderservice/internal/types/order.hpp>
 
 namespace example::order_service::functions {
 
+// Trigger the timeout branch shortly before the request deadline, leaving the
+// configured duration to assemble a response.
+// When no request deadline exists, use the configured duration itself. Never
+// wait past an existing deadline.
+//
 // User-owned callable. Its operator is checked by servicelib::StreamFunction
 // when the generated stream graph binds it to an operator.
 struct SoftDeadline final {
-  SoftDeadline() : SoftDeadline(std::chrono::steady_clock::duration::zero()) {}
-
-  explicit SoftDeadline(std::chrono::steady_clock::duration margin)
-      : margin_(std::make_shared<
+  SoftDeadline(servicelib::log::Logger& logger,
+               std::chrono::steady_clock::duration margin)
+      : logger_(&logger),
+        margin_(std::make_shared<
                 std::atomic<std::chrono::steady_clock::duration::rep>>(
             margin.count())) {}
 
@@ -39,19 +45,21 @@ struct SoftDeadline final {
     (void)stream;
     const auto margin = std::chrono::steady_clock::duration{
         margin_->load(std::memory_order_relaxed)};
-    if (!context.deadline()) {
+    const auto deadline = context.deadline();
+    if (!deadline) {
       return margin;
     }
     const auto remaining =
-        *context.deadline() - std::chrono::steady_clock::now() - margin;
+        *deadline - std::chrono::steady_clock::now() - margin;
     return std::max(remaining, std::chrono::steady_clock::duration::zero());
   }
 
   // Drops the order: the timeout branch already handles it, or it is stale.
   boost::asio::awaitable<void> delayError(
       servicelib::MessageContext, servicelib::IStream&,
-      const example::order_service::types::Order&, std::exception_ptr,
+      const example::order_service::types::Order&, std::exception_ptr error,
       auto&&) const {
+    LogError(*logger_, "soft deadline failed", error);
     co_return;
   }
 
@@ -82,6 +90,8 @@ struct SoftDeadline final {
   }
 
  private:
+  // Owned by the environment, which outlives the function.
+  servicelib::log::Logger* logger_;
   std::shared_ptr<std::atomic<std::chrono::steady_clock::duration::rep>>
       margin_;
 };
@@ -96,9 +106,8 @@ inline boost::asio::awaitable<std::unique_ptr<SoftDeadline>> MakeSoftDeadline(
   (void)config;
   (void)dependencies;
   (void)context;
-  (void)environment;
   auto result = std::make_unique<SoftDeadline>(
-      std::chrono::milliseconds{config.duration});
+      environment.getLogger(), std::chrono::milliseconds{config.duration});
   result->observe(environment, config.id);
   co_return result;
 }

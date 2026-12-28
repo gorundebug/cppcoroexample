@@ -375,7 +375,8 @@ inline Config MakeConfig() {
     value.functionPackage = "substreamanalytics";
     value.functionName = "BuildSubstreamAnalyticsResult";
     value.functionDescription =
-        "Transform one callable SubStream input into its analytics result.";
+        "Return a substream analytics result that keeps the event key and has "
+        "twice the event value as its total.";
     value.functionInitializerGroup = "";
     value.functionModule = "";
     return value;
@@ -670,8 +671,8 @@ inline Config MakeConfig() {
     value.functionPackage = "multijoinanalytics";
     value.functionName = "RouteAnalyticsResult";
     value.functionDescription =
-        "Route high-value analytics results to the first branch and all others "
-        "to the second branch.";
+        "Route analytics results with a total of at least 50 to the first "
+        "branch and all others to the second branch.";
     value.functionInitializerGroup = "";
     value.functionModule = "";
     return value;
@@ -837,8 +838,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Produce a deterministic order analytics event for the canonical join "
-        "examples.";
+        "Produce two order analytics events for the join examples: key "
+        "high-value with value 10 and key standard with value 1.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -852,8 +853,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Produce a deterministic payment analytics event for the canonical "
-        "join examples.";
+        "Produce two payment analytics events for the join examples: key "
+        "high-value with value 20 and key standard with value 2.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -872,8 +873,9 @@ inline Config MakeConfig() {
     value.functionPackage = "cron";
     value.publicFunction = false;
     value.functionDescription =
-        "Create an analytics job message identifying the local scheduled "
-        "firing.\n";
+        "Create an analytics job message for the local scheduled firing: the "
+        "word analytics, the schedule ID and the trigger ID, joined by "
+        "colons.\n";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -887,8 +889,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Produce a deterministic shipment analytics event for the canonical "
-        "multi-way join example.";
+        "Produce two shipment analytics events for the multi-way join example: "
+        "key high-value with value 30 and key standard with value 3.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -902,8 +904,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Produce one deterministic analytics event that exercises the finite "
-        "feedback cycle.";
+        "Produce one analytics event with key cycle and value 0 that starts "
+        "the finite feedback cycle.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -917,8 +919,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Validate the terminal event emitted after three passes through the "
-        "feedback cycle.";
+        "Accept only the terminal event of the feedback cycle, with key cycle "
+        "and value 3; return an error for any other event.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -932,7 +934,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Validate analytics results routed to the high-value Case branch.";
+        "Accept only the multi-way join result with key high-value and total "
+        "60; return an error for any other result.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -946,7 +949,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Validate the result of the two-way analytics join.";
+        "Accept only the two-way join results with key high-value and total 30 "
+        "or key standard and total 3; return an error for any other result.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -985,7 +989,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Validate analytics results routed to the standard Case branch.";
+        "Accept only the multi-way join result with key standard and total 6; "
+        "return an error for any other result.";
     value.functionInitializerGroup = "";
     return value;
   }();
@@ -999,7 +1004,7 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Produce one deterministic analytics event that invokes the "
+        "Produce one analytics event with key substream and value 7 for the "
         "service-local SubStream example.";
     value.functionInitializerGroup = "";
     return value;
@@ -1014,7 +1019,8 @@ inline Config MakeConfig() {
     value.functionPackage = "endpoint";
     value.publicFunction = false;
     value.functionDescription =
-        "Validate the result returned by the service-local SubStream example.";
+        "Accept only the SubStream result with key substream and total 14; "
+        "return an error for any other result.";
     value.functionInitializerGroup = "";
     return value;
   }();

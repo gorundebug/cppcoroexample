@@ -12,6 +12,16 @@
 
 namespace example::inventory_service::functions::test {
 
+// Returns control to the executor once, as a real asynchronous call does.
+inline boost::asio::awaitable<void> Yield() {
+// The static analyzer reports a null dereference inside Boost.Asio here. It
+// does not see that the coroutine is always started by co_spawn.
+#ifndef __clang_analyzer__
+  co_await boost::asio::post(boost::asio::use_awaitable);
+#endif
+  co_return;
+}
+
 // Run only from the test thread, never from an application worker.
 template <typename T>
 T Run(boost::asio::awaitable<T> operation) {

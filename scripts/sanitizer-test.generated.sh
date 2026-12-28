@@ -93,11 +93,11 @@ docker compose -f docker-compose.cmake.generated.yml run --build --rm \
      asan)
        ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
        UBSAN_OPTIONS=halt_on_error=1 \
-         ctest --test-dir "$build_dir" --output-on-failure
+         ctest --test-dir "$build_dir" --output-on-failure -LE integration
        ;;
      tsan)
        TSAN_OPTIONS="halt_on_error=1:suppressions=/workspace/source/scripts/tsan-suppressions.generated.txt" \
-         ctest --test-dir "$build_dir" --output-on-failure
+         ctest --test-dir "$build_dir" --output-on-failure -LE integration
        ;;
    esac; fi
    if [[ "$SANITIZER_INTEGRATION" == "1" ]]; then

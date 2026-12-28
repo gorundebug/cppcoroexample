@@ -18,6 +18,8 @@
 
 namespace example::analytics_service::functions {
 
+// Produce one analytics event with key substream and value 7 for the
+// service-local SubStream example.
 struct SubstreamAnalyticsInputSource final
     : public servicelib::datasource::localsource::DataProducer<
           example::analytics_service::types::AnalyticsEvent> {

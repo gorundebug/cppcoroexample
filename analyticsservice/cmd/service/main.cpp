@@ -193,8 +193,11 @@ int main(int argc, char* argv[]) {
       begin_shutdown(EXIT_FAILURE);
       try {
         shutdown_runtime();
+      } catch (const std::exception& shutdown_error) {
+        // The original failure is thrown below.
+        std::cerr << "shutdown failed: " << shutdown_error.what() << '\n';
       } catch (...) {
-        // Preserve the original startup/runtime failure.
+        std::cerr << "shutdown failed: non-standard exception\n";
       }
       throw;
     }

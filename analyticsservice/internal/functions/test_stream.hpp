@@ -14,6 +14,16 @@
 
 namespace example::analytics_service::functions::test {
 
+// Returns control to the executor once, as a real asynchronous call does.
+inline boost::asio::awaitable<void> Yield() {
+// The static analyzer reports a null dereference inside Boost.Asio here. It
+// does not see that the coroutine is always started by co_spawn.
+#ifndef __clang_analyzer__
+  co_await boost::asio::post(boost::asio::use_awaitable);
+#endif
+  co_return;
+}
+
 template <typename T>
 T Run(boost::asio::awaitable<T> operation) {
   boost::asio::io_context io;
@@ -38,7 +48,7 @@ template <typename T>
 struct Collector final {
   std::vector<T> values;
   boost::asio::awaitable<void> out(servicelib::MessageContext, T value) {
-    co_await boost::asio::post(boost::asio::use_awaitable);
+    co_await Yield();
     values.push_back(std::move(value));
   }
 };

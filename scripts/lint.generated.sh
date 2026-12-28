@@ -13,6 +13,15 @@ exec docker compose -f docker-compose.cmake.generated.yml run --build --rm cpp-b
       -DFETCH_CPP_DEPENDENCIES=OFF \
       -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
+    # clang-tidy reads the headers that protoc generates during the build.
+    mapfile -t generated_headers < <(
+      ninja -C /workspace/build -t targets all |
+        sed -n "s/^\(.*\.pb\.hp\{0,2\}\): .*/\1/p"
+    )
+    if ((${#generated_headers[@]})); then
+      ninja -C /workspace/build "${generated_headers[@]}"
+    fi
+
     mapfile -d "" sources < <(
       find . -type d \
         \( -name build -o -name "cmake-build*" -o -name CMakeFiles -o -name _deps \
@@ -33,7 +42,28 @@ exec docker compose -f docker-compose.cmake.generated.yml run --build --rm cpp-b
         -prune -o -type f \
         -name "*.cpp" -print0
     )
+    # Files are checked in parallel; each writes its complete output at once.
+    failures="$(mktemp)"
+    jobs="$(nproc)"
+    tidy() {
+      local output status=0
+      output="$(clang-tidy -p /workspace/build "$1" 2>&1)" || status=$?
+      printf "%s\n" "$output"
+      if ((status)); then printf "%s\n" "$1" >>"$failures"; fi
+    }
+    running=0
     for source in "${translation_units[@]}"; do
-      clang-tidy -p /workspace/build "$source"
+      if ((running == jobs)); then
+        wait -n || true
+        running=$((running - 1))
+      fi
+      tidy "$source" &
+      running=$((running + 1))
     done
+    wait
+    if [[ -s "$failures" ]]; then
+      echo "clang-tidy failed for:"
+      sort "$failures"
+      exit 1
+    fi
   '

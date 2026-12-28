@@ -12,6 +12,8 @@
 #include <boost/asio/use_future.hpp>
 
 #include "orderservice/internal/functions/endpoint/order_processed_endpoint_sink.hpp"
+#include "orderservice/internal/functions/test_log.hpp"
+#include "orderservice/internal/functions/test_stream.hpp"
 
 namespace example::order_service::functions {
 
@@ -53,7 +55,7 @@ TEST_F(KafkaCoroutineSinkTest,
       {},
       [&](servicelib::MessageContext,
           std::monostate) -> boost::asio::awaitable<void> {
-        co_await boost::asio::post(boost::asio::use_awaitable);
+        co_await test::Yield();
         delivered = true;
       },
       [] { return std::optional<std::uint32_t>{}; },
@@ -69,7 +71,8 @@ TEST_F(KafkaCoroutineSinkTest,
         return servicelib::datasink::kafka::DeliveryResult{0, 17, {}};
       },
       deliveries};
-  OrderProcessedEndpointSink handler;
+  test::RecordingLogger logger;
+  OrderProcessedEndpointSink handler{logger};
   example::model::types::OrderProcessed value{};
   value.order_id = "order-42";
   auto operation = [&]() -> boost::asio::awaitable<void> {
@@ -84,6 +87,7 @@ TEST_F(KafkaCoroutineSinkTest,
   EXPECT_TRUE(separateThread);
   EXPECT_TRUE(workerProgressedDuringSend);
   EXPECT_TRUE(delivered);
+  EXPECT_TRUE(logger.errors.empty());
   EXPECT_EQ(observedKey, value.order_id);
   EXPECT_EQ(observedValue,
             boost::json::serialize(boost::json::value_from(value)));
@@ -97,7 +101,7 @@ TEST_F(KafkaCoroutineSinkTest, SendSyncAwaitsDeliveryAndOutAwaitsCollector) {
       {},
       [&](servicelib::MessageContext,
           int value) -> boost::asio::awaitable<void> {
-        co_await boost::asio::post(boost::asio::use_awaitable);
+        co_await test::Yield();
         result = value;
       },
       [] { return std::optional<std::uint32_t>{2}; },
@@ -125,7 +129,7 @@ TEST_F(KafkaCoroutineSinkTest, AsyncFailureReachesAwaitedDeliveryCallback) {
       {},
       [&](servicelib::MessageContext,
           int value) -> boost::asio::awaitable<void> {
-        co_await boost::asio::post(boost::asio::use_awaitable);
+        co_await test::Yield();
         result = value;
       },
       [] { return std::optional<std::uint32_t>{}; },
@@ -137,7 +141,7 @@ TEST_F(KafkaCoroutineSinkTest, AsyncFailureReachesAwaitedDeliveryCallback) {
   auto operation = [&]() -> boost::asio::awaitable<void> {
     message.send([&](const auto& delivery) -> boost::asio::awaitable<int> {
       failed = static_cast<bool>(delivery.error);
-      co_await boost::asio::post(boost::asio::use_awaitable);
+      co_await test::Yield();
       co_return 41;
     });
     co_await deliveries.stopAndWait(servicelib::Context{});
@@ -145,6 +149,33 @@ TEST_F(KafkaCoroutineSinkTest, AsyncFailureReachesAwaitedDeliveryCallback) {
   run(operation());
   EXPECT_TRUE(failed);
   EXPECT_EQ(result, 41);
+}
+
+TEST_F(KafkaCoroutineSinkTest, FailedDeliveryIsLogged) {
+  servicelib::detail::AsyncOperations deliveries;
+  servicelib::datasink::kafka::SinkMessage<std::monostate> message{
+      "orders",
+      {},
+      [](servicelib::MessageContext,
+         std::monostate) -> boost::asio::awaitable<void> { co_return; },
+      [] { return std::optional<std::uint32_t>{}; },
+      [](std::string, std::string, std::optional<std::uint32_t>)
+          -> servicelib::datasink::kafka::DeliveryResult {
+        throw std::runtime_error("broker unavailable");
+      },
+      deliveries};
+  test::RecordingLogger logger;
+  OrderProcessedEndpointSink handler{logger};
+  const example::model::types::OrderProcessed value{};
+  auto operation = [&]() -> boost::asio::awaitable<void> {
+    std::monostate stream;
+    auto begin = co_await handler.beginRequest({}, stream);
+    co_await handler.consumeMessage(begin.context, stream, begin.state, value,
+                                    message);
+    co_await deliveries.stopAndWait(servicelib::Context{});
+  };
+  run(operation());
+  EXPECT_EQ(logger.errors, std::vector<std::string>{"broker unavailable"});
 }
 
 }  // namespace example::order_service::functions

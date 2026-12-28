@@ -13,7 +13,7 @@ struct ItemCollector final {
   std::vector<example::model::types::OrderItem> values;
   boost::asio::awaitable<void> out(servicelib::MessageContext,
                                    example::model::types::OrderItem value) {
-    co_await boost::asio::post(boost::asio::use_awaitable);
+    co_await test::Yield();
     values.push_back(std::move(value));
     co_return;
   }
@@ -43,6 +43,9 @@ TEST(ProcessOrderItems, EmitsEveryItemWithParentOrderId) {
   EXPECT_EQ(out.values[1].order_id, "order-1");
   EXPECT_EQ(out.values[0].item_id, "item-1");
   EXPECT_EQ(out.values[1].item_id, "item-2");
+  EXPECT_EQ(out.values[1].sku, "SKU-002");
+  EXPECT_EQ(out.values[0].quantity, 2);
+  EXPECT_DOUBLE_EQ(out.values[1].unit_price, 7.0);
 }
 
 }  // namespace example::order_service::functions

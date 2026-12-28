@@ -17,9 +17,16 @@
 
 #include <orderservice/internal/types/order.hpp>
 #include <orderservice/internal/types/order_state.hpp>
+#include "orderservice/internal/functions/now_string.hpp"
 
 namespace example::order_service::functions {
 
+// Produce a TIMED_OUT order result that preserves the order ID and submitted
+// total.
+// Do not add item results at this stage; results received before the timeout
+// are included in the final response.
+// Record the time when this result is produced.
+//
 // User-owned callable. Its operator is checked by servicelib::StreamFunction
 // when the generated stream graph binds it to an operator.
 struct MapToOrderState final {
@@ -34,7 +41,7 @@ struct MapToOrderState final {
                          "TIMED_OUT",
                          {},
                          value.total_amount,
-                         {},
+                         NowString(),
                      });
   }
 };

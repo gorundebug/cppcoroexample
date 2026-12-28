@@ -37,12 +37,13 @@ void reportLifecycleFailure(const char* operation,
 void logLifecycleFailure(servicelib::log::Logger& logger, const char* operation,
                          std::exception_ptr failure) noexcept {
   try {
-    std::string cause = "non-standard exception";
+    std::string cause;
     try {
       std::rethrow_exception(failure);
     } catch (const std::exception& error) {
       cause = error.what();
     } catch (...) {
+      cause = "non-standard exception";
     }
     logger.error("generated service lifecycle failed",
                  {servicelib::log::Field::Str("operation", operation),
