@@ -21,7 +21,7 @@ namespace {
 // Last-resort report to the process diagnostic stream, for destruction and for
 // a failed logger. It never throws or replaces the original exception.
 void reportLifecycleFailure(const char* operation,
-                            std::exception_ptr failure) noexcept {
+                            const std::exception_ptr& failure) noexcept {
   if (!failure) return;
   try {
     std::rethrow_exception(failure);
@@ -35,7 +35,7 @@ void reportLifecycleFailure(const char* operation,
 // Reports a secondary failure through the service logger. If logging fails too,
 // both failures go to the process diagnostic stream.
 void logLifecycleFailure(servicelib::log::Logger& logger, const char* operation,
-                         std::exception_ptr failure) noexcept {
+                         const std::exception_ptr& failure) noexcept {
   try {
     std::string cause;
     try {

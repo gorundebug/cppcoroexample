@@ -13,7 +13,7 @@
 
 namespace example::analytics_service::app {
 
-void ServiceMakers::initMakers(boost::asio::any_io_executor executor) {
+void ServiceMakers::initMakers(const boost::asio::any_io_executor& executor) {
   auto& makers_ = *this;
 
   makers_.advance_cycle_analytics =

@@ -67,7 +67,7 @@ struct ServiceMakers final {
           std::shared_ptr<servicelib::http::Router>)>
       http_server;
 
-  void initMakers(boost::asio::any_io_executor executor,
+  void initMakers(const boost::asio::any_io_executor& executor,
                   boost::asio::io_context* io_context);
 };
 

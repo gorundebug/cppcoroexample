@@ -16,7 +16,7 @@ class GrpcServicesGenerated final {
  public:
   void registerServices(::grpc::ServerBuilder& builder);
   void registerHandlers(ServiceGenerated& service,
-                        boost::asio::any_io_executor executor);
+                        const boost::asio::any_io_executor& executor);
 
  private:
   class InventoryServiceApiGrpcService final

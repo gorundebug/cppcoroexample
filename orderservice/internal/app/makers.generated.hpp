@@ -110,7 +110,7 @@ struct ServiceMakers final {
       const servicelib::config::GrpcDataConnectorConfig&)>
       inventory_service_api_client;
 
-  void initMakers(boost::asio::any_io_executor executor,
+  void initMakers(const boost::asio::any_io_executor& executor,
                   boost::asio::io_context* io_context);
 };
 

@@ -14,7 +14,7 @@
 namespace example::order_service::app {
 
 void ServiceMakers::initMakers(
-    boost::asio::any_io_executor executor,
+    const boost::asio::any_io_executor& executor,
     [[maybe_unused]] boost::asio::io_context* io_context) {
   auto& makers_ = *this;
 

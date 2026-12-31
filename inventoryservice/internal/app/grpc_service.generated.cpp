@@ -19,7 +19,7 @@ void GrpcServicesGenerated::registerServices(::grpc::ServerBuilder& builder) {
   builder.RegisterService(&inventory_service_api_service);
 }
 void GrpcServicesGenerated::registerHandlers(
-    ServiceGenerated& service, boost::asio::any_io_executor executor) {
+    ServiceGenerated& service, const boost::asio::any_io_executor& executor) {
   inventory_service_api_service.binding.store(
       std::make_shared<const InventoryServiceApiGrpcService::Binding>(
           InventoryServiceApiGrpcService::Binding{&service, executor}));
